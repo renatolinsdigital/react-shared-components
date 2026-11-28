@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './PageTransition.module.scss';
 
 export interface PageTransitionProps {
@@ -24,19 +24,19 @@ export default function PageTransition({
   transitionKey,
   appear = true,
 }: PageTransitionProps) {
+  // Without `appear`, the first content starts visible and only a later key fades
   const [isVisible, setIsVisible] = useState(!appear);
+  const [shownKey, setShownKey] = useState(transitionKey);
 
-  // Without `appear`, the first key's content stays as it rendered. The refs, not a "first run"
-  // flag, decide it: Strict Mode runs a mount effect twice, and both runs must skip.
-  const keepsFirstContentRef = useRef(!appear);
-  const firstKeyRef = useRef(transitionKey);
+  // A new key hides the content in this same render, so the new content commits hidden and never
+  // paints at full opacity before the fade. Hiding from an effect would come one commit too late.
+  if (transitionKey !== shownKey) {
+    setShownKey(transitionKey);
+    setIsVisible(false);
+  }
 
   useEffect(() => {
-    if (keepsFirstContentRef.current && transitionKey === firstKeyRef.current) return;
-    keepsFirstContentRef.current = false;
-
-    // The content must hide on the same commit as the key change, before the fade-in starts
-    setIsVisible(false);
+    if (isVisible) return;
     // Double rAF: let the browser paint the hidden frame first, then fade in
     let secondFrame: number;
     const firstFrame = requestAnimationFrame(() => {
@@ -46,7 +46,7 @@ export default function PageTransition({
       cancelAnimationFrame(firstFrame);
       cancelAnimationFrame(secondFrame);
     };
-  }, [transitionKey]);
+  }, [isVisible]);
 
   return <div className={`${styles.wrapper} ${isVisible ? styles.visible : ''}`}>{children}</div>;
 }

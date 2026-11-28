@@ -1,4 +1,5 @@
 import { act, render, screen } from '@testing-library/react';
+import { useLayoutEffect, useRef } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import PageTransition from './PageTransition';
@@ -56,6 +57,32 @@ describe('PageTransition', () => {
 
     paintFrames();
     expect(screen.getByText('Page A')).toHaveClass(styles.visible);
+  });
+
+  it('commits the new content already hidden, so it never paints at full opacity first', () => {
+    const wrapperClassOnCommit: string[] = [];
+    function Page({ name }: { name: string }) {
+      const ref = useRef<HTMLParagraphElement>(null);
+      useLayoutEffect(() => {
+        wrapperClassOnCommit.push(ref.current?.parentElement?.className ?? '');
+      }, [name]);
+      return <p ref={ref}>{name}</p>;
+    }
+
+    const { rerender } = render(
+      <PageTransition transitionKey="/a" appear={false}>
+        <Page name="Page A" />
+      </PageTransition>,
+    );
+    rerender(
+      <PageTransition transitionKey="/b" appear={false}>
+        <Page name="Page B" />
+      </PageTransition>,
+    );
+
+    expect(wrapperClassOnCommit).toHaveLength(2);
+    expect(wrapperClassOnCommit[0]).toContain(styles.visible);
+    expect(wrapperClassOnCommit[1]).not.toContain(styles.visible);
   });
 
   it('still fades when the key changes with appear off', () => {

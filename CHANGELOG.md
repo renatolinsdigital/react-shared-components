@@ -6,6 +6,20 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-11-28
+
+### Fixed
+
+- `PageTransition` showed no fade when `transitionKey` changed: the wrapper began fading out,
+  and two frames later turned back before anything showed. It now hides at once and fades the
+  new content in over 0.4s. The new content also commits hidden, where before it could paint at
+  full opacity for a frame first. The fade on mount was not affected.
+- `ShimmerImage` often skipped the shimmer when given a new `src`: if the file arrived within a
+  few hundred milliseconds, the fade back to the shimmer turned around before it showed. The
+  shimmer now comes back at once, and only the reveal animates.
+- Toasts were see-through: each variant's tint replaced the opaque background instead of
+  colouring it, so the page showed through. The tint now sits over `--color-bg-elevated`.
+
 ## [1.1.1] - 2026-11-27
 
 ### Fixed

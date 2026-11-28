@@ -62,24 +62,30 @@
 }
 
 // ── Variants ──
+// The variant's colour tints the opaque `bg-elevated` of `.toast` as an image layer above it. As
+// a background of its own, the translucent colour let the page show through the toast.
+@mixin variant($color, $border-opacity, $tint-opacity) {
+  border-color: translucent($color, $border-opacity);
+  background-image: linear-gradient(
+    translucent($color, $tint-opacity),
+    translucent($color, $tint-opacity)
+  );
+}
+
 .success {
-  border-color: translucent($color-success, 0.3);
-  background: translucent($color-success, 0.07);
+  @include variant($color-success, 0.3, 0.07);
 }
 
 .error {
-  border-color: translucent($color-danger, 0.35);
-  background: translucent($color-danger, 0.07);
+  @include variant($color-danger, 0.35, 0.07);
 }
 
 .warning {
-  border-color: translucent($color-warning, 0.3);
-  background: translucent($color-warning, 0.06);
+  @include variant($color-warning, 0.3, 0.06);
 }
 
 .info {
-  border-color: translucent($color-info, 0.3);
-  background: translucent($color-info, 0.06);
+  @include variant($color-info, 0.3, 0.06);
 }
 
 // ── Icon ──

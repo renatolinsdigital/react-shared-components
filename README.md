@@ -38,7 +38,7 @@ dark and light themes, take every visible word as a prop, and ship with TypeScri
 The package is not on npm. Install a release from GitHub by its tag:
 
 ```bash
-npm install github:renatolinsdigital/react-shared-components#v1.1.1
+npm install github:renatolinsdigital/react-shared-components#v1.1.2
 ```
 
 npm downloads the repo at that tag and builds it during the install, so the first install takes
@@ -413,7 +413,7 @@ npm install ../react-shared-components/react-shared-components-<version>.tgz
 ## Versioning
 
 Releases follow `MAJOR.MINOR.PATCH`: a breaking change to a component's props or exports is
-major, a new component or prop is minor, a fix is a patch. Each release is a git tag (`v1.1.1`),
+major, a new component or prop is minor, a fix is a patch. Each release is a git tag (`v1.1.2`),
 with its notes in [CHANGELOG.md](CHANGELOG.md). [RELEASING.md](RELEASING.md) explains how a
 release is made and when to tag one.
 

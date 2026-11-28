@@ -44,10 +44,10 @@ then animated. Leave content that is already on screen at hydration as it is.
 
 ## How it works
 
-1. When the key changes, the wrapper drops to `opacity: 0` in the same commit.
+1. When the key changes, the wrapper drops to `opacity: 0` in the same render, so the new content
+   commits hidden. The drop is instant: the transition belongs to the visible state alone.
 2. Two `requestAnimationFrame` calls let the browser paint that hidden frame.
 3. The wrapper goes back to `opacity: 1` over 0.4s.
 
 The content is not remounted: only the wrapper's opacity changes, so state inside it survives.
-With `appear={false}`, the first key skips these steps; Strict Mode's second run of the mount
-effect skips them too.
+With `appear={false}`, the first content starts visible, and only a later key runs these steps.

@@ -39,7 +39,8 @@ except `onLoad`, which the component uses.
 - The fade runs on a wrapper, never on the `<img>`, so a caller can animate the image's own
   `transform` and `filter` without the two fighting.
 - Each `src` is tracked on its own: give a mounted component a new `src` and it shimmers again
-  instead of popping in.
+  instead of popping in. The shimmer comes back at once, with no fade, so it shows even when the
+  new file arrives within milliseconds; only the reveal animates.
 - A cached image can finish loading before hydration attaches `onLoad`. The component checks for
   an image that is already complete, so it never shimmers forever after server rendering.
 - Visitors who ask for reduced motion get no shimmer sweep and no blur, only the fade.

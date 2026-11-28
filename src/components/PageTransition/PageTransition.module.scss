@@ -1,9 +1,12 @@
+// The transition sits on `.visible` alone, so hiding is instant and only the way back fades. A
+// transition both ways would start a fade out on a key change, and the fade in two frames later
+// would turn it back before it showed.
 .wrapper {
   opacity: 0;
-  transition: opacity 0.4s ease;
   will-change: opacity;
 }
 
 .visible {
   opacity: 1;
+  transition: opacity 0.4s ease;
 }
