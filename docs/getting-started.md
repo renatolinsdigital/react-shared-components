@@ -6,6 +6,7 @@ routing and server rendering.
 ## Contents
 
 - [Install](#install)
+  - [Installing a downloaded release](#installing-a-downloaded-release)
 - [Requirements](#requirements)
 - [The stylesheet](#the-stylesheet)
 - [Quick start](#quick-start)
@@ -25,6 +26,30 @@ npm install github:renatolinsdigital/react-shared-components#v2.1.0
 npm downloads the repo at that tag and builds it during the install, so the first install takes
 a little longer. The app's lockfile then pins the tag's commit, and every later install gets the
 same build. [CHANGELOG.md](../CHANGELOG.md) lists the releases.
+
+### Installing a downloaded release
+
+An app that should not reach GitHub when it installs can keep a built copy of a release instead.
+Download the source code of a release from the
+[releases page](https://github.com/renatolinsdigital/react-shared-components/releases), unpack
+it, then build and pack it:
+
+```bash
+cd react-shared-components-<version>
+npm install                    # also builds dist/
+npm pack                       # writes react-shared-components-<version>.tgz
+```
+
+Copy the `.tgz` into the app, in a folder such as `vendor/`, commit it, and install it from there:
+
+```bash
+npm install ./vendor/react-shared-components-<version>.tgz
+```
+
+Install the packed file, not the archive from the releases page and not the unpacked folder. npm
+builds the package during the install only when it comes from git, so the archive arrives with no
+`dist/` and nothing to import. A folder is linked rather than copied, and brings its own copy of
+React, which makes hooks fail with "Invalid hook call".
 
 ## Requirements
 

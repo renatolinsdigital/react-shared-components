@@ -26,32 +26,23 @@ TypeScript types.
 
 ```mermaid
 flowchart LR
-  subgraph lib["react-shared-components"]
-    direction TB
-    tag["Release tag on GitHub<br/>vX.Y.Z"]
-    js["dist/index.js<br/>components and hooks"]
-    css["dist/styles.css<br/>colour tokens and styles"]
-    tag -->|"npm install builds dist/"| js
-    tag --> css
-  end
+  install["npm install"] --> shared
+  download["Download"] --> shared
 
-  subgraph app["Your React 19 app"]
-    direction TB
-    root["App root<br/>imports styles.css once<br/>wraps the tree in ToastProvider"]
-    screens["Pages and screens<br/>render the components"]
-    root --> screens
+  subgraph app["Your React app"]
+    shared["Shared components<br/>(e.g. Button, Card)"]
+    domain["Domain components<br/>(e.g. SiteHeader)"]
+    pages["Pages"]
+    shared --> domain
+    shared --> pages
+    domain --> pages
   end
-
-  css -->|"imported once"| root
-  js -->|"imported where used"| screens
-  screens -.->|"props: every word,<br/>a router link through as,<br/>canvas colours"| js
-  root -.->|"data-theme on html:<br/>dark or light"| css
 ```
 
-Solid arrows are what the library gives the app; dotted arrows are what the app gives back. The
-app also brings React and React DOM, so there is only ever one copy of each.
-[Getting started](docs/getting-started.md) walks through the wiring, including routing and
-server rendering.
+The library's components hold no app state and know nothing about the app, so any React app can
+share them. The app keeps its own domain components, such as a site header, and builds them from
+the shared ones where that helps. [Getting started](docs/getting-started.md) walks through the
+wiring.
 
 ## Install
 
@@ -61,8 +52,10 @@ The package is not on npm. Install a release from GitHub by its tag:
 npm install github:renatolinsdigital/react-shared-components#v2.1.0
 ```
 
-It needs React 19, and Node.js 20.19 or 22.12 or later for the build that runs during the
-install. [Getting started](docs/getting-started.md) has the requirements and how to upgrade.
+Or download a release from the [releases page](https://github.com/renatolinsdigital/react-shared-components/releases),
+build it, and install the packed file: see
+[Getting started](docs/getting-started.md#installing-a-downloaded-release). Either way it needs
+React 19, and Node.js 20.19 or 22.12 or later for the build.
 
 ## Quick start
 
