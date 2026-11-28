@@ -47,7 +47,7 @@ const libraryConfig: UserConfig = {
     rolldownOptions: {
       external: isExternal,
       // Bundling strips each file's own 'use client'. One banner keeps the whole library usable
-      // from React Server Components (Next.js App Router), where every part of it is client-side.
+      // from React Server Components, where every part of it is client-side.
       output: { banner: "'use client';" },
     },
   },

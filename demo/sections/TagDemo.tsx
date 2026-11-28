@@ -7,7 +7,7 @@ import demo from './demo.module.scss';
 const TOPICS = ['Motion', 'Canvas', 'Accessibility', 'Typography'];
 const ALL_SKILLS = ['React', 'TypeScript', 'SCSS', 'Canvas'];
 
-const CODE = `<Tag label="Next.js" />
+const CODE = `<Tag label="React" />
 
 <Tag label="Motion" active={isActive} onClick={toggleMotion} />
 
@@ -34,7 +34,7 @@ export default function TagDemo(heading: DemoHeading) {
         <div>
           <p className={demo.caption}>Plain</p>
           <div className={demo.row}>
-            <Tag label="Next.js" />
+            <Tag label="React" />
             <Tag label="SCSS" />
             <Tag label="Vitest" />
           </div>

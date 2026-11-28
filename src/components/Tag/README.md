@@ -14,7 +14,7 @@ enforces it.
 ```tsx
 import { Tag } from 'react-shared-components';
 
-<Tag label="Next.js" />
+<Tag label="React" />
 
 <Tag label="Motion" active={isMotionOn} onClick={toggleMotion} />
 

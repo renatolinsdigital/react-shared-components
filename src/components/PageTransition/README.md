@@ -8,8 +8,7 @@ routers: give it the current pathname and it fades on every navigation.
 ```tsx
 import { PageTransition } from 'react-shared-components';
 
-// Next.js App Router, in a client layout
-const pathname = usePathname();
+// A server-rendered page: show the first page at once, fade later navigations
 <PageTransition transitionKey={pathname} appear={false}>{children}</PageTransition>
 
 // React Router
@@ -33,10 +32,10 @@ const { pathname } = useLocation();
 ## Server rendering
 
 With the default `appear`, the wrapper renders at `opacity: 0` and fades in only after the
-component mounts in the browser. On a server-rendered page (Next.js, TanStack Start, Remix) that
-leaves the page blank in the server HTML until the scripts load and hydrate: seconds on a slow
-phone, and for good if they fail. Pass `appear={false}` there. The first page then shows in the
-server HTML, and every later navigation still fades.
+component mounts in the browser. On a server-rendered page that leaves the page blank in the
+server HTML until the scripts load and hydrate: seconds on a slow phone, and for good if they
+fail. Pass `appear={false}` there. The first page then shows in the server HTML, and every later
+navigation still fades.
 
 A page whose own entrances start hidden (a GSAP `from()` run in an effect) will show them flash
 once `appear` is off: the content is visible in the first paint, hidden when the effect runs,

@@ -17,8 +17,8 @@ come in dark and light themes, take every visible word as a prop, and ship with 
   link, and toggles carry `aria-pressed`.
 - **One stylesheet, no reset.** Each component sets the box model, margins and fonts it relies
   on, so it looks right in an app with no CSS reset.
-- **Plain React or Next.js.** One ES module with `'use client'` at the top, so it works in a Vite
-  app and in the Next.js App Router alike.
+- **Plain React.** One ES module with no framework behind it: React and React DOM 19 are the only
+  peer dependencies.
 
 ## Contents
 
@@ -27,7 +27,6 @@ come in dark and light themes, take every visible word as a prop, and ship with 
 - [Components](#components)
 - [Theming](#theming)
 - [Text and language](#text-and-language)
-- [Next.js](#nextjs)
 - [The demo site](#the-demo-site)
 - [How the project builds](#how-the-project-builds)
 - [Deploying the demo](#deploying-the-demo)
@@ -195,37 +194,6 @@ The components name three fonts and fall back to system fonts without them. Load
 No component holds a word of interface text. Anything a visitor reads arrives as a prop:
 `Select`'s `placeholder`, `TagFilter`'s `allLabel`, `Tag`'s `removeLabel`, `ToastProvider`'s
 `dismissLabel`, `MarkdownEditor`'s `labels`. Pass them in the page's language.
-
-## Next.js
-
-The bundle starts with `'use client'`, so every component is a client component and can be
-rendered from Server Components in the App Router. Import `styles.css` in the root
-`app/layout.tsx`.
-
-Two components are plain React where Next.js has its own tools:
-
-- `PageTransition` fades in when its `transitionKey` changes. To fade on every navigation, hand
-  it the pathname from a small client component. `appear={false}` keeps the server-rendered
-  page visible on the first load, instead of blank until the scripts run:
-
-  ```tsx
-  'use client';
-
-  import type { ReactNode } from 'react';
-  import { usePathname } from 'next/navigation';
-  import { PageTransition } from 'react-shared-components';
-
-  export default function RouteTransition({ children }: { children: ReactNode }) {
-    return (
-      <PageTransition transitionKey={usePathname()} appear={false}>
-        {children}
-      </PageTransition>
-    );
-  }
-  ```
-
-- `ShimmerImage` is a plain `<img>`, so it skips the `next/image` optimizer. Pass `srcSet` and
-  `sizes` when responsive images matter; its README has more.
 
 ## The demo site
 

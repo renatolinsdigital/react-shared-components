@@ -5,8 +5,8 @@ map: what each component does, how the build, the theming and the demo work.
 
 ## Rules
 
-- `src/` knows nothing about any app: no router, no framework imports (`next/*`), no interface
-  text. Text a visitor reads arrives as a prop.
+- `src/` knows nothing about any app: no router, no framework imports, no interface text. Text a
+  visitor reads arrives as a prop.
 - No GSAP. A component or hook that needs it belongs in the renato-lins site, not here: the
   library dropped `LogoMark` (1.0.2) and `useCountUp` (1.0.3) for that reason, and GSAP is no
   longer a dependency of any kind. Canvas effects run on `requestAnimationFrame`.
@@ -41,10 +41,13 @@ server does not tree-shake, so it can look right while the deployed demo (Vercel
 ## Origin
 
 The code came from `src/shared` in the renato-lins site (`D:/projects/nextjs/renato-lins`), which
-now installs this library from GitHub by its release tag. The site keeps what needs Next.js (a
-`next/image` `ShimmerImage`, and a wrapper that feeds the pathname to `PageTransition`) and
-everything that runs on GSAP, which this library once carried: `LogoMark` and `useCountUp`. A fix
-to `ShimmerImage` probably belongs in both.
+now installs this library from GitHub by its release tag. The site keeps what depends on its
+framework (its own `ShimmerImage` on the framework's image component, and a wrapper that feeds
+the pathname to `PageTransition`) and everything that runs on GSAP, which this library once
+carried: `LogoMark` and `useCountUp`. A fix to `ShimmerImage` probably belongs in both.
+
+The library is plain React, and its docs and demo name no framework. The `'use client'` banner
+the build puts on the bundle stays: plain React apps ignore it, and the site needs it.
 
 ## Releasing
 

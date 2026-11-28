@@ -45,8 +45,8 @@ except `onLoad`, which the component uses.
   an image that is already complete, so it never shimmers forever after server rendering.
 - Visitors who ask for reduced motion get no shimmer sweep and no blur, only the fade.
 
-## Next.js
+## Responsive images
 
-This is a plain `<img>`, so it does not go through the `next/image` optimizer. Pass `srcSet` and
-`sizes` yourself when responsive images matter, or use a CDN that resizes by URL (the demo asks
-Unsplash for `?w=800`).
+This is a plain `<img>`, with no image optimizer behind it. Pass `srcSet` and `sizes` yourself
+when responsive images matter, or use a CDN that resizes by URL (the demo asks Unsplash for
+`?w=800`).

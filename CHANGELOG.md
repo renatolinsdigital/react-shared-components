@@ -101,9 +101,9 @@ change that breaks them waits for 2.0.0.
 
 ### Changed (from the site's copy)
 
-- `ShimmerImage` renders a plain `<img>` instead of `next/image`, and reveals an image that
-  finished loading before hydration.
-- `PageTransition` takes a `transitionKey` prop instead of reading the Next.js pathname.
+- `ShimmerImage` renders a plain `<img>` instead of the framework's image component, and reveals
+  an image that finished loading before hydration.
+- `PageTransition` takes a `transitionKey` prop instead of reading the router's pathname.
 - Components set their own box model, margins and fonts, so they no longer need the site's CSS
   reset.
 

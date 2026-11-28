@@ -4,8 +4,8 @@ import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import demo from './demo.module.scss';
 
-const CODE = `// In a Next.js layout, fade on every navigation:
-const pathname = usePathname();
+const CODE = `// Fade on every navigation: key it by the router's pathname
+const { pathname } = useLocation();
 
 <PageTransition transitionKey={pathname}>{children}</PageTransition>`;
 
