@@ -35,7 +35,11 @@
   color: $color-bg;
   background: $color-accent;
 
+  // Comes after .clickable:hover at the same specificity, so a pressed tag keeps its dark text
+  // instead of turning accent on accent
   &:hover {
+    border-color: $color-accent-hover;
+    color: $color-bg;
     background: $color-accent-hover;
   }
 }

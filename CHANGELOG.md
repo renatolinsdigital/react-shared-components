@@ -6,6 +6,14 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-27
+
+### Fixed
+
+- A pressed `Tag` that can be clicked (`active` with `onClick`, which includes the selected chip
+  of `TagFilter`) lost its label on hover: the text turned the accent colour over the accent
+  fill. It now keeps its dark text on the lighter hover fill, in both themes.
+
 ## [1.1.0] - 2026-10-26
 
 ### Added
