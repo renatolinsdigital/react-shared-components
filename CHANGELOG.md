@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-11-28
+
 ### Added
 
 - `SideNav`, a vertical menu of links, loose or in titled groups, with an optional icon on each

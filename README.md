@@ -58,7 +58,7 @@ server rendering.
 The package is not on npm. Install a release from GitHub by its tag:
 
 ```bash
-npm install github:renatolinsdigital/react-shared-components#v2.0.0
+npm install github:renatolinsdigital/react-shared-components#v2.1.0
 ```
 
 It needs React 19, and Node.js 20.19 or 22.12 or later for the build that runs during the
