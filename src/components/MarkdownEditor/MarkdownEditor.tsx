@@ -27,13 +27,19 @@ export interface MarkdownEditorLabels {
   preview: string;
   /** Inserted when a wrapping action (bold, link) runs with nothing selected. */
   sampleText: string;
+  /**
+   * Read by screen readers with the text area, to say how to leave it, such as "Tab indents.
+   * Press Escape, then Tab, to leave the editor."
+   */
+  tabHint?: string;
 }
 
 export interface MarkdownEditorProps {
   value: string;
   onChange: (value: string) => void;
   labels: MarkdownEditorLabels;
-  label?: string;
+  /** Shown above the editor and tied to its text area, which has no other name. */
+  label: string;
   placeholder?: string;
 }
 
@@ -81,7 +87,10 @@ export default function MarkdownEditor({
   placeholder,
 }: MarkdownEditorProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  // Set by Escape, so the next Tab moves focus on instead of indenting
+  const releaseTabRef = useRef(false);
   const textareaId = useId();
+  const tabHintId = useId();
 
   // Grow the textarea with its content
   useEffect(() => {
@@ -137,9 +146,12 @@ export default function MarkdownEditor({
       ];
     });
 
-  // Tab inserts an indent instead of moving focus out of the editor
+  // Tab inserts an indent. Shift+Tab still moves focus back, and Escape lets the next Tab move it
+  // on, so a keyboard user is never shut inside the editor.
   const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.key !== 'Tab') return;
+    const tabReleased = releaseTabRef.current;
+    releaseTabRef.current = event.key === 'Escape';
+    if (event.key !== 'Tab' || event.shiftKey || tabReleased) return;
     event.preventDefault();
     replaceSelection((selectionStart, selectionEnd) => [
       value.substring(0, selectionStart) + TAB_INDENT + value.substring(selectionEnd),
@@ -149,11 +161,9 @@ export default function MarkdownEditor({
 
   return (
     <div className={styles.editor}>
-      {label && (
-        <label className={styles.label} htmlFor={textareaId}>
-          {label}
-        </label>
-      )}
+      <label className={styles.label} htmlFor={textareaId}>
+        {label}
+      </label>
 
       <div className={styles.toolbar}>
         {TOOLBAR_GROUPS.map((actions, groupIndex) => (
@@ -183,8 +193,17 @@ export default function MarkdownEditor({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={handleKeyDown}
+          onBlur={() => {
+            releaseTabRef.current = false;
+          }}
           placeholder={placeholder}
+          aria-describedby={labels.tabHint ? tabHintId : undefined}
         />
+        {labels.tabHint && (
+          <span id={tabHintId} className={styles.visuallyHidden}>
+            {labels.tabHint}
+          </span>
+        )}
       </div>
 
       {value.trim() && (

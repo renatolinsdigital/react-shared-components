@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ToastProvider, useToast } from './ToastProvider';
 
@@ -56,5 +56,29 @@ describe('ToastProvider', () => {
 
     act(() => vi.advanceTimersByTime(400 + EXIT_ANIMATION_MS));
     expect(screen.getAllByText('Project saved.')).toHaveLength(1);
+  });
+
+  it('announces a toast through a live region that is there before it', () => {
+    renderWithToasts();
+
+    // A region that arrives with its content is not announced, so it waits empty
+    const liveRegion = screen.getByRole('status');
+    expect(liveRegion).toBeEmptyDOMElement();
+    expect(liveRegion).toHaveAttribute('aria-atomic', 'false');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    expect(within(liveRegion).getByText('Project saved.')).toBeInTheDocument();
+  });
+
+  it('reads the message before the close button, and not the variant icon', () => {
+    renderWithToasts();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    const message = screen.getByText('Project saved.');
+    const closeButton = screen.getByRole('button', { name: 'Dismiss' });
+    expect(message.compareDocumentPosition(closeButton)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(screen.getByText('✓')).toHaveAttribute('aria-hidden', 'true');
   });
 });

@@ -38,6 +38,7 @@ The wrapper gets `position: relative; overflow: hidden` and no size. Give it one
 | `children`      | `ReactNode`             | none    | Rendered above the canvas.                                     |
 | `config`        | `Partial<MatrixConfig>` | none    | Merged over `MATRIX_CONFIG`. Changes apply live. See below.    |
 | `canvasOpacity` | `number`                | `1`     | CSS opacity of the canvas, 0 to 1. Dims the whole effect.      |
+| `paused`        | `boolean`               | `false` | Holds the rain on its current frame; false starts it again.    |
 | `as`            | `ElementType`           | `'div'` | The wrapper element, such as `'section'` or `'footer'`.        |
 | `className`     | `string`                | none    | Added to the wrapper.                                          |
 | `style`         | `CSSProperties`         | none    | Inline styles on the wrapper.                                  |
@@ -81,7 +82,27 @@ component merge on every render.
   which gives the flicker.
 - When a stream's tail leaves the bottom, the column either restarts near the top or pauses for a
   while, by `columnDensity`.
-- Unmounting cancels the animation frame and disconnects the observer.
+- While still (paused, or with reduced motion), there is no loop: a resize or a config change
+  draws one new frame, with the streams scattered over the canvas.
+- Unmounting cancels the animation frame and disconnects the observers.
+
+## Accessibility
+
+- The canvas is decorative and hidden from screen readers (`aria-hidden`). The children over it
+  are read as usual.
+- For visitors who prefer reduced motion, the rain draws one still frame and stops. It follows the
+  setting if it changes while the page is open.
+- Motion that runs on its own for more than five seconds should come with a way to pause it
+  (WCAG 2.2.2). `paused` is the switch for a control the app provides:
+
+  ```tsx
+  const [paused, setPaused] = useState(false);
+
+  <MatrixContainer config={config} paused={paused}>...</MatrixContainer>
+  <Button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>
+    Pause animation
+  </Button>
+  ```
 
 ## Theme note
 

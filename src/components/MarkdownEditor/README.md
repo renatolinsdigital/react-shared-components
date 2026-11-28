@@ -28,6 +28,7 @@ const EDITOR_LABELS: MarkdownEditorLabels = {
   },
   preview: 'Preview',
   sampleText: 'text',
+  tabHint: 'Tab indents. Press Escape, then Tab, to leave the editor.',
 };
 
 const [content, setContent] = useState('');
@@ -48,16 +49,17 @@ const [content, setContent] = useState('');
 | `value`       | `string`                  | required | The Markdown source. The editor is controlled.     |
 | `onChange`    | `(value: string) => void` | required | Called with the whole new text on every edit.      |
 | `labels`      | `MarkdownEditorLabels`    | required | The editor's own text. See below.                  |
-| `label`       | `string`                  | none     | Shown above the toolbar and tied to the text area. |
+| `label`       | `string`                  | required | Shown above the toolbar and tied to the text area. |
 | `placeholder` | `string`                  | none     | Shown while the text area is empty.                |
 
 ### `MarkdownEditorLabels`
 
-| Field        | Type                             | Description                                                 |
-| ------------ | -------------------------------- | ----------------------------------------------------------- |
-| `actions`    | `Record<MarkdownAction, string>` | The tooltip and accessible name of each toolbar button.     |
-| `preview`    | `string`                         | The heading over the preview.                               |
-| `sampleText` | `string`                         | Inserted when a wrapping action runs with nothing selected. |
+| Field        | Type                             | Description                                                           |
+| ------------ | -------------------------------- | --------------------------------------------------------------------- |
+| `actions`    | `Record<MarkdownAction, string>` | The tooltip and accessible name of each toolbar button.               |
+| `preview`    | `string`                         | The heading over the preview.                                         |
+| `sampleText` | `string`                         | Inserted when a wrapping action runs with nothing selected.           |
+| `tabHint`    | `string`                         | Optional. Read by screen readers with the text area: how to leave it. |
 
 ## Toolbar actions
 
@@ -87,13 +89,25 @@ const [content, setContent] = useState('');
 ## Behaviour
 
 - The text area grows with its content, from a minimum of 200px. It never shows a scrollbar.
-- Tab inserts two spaces instead of moving focus.
+- Tab inserts two spaces instead of moving focus. Shift+Tab moves focus back as usual, and
+  Escape, then Tab, moves it on.
 - The preview appears once there is text, rendered by [`Markdown`](../Markdown/README.md) with a
   full set of prose styles (headings, lists, quotes, code, tables, images).
 - The toolbar is sticky, so it stays in reach while a long text scrolls.
 
+## Accessibility
+
+- `label` is required: it is the text area's only name, since no other attribute passes through
+  to it.
+- Every toolbar button is named by `labels.actions`, which needs a name for each action, so no
+  button can go unnamed. The name is also its tooltip.
+- Tab indents, so the editor gives the keyboard two ways out: Shift+Tab moves focus back, and
+  Escape, then Tab, moves it on. Any other key after Escape makes Tab indent again. Pass
+  `labels.tabHint` to tell screen reader users; it describes the text area
+  (`aria-describedby`) and is not shown.
+- The text area drops the browser outline, and its box shows the accent ring of the other fields
+  while it has focus.
+
 ## Known limitations
 
-- Tab and Shift+Tab are both caught for indenting, so a keyboard user cannot tab out of the text
-  area. They have to click elsewhere. An escape hatch (such as Esc, then Tab) is still to do.
 - The toolbar sticks to `top: 0`, so under a sticky page header it slides beneath the header.

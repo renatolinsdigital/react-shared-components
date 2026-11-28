@@ -49,6 +49,7 @@ export default function Overview() {
         activeTag={activeGroup}
         onTagClick={setActiveGroup}
         allLabel="All"
+        groupLabel="Filter the components by group"
       />
 
       {/* Keyed by the filter, so the cards replay their entrance on every change */}

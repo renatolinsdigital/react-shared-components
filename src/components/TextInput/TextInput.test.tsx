@@ -20,4 +20,39 @@ describe('TextInput', () => {
 
     expect(screen.getByText('Please enter a valid URL')).toBeVisible();
   });
+
+  it('reads its error with the field and marks the field invalid', () => {
+    render(<TextInput label="Cover" error="Please enter a valid URL" />);
+
+    const input = screen.getByRole('textbox', { name: 'Cover' });
+    expect(input).toHaveAccessibleDescription('Please enter a valid URL');
+    expect(input).toBeInvalid();
+  });
+
+  it('keeps a description given by the caller next to the error', () => {
+    render(
+      <>
+        <p id="cover-hint">A link to a JPEG</p>
+        <TextInput label="Cover" aria-describedby="cover-hint" error="Please enter a valid URL" />
+      </>,
+    );
+
+    expect(screen.getByRole('textbox', { name: 'Cover' })).toHaveAccessibleDescription(
+      'A link to a JPEG Please enter a valid URL',
+    );
+  });
+
+  it('is valid and undescribed without an error', () => {
+    render(<TextInput label="Cover" />);
+
+    const input = screen.getByRole('textbox', { name: 'Cover' });
+    expect(input).toBeValid();
+    expect(input).not.toHaveAttribute('aria-describedby');
+  });
+
+  it('takes its name from aria-label when there is no visible label', () => {
+    render(<TextInput aria-label="Search posts" type="search" />);
+
+    expect(screen.getByRole('searchbox', { name: 'Search posts' })).toBeInTheDocument();
+  });
 });

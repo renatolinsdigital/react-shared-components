@@ -20,6 +20,12 @@ export interface OrbitalDotsProps {
    * Default: 1
    */
   canvasOpacity?: number;
+  /**
+   * Stops the dots on their current frame, and starts them again when false. Gives the app a way
+   * to offer a pause control. The dots also hold still while the reader prefers reduced motion.
+   * Default: false
+   */
+  paused?: boolean;
   /** Merged onto the wrapper element alongside the internal `.wrapper` class. */
   className?: string;
   style?: React.CSSProperties;
@@ -62,13 +68,21 @@ interface FloatingSymbol {
  * `position: relative; z-index: 1` layer.
  *
  * The canvas auto-sizes to fill the wrapper via ResizeObserver and cleans up
- * on unmount (cancelAnimationFrame + ResizeObserver.disconnect).
+ * on unmount (cancelAnimationFrame + ResizeObserver.disconnect). It is
+ * decorative, so it is hidden from assistive technology. While `paused` is set,
+ * or the reader prefers reduced motion, it draws one still frame instead.
  *
  * @see README.md for full algorithm and config documentation.
  */
 const OrbitalDots = React.forwardRef<HTMLElement, OrbitalDotsProps>(
-  ({ children, config, canvasOpacity = 1, className, style, id, as: Tag = 'div' }, ref) => {
+  (
+    { children, config, canvasOpacity = 1, paused = false, className, style, id, as: Tag = 'div' },
+    ref,
+  ) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const pausedRef = useRef(paused);
+    // Runs or stops the loop. Set by the setup effect, called when `paused` changes.
+    const syncMotionRef = useRef<(() => void) | null>(null);
 
     // Capture merged config once at mount. This avoids re-running the effect when
     // an inline config object is passed (new reference every render).
@@ -82,10 +96,15 @@ const OrbitalDots = React.forwardRef<HTMLElement, OrbitalDotsProps>(
 
       const cfg = cfgRef.current;
       const [r, g, b] = cfg.color.split(',').map(Number);
+      const reducedMotion =
+        typeof window.matchMedia === 'function'
+          ? window.matchMedia('(prefers-reduced-motion: reduce)')
+          : null;
+      const isStill = () => pausedRef.current || Boolean(reducedMotion?.matches);
 
       let dots: Dot[] = [];
       let symbols: FloatingSymbol[] = [];
-      let rafId: number;
+      let rafId: number | null = null;
       let lastTickTime = 0;
 
       // ── Initialise dots scattered across the canvas ──────────────────────
@@ -132,24 +151,8 @@ const OrbitalDots = React.forwardRef<HTMLElement, OrbitalDotsProps>(
         });
       };
 
-      // ── Resize: resync canvas pixels to CSS size, reinit data ─────────────
-      const resize = () => {
-        canvas.width = canvas.offsetWidth;
-        canvas.height = canvas.offsetHeight;
-        initDots();
-        initSymbols();
-      };
-      resize();
-
-      const ro = new ResizeObserver(resize);
-      ro.observe(canvas);
-
-      // ── Animation loop ─────────────────────────────────────────────────────
-      const tick = (timestamp: number) => {
-        rafId = requestAnimationFrame(tick);
-        if (timestamp - lastTickTime < cfg.tickMs) return;
-        lastTickTime = timestamp;
-
+      // ── One frame: move the dots a step, then draw everything ─────────────
+      const drawFrame = () => {
         const w = canvas.width;
         const h = canvas.height;
         ctx.clearRect(0, 0, w, h);
@@ -231,13 +234,54 @@ const OrbitalDots = React.forwardRef<HTMLElement, OrbitalDotsProps>(
         }
       };
 
-      rafId = requestAnimationFrame(tick);
+      // ── Resize: resync canvas pixels to CSS size, reinit data ─────────────
+      // Resizing clears the canvas, so a still one is drawn again.
+      const resize = () => {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        initDots();
+        initSymbols();
+        if (isStill()) drawFrame();
+      };
+
+      // ── Animation loop ─────────────────────────────────────────────────────
+      const tick = (timestamp: number) => {
+        rafId = requestAnimationFrame(tick);
+        if (timestamp - lastTickTime < cfg.tickMs) return;
+        lastTickTime = timestamp;
+        drawFrame();
+      };
+
+      // Runs the loop, or stops it on the frame it last drew
+      const syncMotion = () => {
+        if (isStill()) {
+          if (rafId !== null) cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (rafId === null) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      resize();
+      syncMotion();
+      syncMotionRef.current = syncMotion;
+
+      const ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+      reducedMotion?.addEventListener('change', syncMotion);
 
       return () => {
-        cancelAnimationFrame(rafId);
+        if (rafId !== null) cancelAnimationFrame(rafId);
         ro.disconnect();
+        reducedMotion?.removeEventListener('change', syncMotion);
+        syncMotionRef.current = null;
       };
     }, []);
+
+    useEffect(() => {
+      pausedRef.current = paused;
+      syncMotionRef.current?.();
+    }, [paused]);
 
     const classes = [styles.wrapper, className].filter(Boolean).join(' ');
 
@@ -246,6 +290,7 @@ const OrbitalDots = React.forwardRef<HTMLElement, OrbitalDotsProps>(
         <canvas
           ref={canvasRef}
           className={styles.canvas}
+          aria-hidden="true"
           style={canvasOpacity !== 1 ? { opacity: canvasOpacity } : undefined}
         />
         <div className={styles.content}>{children}</div>

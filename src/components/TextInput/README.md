@@ -20,12 +20,12 @@ import { TextInput } from 'react-shared-components';
 
 ## Props
 
-| Prop        | Type     | Default   | Description                                                 |
-| ----------- | -------- | --------- | ----------------------------------------------------------- |
-| `label`     | `string` | none      | Shown above the input and tied to it.                       |
-| `error`     | `string` | none      | Turns the border red and shows the message below the input. |
-| `id`        | `string` | generated | Kept when given; otherwise one comes from `useId()`.        |
-| `className` | `string` | none      | Added to the wrapper, not the input.                        |
+| Prop        | Type     | Default   | Description                                                                          |
+| ----------- | -------- | --------- | ------------------------------------------------------------------------------------ |
+| `label`     | `string` | none      | Shown above the input and tied to it. Without it, pass `aria-label`.                 |
+| `error`     | `string` | none      | Turns the border red, shows the message below the input and marks the input invalid. |
+| `id`        | `string` | generated | Kept when given; otherwise one comes from `useId()`.                                 |
+| `className` | `string` | none      | Added to the wrapper, not the input.                                                 |
 
 Every other `<input>` attribute (`type`, `value`, `onChange`, `required`, `autoComplete`) passes
 straight through to the input.
@@ -34,9 +34,11 @@ straight through to the input.
 
 - The `<label>` points at the input with `htmlFor`, so a screen reader announces the field by its
   label and a click on the label focuses the input.
+- With no visible label, name the input with `aria-label` (or `aria-labelledby`), which passes
+  through: `<TextInput aria-label="Search posts" type="search" />`.
+- An `error` describes the input (`aria-describedby`) and sets `aria-invalid`, so a screen reader
+  reads the message with the field. A description the caller passes in `aria-describedby` is
+  kept, with the error after it.
+- The error is not announced the moment it appears. On a failed submit, move focus to the first
+  field with an error, and it is read then.
 - On focus the border turns accent and a soft accent ring appears in place of the browser outline.
-
-## Known limitations
-
-- The error message is not yet tied to the input with `aria-describedby`, and the input does not
-  set `aria-invalid`. A screen reader user hears the error only by reading on past the field.

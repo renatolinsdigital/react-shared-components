@@ -23,6 +23,12 @@ export interface MatrixContainerProps {
    * Default: 1
    */
   canvasOpacity?: number;
+  /**
+   * Stops the rain on its current frame, and starts it again when false. Gives the app a way to
+   * offer a pause control. The rain also holds still while the reader prefers reduced motion.
+   * Default: false
+   */
+  paused?: boolean;
   /** Merged onto the wrapper element alongside the internal `.wrapper` class */
   className?: string;
   style?: React.CSSProperties;
@@ -43,22 +49,33 @@ export interface MatrixContainerProps {
  * rendered on top of the canvas via a `position: relative; z-index: 1` layer.
  *
  * The canvas auto-sizes to fill the wrapper via ResizeObserver and cleans up
- * on unmount (cancelAnimationFrame + ResizeObserver.disconnect).
+ * on unmount (cancelAnimationFrame + ResizeObserver.disconnect). It is
+ * decorative, so it is hidden from assistive technology. While `paused` is set,
+ * or the reader prefers reduced motion, it draws one still frame instead.
  *
  * @see README.md for full algorithm and config documentation.
  */
 const MatrixContainer = React.forwardRef<HTMLElement, MatrixContainerProps>(
-  ({ children, config, canvasOpacity = 1, className, style, id, as: Tag = 'div' }, ref) => {
+  (
+    { children, config, canvasOpacity = 1, paused = false, className, style, id, as: Tag = 'div' },
+    ref,
+  ) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const pausedRef = useRef(paused);
 
     // Merged once at mount, then mutated in place by the live-config effect.
     // The tick loop closes over this same object, so an update is picked up
     // on the next frame with no restart.
     const cfgRef = useRef<MatrixConfig>({ ...MATRIX_CONFIG, ...config });
 
-    // Re-measures the canvas and re-rolls the drops. Set by the setup effect,
-    // called by the live-config effect when the grid or density changes.
-    const regridRef = useRef<((immediate: boolean) => void) | null>(null);
+    // Set by the setup effect for the effects that follow a prop: `regrid`
+    // re-measures the canvas and re-rolls the drops, `redraw` repaints a still
+    // canvas, and `syncMotion` runs or stops the loop.
+    const controlsRef = useRef<{
+      regrid: (immediate: boolean) => void;
+      redraw: () => void;
+      syncMotion: () => void;
+    } | null>(null);
 
     useEffect(() => {
       const canvas = canvasRef.current;
@@ -67,11 +84,16 @@ const MatrixContainer = React.forwardRef<HTMLElement, MatrixContainerProps>(
       if (!ctx) return;
 
       const cfg = cfgRef.current;
+      const reducedMotion =
+        typeof window.matchMedia === 'function'
+          ? window.matchMedia('(prefers-reduced-motion: reduce)')
+          : null;
+      const isStill = () => pausedRef.current || Boolean(reducedMotion?.matches);
 
       // drops[col] = row index of the leading glyph in column col.
       // Negative values mean the stream hasn't entered the canvas yet.
       let drops: number[] = [];
-      let rafId: number;
+      let rafId: number | null = null;
       let lastTickTime = 0;
 
       // Each cell is a square: column width = row height = font size
@@ -94,24 +116,8 @@ const MatrixContainer = React.forwardRef<HTMLElement, MatrixContainerProps>(
         });
       };
 
-      const resize = (immediate = false) => {
-        canvas.width = canvas.offsetWidth;
-        canvas.height = canvas.offsetHeight;
-        initDrops(columnCount(), immediate);
-      };
-      resize();
-      regridRef.current = resize;
-
-      const ro = new ResizeObserver(() => resize());
-      ro.observe(canvas);
-
-      const tick = (timestamp: number) => {
-        rafId = requestAnimationFrame(tick);
-
-        // Throttle: only redraw once per tickMs interval
-        if (timestamp - lastTickTime < cfg.tickMs) return;
-        lastTickTime = timestamp;
-
+      // Draws one frame and moves every stream down a row
+      const drawFrame = () => {
         const cellSize = cfg.fontSize;
         const columns = columnCount();
         const canvasHeight = canvas.height;
@@ -149,11 +155,53 @@ const MatrixContainer = React.forwardRef<HTMLElement, MatrixContainerProps>(
         }
       };
 
-      rafId = requestAnimationFrame(tick);
+      // Resizing clears the canvas, so a still one is drawn again. Its streams
+      // are scattered over it, since a single frame never sees them arrive.
+      const resize = (immediate = false) => {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        initDrops(columnCount(), immediate || isStill());
+        if (isStill()) drawFrame();
+      };
+
+      const tick = (timestamp: number) => {
+        rafId = requestAnimationFrame(tick);
+
+        // Throttle: only redraw once per tickMs interval
+        if (timestamp - lastTickTime < cfg.tickMs) return;
+        lastTickTime = timestamp;
+        drawFrame();
+      };
+
+      // Runs the loop, or stops it on the frame it last drew
+      const syncMotion = () => {
+        if (isStill()) {
+          if (rafId !== null) cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (rafId === null) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      resize();
+      syncMotion();
+      controlsRef.current = {
+        regrid: resize,
+        redraw: () => {
+          if (isStill()) drawFrame();
+        },
+        syncMotion,
+      };
+
+      const ro = new ResizeObserver(() => resize());
+      ro.observe(canvas);
+      reducedMotion?.addEventListener('change', syncMotion);
 
       return () => {
-        cancelAnimationFrame(rafId);
+        if (rafId !== null) cancelAnimationFrame(rafId);
         ro.disconnect();
+        reducedMotion?.removeEventListener('change', syncMotion);
+        controlsRef.current = null;
       };
     }, []);
 
@@ -171,8 +219,15 @@ const MatrixContainer = React.forwardRef<HTMLElement, MatrixContainerProps>(
         nextConfig.columnDensity !== cfgRef.current.columnDensity;
 
       Object.assign(cfgRef.current, nextConfig);
-      if (needsRegrid) regridRef.current?.(true);
+      // A still canvas shows any other change, such as a new colour, at once
+      if (needsRegrid) controlsRef.current?.regrid(true);
+      else controlsRef.current?.redraw();
     }, [config]);
+
+    useEffect(() => {
+      pausedRef.current = paused;
+      controlsRef.current?.syncMotion();
+    }, [paused]);
 
     const classes = [styles.wrapper, className].filter(Boolean).join(' ');
 
@@ -181,6 +236,7 @@ const MatrixContainer = React.forwardRef<HTMLElement, MatrixContainerProps>(
         <canvas
           ref={canvasRef}
           className={styles.canvas}
+          aria-hidden="true"
           style={canvasOpacity !== 1 ? { opacity: canvasOpacity } : undefined}
         />
         <div className={styles.content}>{children}</div>

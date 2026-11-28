@@ -36,6 +36,24 @@ Every other `<button>` attribute (`type`, `onClick`, `disabled`, `aria-*`) passe
 | `ghost`     | Text only, faint background on hover | Cancel, close, minor actions |
 | `danger`    | Red outline, red tint on hover       | Delete and other destructive |
 
+## Accessibility
+
+- It is a native `<button>`: it takes focus, answers to Enter and Space, and keeps the browser's
+  focus ring.
+- Its accessible name is its text. A button that holds only an icon has no text to read, so give
+  it `aria-label`:
+
+  ```tsx
+  <Button type="button" variant="ghost" aria-label="Close the menu">
+    <CloseIcon aria-hidden="true" />
+  </Button>
+  ```
+
+- Nothing enforces that: `children` can be anything, and TypeScript cannot tell an icon from
+  text. The library's own icon buttons (`Tag`'s remove button, a toast's close button, the
+  `MarkdownEditor` toolbar) draw their icons themselves, so they require their names as props.
+- For a toggle, pass `aria-pressed`.
+
 ## Notes
 
 - The browser default for `type` is `submit`. Inside a form, a button that should not submit the

@@ -61,6 +61,41 @@
   }
 }
 
+// Reduced motion keeps the fades and drops the slide
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    max-height: 100px;
+    margin-bottom: 0;
+  }
+  to {
+    opacity: 0;
+    max-height: 0;
+    margin-bottom: -8px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation-name: fadeIn;
+
+    &.exiting {
+      animation-name: fadeOut;
+    }
+  }
+}
+
 // ── Variants ──
 // The variant's colour tints the opaque `bg-elevated` of `.toast` as an image layer above it. As
 // a background of its own, the translucent colour let the page show through the toast.

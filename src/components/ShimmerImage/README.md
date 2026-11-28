@@ -45,6 +45,12 @@ except `onLoad`, which the component uses.
   an image that is already complete, so it never shimmers forever after server rendering.
 - Visitors who ask for reduced motion get no shimmer sweep and no blur, only the fade.
 
+## Accessibility
+
+- `alt` is required. Describe the picture, or pass `""` for a decorative one, which screen
+  readers skip.
+- The shimmer layers are empty boxes with nothing to read.
+
 ## Responsive images
 
 This is a plain `<img>`, with no image optimizer behind it. Pass `srcSet` and `sizes` yourself

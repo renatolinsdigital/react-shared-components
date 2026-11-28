@@ -36,4 +36,19 @@ describe('TagFilter', () => {
     expect(screen.getByRole('button', { name: 'Motion' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'false');
   });
+
+  it('names its chips as a group when given a group label', () => {
+    render(
+      <TagFilter
+        tags={['Motion']}
+        activeTag={null}
+        onTagClick={() => {}}
+        allLabel="All"
+        groupLabel="Filter posts by topic"
+      />,
+    );
+
+    const group = screen.getByRole('group', { name: 'Filter posts by topic' });
+    expect(group).toContainElement(screen.getByRole('button', { name: 'Motion' }));
+  });
 });

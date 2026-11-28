@@ -1,8 +1,12 @@
-import { version } from '../package.json';
+import { author, version } from '../package.json';
 
 /** Facts about the library that the demo page prints. They come from package.json, so a release
  * updates the page with no edit here. */
 export const VERSION = version;
+
+export const AUTHOR = author;
+
+export const AUTHOR_URL = 'https://www.linkedin.com/in/renatolinsdigital/';
 
 export const REPO_URL = 'https://github.com/renatolinsdigital/react-shared-components';
 

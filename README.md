@@ -13,8 +13,10 @@ come in dark and light themes, take every visible word as a prop, and ship with 
 - **Themeable.** Colours are CSS custom properties: switch to light with one attribute, or
   override any token.
 - **Any language.** No component holds interface text. Labels arrive as props.
-- **Accessible.** Every field is tied to its label, everything clickable is a real `<button>` or
-  link, and toggles carry `aria-pressed`.
+- **Accessible.** Every control has a name for screen readers, and TypeScript requires the names
+  that would otherwise be missing. Errors are tied to their fields, toasts are announced, and
+  animation holds still for visitors who prefer reduced motion. See
+  [Accessibility](#accessibility).
 - **One stylesheet, no reset.** Each component sets the box model, margins and fonts it relies
   on, so it looks right in an app with no CSS reset.
 - **Plain React.** One ES module with no framework behind it: React and React DOM 19 are the only
@@ -27,6 +29,7 @@ come in dark and light themes, take every visible word as a prop, and ship with 
 - [Components](#components)
 - [Theming](#theming)
 - [Text and language](#text-and-language)
+- [Accessibility](#accessibility)
 - [The demo site](#the-demo-site)
 - [How the project builds](#how-the-project-builds)
 - [Deploying the demo](#deploying-the-demo)
@@ -192,8 +195,113 @@ The components name three fonts and fall back to system fonts without them. Load
 ## Text and language
 
 No component holds a word of interface text. Anything a visitor reads arrives as a prop:
-`Select`'s `placeholder`, `TagFilter`'s `allLabel`, `Tag`'s `removeLabel`, `ToastProvider`'s
-`dismissLabel`, `MarkdownEditor`'s `labels`. Pass them in the page's language.
+`Select`'s `placeholder`, `TagFilter`'s `allLabel` and `groupLabel`, `Tag`'s `removeLabel`,
+`ToastProvider`'s `dismissLabel`, `MarkdownEditor`'s `label` and `labels`. Pass them in the
+page's language. That includes the names only a screen reader hears: see
+[Accessibility](#accessibility).
+
+## Accessibility
+
+The components bring the roles, states and wiring; the app brings the words. Every name a screen
+reader reads arrives as a prop, in the page's language, and where a control would otherwise have
+no name at all, TypeScript requires the prop.
+
+### How each control gets its name
+
+| Component                         | Named by                                                    | Required                                  |
+| --------------------------------- | ----------------------------------------------------------- | ----------------------------------------- |
+| `TextInput`, `TextArea`, `Select` | `label`, tied to the field with `htmlFor`                   | No: without a visible label, `aria-label` |
+| `MarkdownEditor` text area        | `label`                                                     | Yes                                       |
+| `MarkdownEditor` toolbar buttons  | `labels.actions`, one name per button                       | Yes, every one                            |
+| `Tag` remove button (`×`)         | `removeLabel`                                               | Yes, whenever `onRemove` is set           |
+| Toast close button (`×`)          | `ToastProvider`'s `dismissLabel`                            | Yes                                       |
+| `Button`                          | Its text, or `aria-label` when it holds only an icon        | No: see below                             |
+| `Card` with `href`                | Its `title`; the description becomes its description        | Yes                                       |
+| `ShimmerImage`                    | `alt`, or `""` for a decorative picture                     | Yes                                       |
+| `TagFilter` row                   | `groupLabel`, which makes the row a named group             | No                                        |
+| `Section`                         | `aria-labelledby` or `aria-label`, which make it a landmark | No                                        |
+
+```tsx
+// A visible label names the field; without one, aria-label does
+<TextInput label="Email" type="email" />
+<TextInput aria-label="Search posts" type="search" />
+
+// A button's text is its name; an icon alone needs aria-label
+<Button type="button">Save</Button>
+<Button type="button" variant="ghost" aria-label="Close the menu">
+  <CloseIcon aria-hidden="true" />
+</Button>
+
+// The library's own icon buttons take their names as props
+<Tag label="SCSS" onRemove={removeScss} removeLabel="Remove SCSS" />
+<ToastProvider dismissLabel="Dismiss notification">{children}</ToastProvider>
+```
+
+Two places work differently from the rest:
+
+- **`Button` cannot enforce a name.** The library's own icon buttons draw their icons themselves,
+  so they can demand a name. `Button` renders whatever `children` it is given, and TypeScript
+  cannot tell text from an icon, so an icon-only `Button` without `aria-label` still compiles.
+  Naming it is up to the caller.
+- **The fields' `label` is optional, the editor's is not.** `TextInput`, `TextArea` and `Select`
+  pass every other attribute through, so `aria-label` or `aria-labelledby` can name them instead.
+  `MarkdownEditor` passes nothing through to its text area, so `label` is its only name and is
+  required.
+
+### States, errors and announcements
+
+- Clickable `Tag`s and `TagFilter` chips report `aria-pressed`.
+- `TextInput`'s `error` describes the input (`aria-describedby`) and sets `aria-invalid`, so a
+  screen reader reads it with the field. It is not announced when it appears: on a failed submit,
+  move focus to the first field with an error.
+- Toasts are announced. The stack is a polite live region (`role="status"`), there before the
+  first toast, so a screen reader reads each new message once it finishes what it is saying. The
+  variant's colour and icon do not reach it, so write the message to say what happened ("Could
+  not save the post").
+
+### Keyboard
+
+- Everything clickable is a `<button>` or a link, so it takes focus and answers to Enter (and
+  Space, for buttons). The library's buttons say `type="button"`, so none of them submits a form.
+- In `MarkdownEditor`, Tab indents. Shift+Tab moves focus back, and Escape, then Tab, moves it
+  on. `labels.tabHint` tells screen reader users how.
+- `useDragReorder`'s dragging needs a mouse. `moveItem` reorders from buttons, for the keyboard
+  and touch:
+
+  ```tsx
+  const { getItemProps, moveItem } = useDragReorder(tasks, setTasks);
+
+  <Button type="button" aria-label={`Move ${task} up`} onClick={() => moveItem(index, index - 1)}>
+    ↑
+  </Button>
+  ```
+
+- Fields and the editor show focus with an accent ring, link cards with an accent outline, and
+  buttons and tags with the browser's own focus ring.
+
+### Motion
+
+- For visitors who prefer reduced motion (`prefers-reduced-motion: reduce`): toasts fade without
+  sliding, cards do not lift, `ShimmerImage` has no sweep or blur, the line under the `PageHero`
+  title is drawn at once, and the canvases hold still. `MatrixContainer` and `OrbitalDots` draw
+  one frame and stop, and follow the setting if it changes while the page is open.
+  `PageTransition` keeps its fade, since nothing moves.
+- Motion that runs on its own for more than five seconds should come with a way to pause it
+  (WCAG 2.2.2). The pause control is the app's; the switch is `paused` on `MatrixContainer` and
+  `OrbitalDots`, and the third argument of `useRotatingMessage`:
+
+  ```tsx
+  const [paused, setPaused] = useState(false);
+
+  <MatrixContainer paused={paused}>...</MatrixContainer>
+  <Button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>
+    Pause animation
+  </Button>
+  ```
+
+- The canvases are decorative and hidden from screen readers. The content over them is not.
+
+Each component's README has the details under "Accessibility".
 
 ## The demo site
 
@@ -216,6 +324,21 @@ cd react-shared-components
 npm install
 npm run dev                    # http://localhost:5173
 ```
+
+### Why the demo lives in this repo
+
+The demo is a folder, not a second project: it shares the library's `package.json`, dependencies
+and Vite config, and only the build mode differs (see
+[How the project builds](#how-the-project-builds)). It stays out of `src/` so none of its page,
+layout or text ships in `dist/`. It lives here, rather than in an app that installs the library,
+because here:
+
+- it imports the library by its package name, like any app, so a missing export or a style that
+  fails to load shows up first;
+- it shows the current source, so a change appears in `npm run dev` with no release needed;
+- the page has no CSS reset, so a component that forgets its own `box-sizing` or margins looks
+  wrong instead of hiding behind an app's reset;
+- it runs on plain React with no framework, as the library does.
 
 ## How the project builds
 

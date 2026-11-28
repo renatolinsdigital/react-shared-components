@@ -23,19 +23,19 @@ import { Tag } from 'react-shared-components';
 
 ## Props
 
-| Prop          | Type         | Default  | Description                                                    |
-| ------------- | ------------ | -------- | -------------------------------------------------------------- |
-| `label`       | `string`     | required | The text.                                                      |
-| `active`      | `boolean`    | `false`  | Accent fill. On a clickable tag it is also its `aria-pressed`. |
-| `onClick`     | `() => void` | none     | Makes the whole tag a toggle button. Not with `onRemove`.      |
-| `onRemove`    | `() => void` | none     | Adds a remove button (`×`). Not with `onClick`.                |
-| `removeLabel` | `string`     | none     | The remove button's accessible name, such as `"Remove GSAP"`.  |
+| Prop          | Type         | Default  | Description                                                                             |
+| ------------- | ------------ | -------- | --------------------------------------------------------------------------------------- |
+| `label`       | `string`     | required | The text.                                                                               |
+| `active`      | `boolean`    | `false`  | Accent fill. On a clickable tag it is also its `aria-pressed`.                          |
+| `onClick`     | `() => void` | none     | Makes the whole tag a toggle button. Not with `onRemove`.                               |
+| `onRemove`    | `() => void` | none     | Adds a remove button (`×`). Not with `onClick`.                                         |
+| `removeLabel` | `string`     | none     | The remove button's accessible name, such as `"Remove GSAP"`. Required with `onRemove`. |
 
 ## Accessibility
 
 - Both buttons say `type="button"`, so a tag inside a form never submits it.
 - A clickable tag is a real `<button>`: it takes focus and answers to Enter and Space.
-- Always pass `removeLabel` with `onRemove`. The button shows only `×`, so without it a screen
-  reader has nothing to call it.
+- `removeLabel` is required with `onRemove`, and TypeScript rejects a removable tag without it.
+  The button shows only `×`, so without a name a screen reader has nothing to call it.
 
 To filter a list with a row of tags, use [`TagFilter`](../TagFilter/README.md).

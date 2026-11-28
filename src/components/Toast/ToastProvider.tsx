@@ -104,15 +104,25 @@ function ToastContainer({
   onDismiss: (id: string) => void;
   dismissLabel: string;
 }) {
-  if (toasts.length === 0) return null;
-
+  // A live region, there before the first toast: a screen reader announces a region's additions,
+  // but not a region that arrives with its content. Not atomic, so it reads only the new toast.
   return (
-    <div className={styles.container}>
+    <div className={styles.container} role="status" aria-atomic="false">
       {toasts.map((toast) => (
         <div
           key={toast.id}
           className={`${styles.toast} ${styles[toast.variant]} ${toast.isExiting ? styles.exiting : ''}`}
         >
+          <div className={styles.toastInner}>
+            <div className={styles.toastBody}>
+              <span className={styles.icon} aria-hidden="true">
+                {ICONS[toast.variant]}
+              </span>
+              <span className={styles.message}>{toast.message}</span>
+            </div>
+            <div className={styles.progress} style={{ animationDuration: `${toast.duration}ms` }} />
+          </div>
+          {/* After the message, so the message is read first; the styles place it top right */}
           <button
             type="button"
             className={styles.close}
@@ -121,13 +131,6 @@ function ToastContainer({
           >
             ×
           </button>
-          <div className={styles.toastInner}>
-            <div className={styles.toastBody}>
-              <span className={styles.icon}>{ICONS[toast.variant]}</span>
-              <span className={styles.message}>{toast.message}</span>
-            </div>
-            <div className={styles.progress} style={{ animationDuration: `${toast.duration}ms` }} />
-          </div>
         </div>
       ))}
     </div>

@@ -116,6 +116,10 @@
   color: $color-text-muted;
 }
 
+.reorderText {
+  flex: 1;
+}
+
 .dragging {
   opacity: 0.4;
 }

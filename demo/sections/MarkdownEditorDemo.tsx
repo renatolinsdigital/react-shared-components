@@ -23,13 +23,14 @@ const EDITOR_LABELS: MarkdownEditorLabels = {
   },
   preview: 'Preview',
   sampleText: 'text',
+  tabHint: 'Tab indents. Press Escape, then Tab, to leave the editor.',
 };
 
 const INITIAL_CONTENT = `## Project brief
 
 Select a word and press **B**, or put the cursor on a line and press **H2**.
 
-- Tab indents instead of leaving the field
+- Tab indents; Escape, then Tab, leaves the field
 - The preview below updates as you type`;
 
 const CODE = `<MarkdownEditor
@@ -40,6 +41,7 @@ const CODE = `<MarkdownEditor
     actions: { bold: 'Bold', italic: 'Italic', /* every MarkdownAction */ },
     preview: 'Preview',
     sampleText: 'text',
+    tabHint: 'Tab indents. Press Escape, then Tab, to leave the editor.',
   }}
 />`;
 

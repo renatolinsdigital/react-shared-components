@@ -46,4 +46,32 @@ describe('useRotatingMessage', () => {
 
     expect(result.current.message).toBe('one');
   });
+
+  it('holds the current message while paused, and rotates again once unpaused', () => {
+    const { result, rerender } = renderHook(
+      ({ paused }) => useRotatingMessage(['Open to work', 'Booked'], 1000, paused),
+      { initialProps: { paused: true } },
+    );
+
+    act(() => vi.advanceTimersByTime(5000));
+    expect(result.current).toEqual({ message: 'Open to work', isFading: false });
+
+    rerender({ paused: false });
+    act(() => vi.advanceTimersByTime(1000 + FADE_DURATION_MS));
+    expect(result.current.message).toBe('Booked');
+  });
+
+  it('brings a fading message back when paused mid-fade', () => {
+    const { result, rerender } = renderHook(
+      ({ paused }) => useRotatingMessage(['Open to work', 'Booked'], 1000, paused),
+      { initialProps: { paused: false } },
+    );
+    act(() => vi.advanceTimersByTime(1000));
+    expect(result.current.isFading).toBe(true);
+
+    rerender({ paused: true });
+    act(() => vi.advanceTimersByTime(5000));
+
+    expect(result.current).toEqual({ message: 'Open to work', isFading: false });
+  });
 });

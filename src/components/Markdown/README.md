@@ -25,6 +25,14 @@ import { Markdown } from 'react-shared-components';
 - Every link opens in a new tab with `rel="noopener noreferrer"`, so the new page gets no handle
   back to this one.
 
+## Accessibility
+
+The output is plain HTML, so its accessibility is the author's:
+
+- `![alt text](url)` gives an image its `alt`. Leave the brackets empty only for a decorative one.
+- `#` renders an `<h1>`. Under a page that has its own `<h1>`, start the Markdown at `##`.
+- A screen reader is not told that its links open in a new tab.
+
 ## Safety
 
 - Raw HTML in the source is escaped and shown as text. A `<script>` in a post never runs.

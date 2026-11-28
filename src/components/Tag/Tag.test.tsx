@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import Tag from './Tag';
+import type { TagProps } from './Tag';
 
 describe('Tag', () => {
   it('can be reached and pressed from the keyboard when it is clickable', async () => {
@@ -53,5 +54,17 @@ describe('Tag', () => {
 
     expect(onRemove).toHaveBeenCalledOnce();
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('cannot offer a remove button without its accessible name', () => {
+    // The button shows only ×. `npm run type-check` fails if this ever compiles again.
+    // @ts-expect-error: onRemove needs removeLabel
+    const unnamed: TagProps = { label: 'Motion', onRemove: () => {} };
+    const named: TagProps = { label: 'Motion', onRemove: () => {}, removeLabel: 'Remove Motion' };
+
+    render(<Tag {...named} />);
+
+    expect(unnamed.label).toBe('Motion');
+    expect(screen.getByRole('button', { name: 'Remove Motion' })).toBeInTheDocument();
   });
 });

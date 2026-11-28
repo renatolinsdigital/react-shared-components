@@ -41,4 +41,6 @@ All props are required.
 ## Notes
 
 - The title is an `<h1>`: use one `PageHero` per page.
-- The accent line grows from the left once, 0.2s after mount.
+- The accent line grows from the left once, 0.2s after mount. For visitors who prefer reduced
+  motion it is drawn at full length at once.
+- The count and its label are read together ("12 posts"), before the eyebrow and the title.

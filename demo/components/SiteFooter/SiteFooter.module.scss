@@ -49,6 +49,29 @@
   color: $color-text-secondary;
 }
 
+.credit {
+  margin: $space-xs 0 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+// A link inside a sentence: the underline, not the colour alone, marks it as one
+.author {
+  color: $color-text;
+  text-decoration: underline;
+  text-decoration-color: translucent($color-text, 0.35);
+  text-underline-offset: 3px;
+  transition:
+    color $transition-fast,
+    text-decoration-color $transition-fast;
+
+  &:hover,
+  &:focus-visible {
+    color: $color-accent;
+    text-decoration-color: currentColor;
+  }
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;

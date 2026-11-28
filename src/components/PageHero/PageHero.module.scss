@@ -127,6 +127,11 @@
   @include respond-to(md) {
     order: unset;
   }
+
+  // The line is drawn at full length at once
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 .heroSubtitle {

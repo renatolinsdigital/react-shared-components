@@ -7,15 +7,19 @@ interface TagBaseProps {
   active?: boolean;
 }
 
-/** A tag is pressed as a whole or removed with its own button, never both: buttons cannot nest. */
+/**
+ * A tag is pressed as a whole or removed with its own button, never both: buttons cannot nest. The
+ * remove button shows only `×`, so it cannot be offered without the name a screen reader reads.
+ */
 export type TagProps = TagBaseProps &
   (
+    | { onClick?: never; onRemove?: never; removeLabel?: never }
     | { onClick: () => void; onRemove?: never; removeLabel?: never }
     | {
         onClick?: never;
-        onRemove?: () => void;
+        onRemove: () => void;
         /** The accessible name of the remove button, such as "Remove Branding". */
-        removeLabel?: string;
+        removeLabel: string;
       }
   );
 

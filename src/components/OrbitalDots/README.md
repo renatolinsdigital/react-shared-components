@@ -83,6 +83,7 @@ The canvas adapts automatically whenever the wrapper resizes thanks to a `Resize
 | `children`      | `ReactNode`                  | none    | Rendered above the canvas                                                                                                                           |
 | `config`        | `Partial<OrbitalDotsConfig>` | none    | Merged with `ORBITAL_DOTS_CONFIG` once, at mount. Later changes are ignored, so an inline object is fine; remount the component to apply a new one. |
 | `canvasOpacity` | `number`                     | `1`     | CSS `opacity` on the `<canvas>` element. Dims the entire effect without altering individual dot/line opacities in config.                           |
+| `paused`        | `boolean`                    | `false` | Holds the dots on their current frame; false starts them again. Unlike `config`, it is read on every change.                                        |
 | `as`            | `React.ElementType`          | `'div'` | HTML element to render as wrapper (`'section'`, `'aside'`, `'footer'`, etc.)                                                                        |
 | `className`     | `string`                     | none    | Merged onto the wrapper element                                                                                                                     |
 | `style`         | `CSSProperties`              | none    | Inline styles on the wrapper                                                                                                                        |
@@ -293,7 +294,8 @@ structural hint, not a focal point.
 
 A `ResizeObserver` on the canvas element fires `resize()` whenever the wrapper changes
 dimensions. `resize()` writes new pixel dimensions to `canvas.width/height` and calls
-`initDots()` + `initSymbols()`, reinitialising all state for the new size.
+`initDots()` + `initSymbols()`, reinitialising all state for the new size. A still canvas (paused,
+or with reduced motion) is drawn again at once, since resizing clears it.
 
 ### Cleanup
 
@@ -301,10 +303,32 @@ The `useEffect` return function:
 
 ```ts
 return () => {
-  cancelAnimationFrame(rafId);
+  if (rafId !== null) cancelAnimationFrame(rafId);
   ro.disconnect();
+  reducedMotion?.removeEventListener('change', syncMotion);
+  syncMotionRef.current = null;
 };
 ```
+
+---
+
+## Accessibility
+
+- The canvas is decorative and hidden from screen readers (`aria-hidden`). The children over it
+  are read as usual.
+- For visitors who prefer reduced motion, the dots draw one still frame and stop. They follow the
+  setting if it changes while the page is open.
+- Motion that runs on its own for more than five seconds should come with a way to pause it
+  (WCAG 2.2.2). `paused` is the switch for a control the app provides:
+
+  ```tsx
+  const [paused, setPaused] = useState(false);
+
+  <OrbitalDots paused={paused}>...</OrbitalDots>
+  <Button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>
+    Pause animation
+  </Button>
+  ```
 
 ---
 
@@ -319,6 +343,9 @@ return () => {
 | `as` prop                  | ✓                     | ✓                                |
 | `ref` forwarding           | ✓                     | ✓                                |
 | `canvasOpacity`            | ✓                     | ✓                                |
+| `paused`                   | ✓                     | ✓                                |
+| Still with reduced motion  | ✓                     | ✓                                |
+| Hidden from screen readers | ✓                     | ✓                                |
 | Config file                | `matrixConfig.ts`     | `orbitalDotsConfig.ts`           |
 | Config changes after mount | applied live          | ignored until remount            |
 | Shadow/glow                | ✗                     | ✓ (shadowBlur)                   |

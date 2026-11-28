@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Container, MATRIX_THEME_CONFIG, MatrixContainer } from 'react-shared-components';
-import { REPO_URL, VERSION, repoFileUrl } from '../../site';
+import { AUTHOR, AUTHOR_URL, REPO_URL, VERSION, repoFileUrl } from '../../site';
 import { useDemoTheme } from '../../theme';
 import BrandMark from '../BrandMark';
 import Icon from '../Icon';
@@ -32,6 +32,12 @@ export default function SiteFooter() {
             </p>
             <p className={styles.note}>
               MIT licensed. This page is built from the components it shows.
+            </p>
+            <p className={styles.credit}>
+              Created by{' '}
+              <a className={styles.author} href={AUTHOR_URL} target="_blank" rel="noreferrer">
+                {AUTHOR}
+              </a>
             </p>
           </div>
           <nav aria-label="Project links">

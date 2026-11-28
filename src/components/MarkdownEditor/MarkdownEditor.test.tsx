@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import MarkdownEditor from './MarkdownEditor';
-import type { MarkdownEditorLabels } from './MarkdownEditor';
+import type { MarkdownEditorLabels, MarkdownEditorProps } from './MarkdownEditor';
 
 const labels: MarkdownEditorLabels = {
   actions: {
@@ -80,6 +80,66 @@ describe('MarkdownEditor', () => {
 
     expect(getTextarea()).toHaveValue('code  ');
     expect(getTextarea()).toHaveFocus();
+  });
+
+  it('lets the keyboard leave forward with Escape, then Tab', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <EditorWithState initialValue="code" />
+        <button type="button">Save</button>
+      </>,
+    );
+
+    await user.click(getTextarea());
+    await user.keyboard('{Escape}{Tab}');
+
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveFocus();
+    expect(getTextarea()).toHaveValue('code');
+  });
+
+  it('indents again after Escape once another key is pressed', async () => {
+    const user = userEvent.setup();
+    render(<EditorWithState initialValue="code" />);
+
+    await user.click(getTextarea());
+    await user.keyboard('{Escape}s{Tab}');
+
+    expect(getTextarea()).toHaveValue('codes  ');
+    expect(getTextarea()).toHaveFocus();
+  });
+
+  it('lets the keyboard leave backward with Shift+Tab', async () => {
+    const user = userEvent.setup();
+    render(<EditorWithState initialValue="code" />);
+
+    await user.click(getTextarea());
+    await user.keyboard('{Shift>}{Tab}{/Shift}');
+
+    expect(screen.getByRole('button', { name: 'Horizontal Rule' })).toHaveFocus();
+    expect(getTextarea()).toHaveValue('code');
+  });
+
+  it('describes the text area with the Tab hint when given one', () => {
+    const tabHint = 'Tab indents. Press Escape, then Tab, to leave the editor.';
+    render(
+      <MarkdownEditor
+        label="Description"
+        value=""
+        onChange={() => {}}
+        labels={{ ...labels, tabHint }}
+      />,
+    );
+
+    expect(getTextarea()).toHaveAccessibleDescription(tabHint);
+  });
+
+  it('cannot leave its text area without a name', () => {
+    // `npm run type-check` fails if this ever compiles again
+    // @ts-expect-error: label is required
+    const unnamed: MarkdownEditorProps = { value: '', onChange: () => {}, labels };
+
+    expect(unnamed.value).toBe('');
   });
 
   it('previews the rendered Markdown once there is text', async () => {

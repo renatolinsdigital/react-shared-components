@@ -4,6 +4,44 @@ What a user of the library would notice, newest first. The version follows `MAJO
 a breaking change to a component's props or exports is major, a new component or prop is minor,
 a fix is a patch.
 
+## [Unreleased]
+
+Two props became required, so the next release is a major one.
+
+### Changed
+
+- **Breaking:** `Tag`'s `removeLabel` is required whenever `onRemove` is set. The remove button
+  shows only `×`, and without a name a screen reader had nothing to call it.
+- **Breaking:** `MarkdownEditor`'s `label` is required. Nothing else passes through to its text
+  area, so it is the only name the text area can have.
+
+### Added
+
+- `paused` on `MatrixContainer` and `OrbitalDots`, and a third argument, `paused`, for
+  `useRotatingMessage`: the switch for a pause control the app provides.
+- `moveItem(fromIndex, toIndex)` from `useDragReorder`, to reorder from buttons, for the keyboard
+  and touch.
+- `groupLabel` on `TagFilter`, which names its row as a group for screen readers.
+- `aria-labelledby` and `aria-label` on `Section`, which make it a named landmark.
+- `labels.tabHint` on `MarkdownEditor`, read by screen readers with the text area.
+- An Accessibility section in the README, and in each component's README.
+
+### Fixed
+
+- A keyboard user could not leave `MarkdownEditor`'s text area: Tab and Shift+Tab both indented.
+  Shift+Tab now moves focus back, and Escape, then Tab, moves it on. Tab alone still indents.
+- `MarkdownEditor`'s text area showed no focus: it dropped the browser outline with nothing in
+  its place. Its box now shows the accent ring of the other fields.
+- `TextInput`'s error was not tied to the input. It now describes the input
+  (`aria-describedby`), and the input reports `aria-invalid`.
+- Screen readers did not announce toasts. The stack is now a polite live region, there before the
+  first toast. Each message is read before its close button, and the variant icon is hidden.
+- `MatrixContainer` and `OrbitalDots` kept moving for visitors who prefer reduced motion. They now
+  draw one still frame, and follow the setting when it changes. Their canvases are hidden from
+  screen readers.
+- Toasts slid, and `PageHero`'s line grew, for visitors who prefer reduced motion. Toasts now only
+  fade, and the line is drawn at once.
+
 ## [1.2.0] - 2026-11-28
 
 ### Added

@@ -19,13 +19,31 @@ import { Container, Section } from 'react-shared-components';
 
 ## Props
 
-| Prop        | Type                   | Default  | Description                                                      |
-| ----------- | ---------------------- | -------- | ---------------------------------------------------------------- |
-| `children`  | `ReactNode`            | required | The content.                                                     |
-| `variant`   | `'dark' \| 'elevated'` | `'dark'` | `dark` is the page background; `elevated` is the raised surface. |
-| `noPadding` | `boolean`              | `false`  | Drops the vertical padding.                                      |
-| `id`        | `string`               | none     | For in-page links (`#projects`).                                 |
-| `className` | `string`               | none     | Added after the internal classes.                                |
+| Prop              | Type                   | Default  | Description                                                      |
+| ----------------- | ---------------------- | -------- | ---------------------------------------------------------------- |
+| `children`        | `ReactNode`            | required | The content.                                                     |
+| `variant`         | `'dark' \| 'elevated'` | `'dark'` | `dark` is the page background; `elevated` is the raised surface. |
+| `noPadding`       | `boolean`              | `false`  | Drops the vertical padding.                                      |
+| `id`              | `string`               | none     | For in-page links (`#projects`).                                 |
+| `aria-labelledby` | `string`               | none     | The id of the section's heading. Makes the section a landmark.   |
+| `aria-label`      | `string`               | none     | The section's name, when it has no heading to point at.          |
+| `className`       | `string`               | none     | Added after the internal classes.                                |
+
+## Accessibility
+
+A `<section>` becomes a landmark, one a screen reader can list and jump to, only once it has a
+name. Point it at its heading:
+
+```tsx
+<Section aria-labelledby="projects-heading">
+  <Container>
+    <h2 id="projects-heading">Projects</h2>
+  </Container>
+</Section>
+```
+
+Leave the name off a section that is only a background band: too many landmarks make the list
+less useful.
 
 ## Notes
 

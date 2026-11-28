@@ -16,6 +16,7 @@ const visiblePosts = activeTag ? posts.filter((post) => post.tags.includes(activ
   activeTag={activeTag}
   onTagClick={setActiveTag}
   allLabel="All"
+  groupLabel="Filter posts by topic"
 />
 ```
 
@@ -27,8 +28,16 @@ const visiblePosts = activeTag ? posts.filter((post) => post.tags.includes(activ
 | `activeTag`  | `string \| null`                | The selected tag, or `null` for no filter.                 |
 | `onTagClick` | `(tag: string \| null) => void` | Called with the clicked tag, or `null` for the first chip. |
 | `allLabel`   | `string`                        | The text of the first chip, such as `"All"`.               |
+| `groupLabel` | `string`                        | Optional. Names the row as a group for screen readers.     |
 
-All props are required.
+All props but `groupLabel` are required.
+
+## Accessibility
+
+- Each chip is a [`Tag`](../Tag/README.md) button that reports `aria-pressed`, so a screen reader
+  says which one is on.
+- With `groupLabel`, the row is a group (`role="group"`) with that name, so a screen reader says
+  what the chips filter as focus enters them. Without it the row is a plain `<div>`.
 
 ## Notes
 

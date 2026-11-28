@@ -58,10 +58,20 @@
 // ── Textarea ──
 
 .content {
+  position: relative;
   border: 1px solid $color-border;
   border-top: none;
   border-radius: 0 0 $radius-md $radius-md;
   overflow: hidden;
+  transition:
+    border-color $transition-base,
+    box-shadow $transition-base;
+
+  // The text area drops the browser outline, so its box shows focus with the fields' accent ring
+  &:focus-within {
+    border-color: $color-accent;
+    box-shadow: 0 0 0 3px $color-accent-dim;
+  }
 }
 
 .textarea {
@@ -87,6 +97,19 @@
   &:focus {
     outline: none;
   }
+}
+
+// Read by screen readers, not shown
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 // ── Preview ──

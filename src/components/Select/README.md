@@ -32,6 +32,14 @@ import { Select } from 'react-shared-components';
 Every other `<select>` attribute (`value`, `defaultValue`, `onChange`, `required`, `name`) passes
 straight through.
 
+## Accessibility
+
+- The label is tied to the select with `htmlFor`, so screen readers announce it and a click on it
+  opens the select.
+- With no visible label, name the select with `aria-label` (or `aria-labelledby`), which passes
+  through.
+- It is a native `<select>`, so the keyboard and the phone's own picker work as usual.
+
 ## Notes
 
 - The placeholder option has the value `""`. Add `required` to stop a form submitting until the

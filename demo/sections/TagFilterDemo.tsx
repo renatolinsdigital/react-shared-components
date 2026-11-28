@@ -21,6 +21,7 @@ const CODE = `const [activeTag, setActiveTag] = useState<string | null>(null);
   activeTag={activeTag}
   onTagClick={setActiveTag}
   allLabel="All"
+  groupLabel="Filter posts by topic"
 />`;
 
 export default function TagFilterDemo(heading: DemoHeading) {
@@ -33,7 +34,13 @@ export default function TagFilterDemo(heading: DemoHeading) {
       description="A row of clickable tags with a first chip that clears the filter. It holds no state: the caller keeps the active tag."
       code={CODE}
     >
-      <TagFilter tags={POST_TAGS} activeTag={activeTag} onTagClick={setActiveTag} allLabel="All" />
+      <TagFilter
+        tags={POST_TAGS}
+        activeTag={activeTag}
+        onTagClick={setActiveTag}
+        allLabel="All"
+        groupLabel="Filter posts by topic"
+      />
       <ul className={demo.postList}>
         {visiblePosts.map((post) => (
           <li key={post.title} className={demo.postItem}>

@@ -49,4 +49,6 @@ then animated. Leave content that is already on screen at hydration as it is.
 3. The wrapper goes back to `opacity: 1` over 0.4s.
 
 The content is not remounted: only the wrapper's opacity changes, so state inside it survives.
+Nothing moves, so the fade runs for visitors who prefer reduced motion too. Focus is left where it
+is: after a navigation, moving it to the new page's heading is up to the app.
 With `appear={false}`, the first content starts visible, and only a later key runs these steps.
