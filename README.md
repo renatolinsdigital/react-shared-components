@@ -8,7 +8,7 @@ come in dark and light themes, take every visible word as a prop, and ship with 
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-informational)
 ![License: MIT](https://img.shields.io/badge/license-MIT-success)
 
-![Demo Print](./print/repo-banner.png)
+![Demo Print](./print/banner.png)
 
 - **Themeable.** Colours are CSS custom properties: switch to light with one attribute, or
   override any token.
