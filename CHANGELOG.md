@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-28
+
 ### Added
 
 - `Card`, a bordered surface with a title and an optional icon tile, eyebrow and description.
