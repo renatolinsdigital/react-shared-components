@@ -49,7 +49,7 @@ wiring.
 The package is not on npm. Install a release from GitHub by its tag:
 
 ```bash
-npm install github:renatolinsdigital/react-shared-components#v2.1.0
+npm install github:renatolinsdigital/react-shared-components#v2.2.0
 ```
 
 Or download a release from the [releases page](https://github.com/renatolinsdigital/react-shared-components/releases),

@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-11-28
+
 ### Added
 
 - `Text`, for the app's own paragraphs, headings, labels and inline emphasis in the system's type.

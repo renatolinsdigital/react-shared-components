@@ -1,6 +1,6 @@
 {
   "name": "react-shared-components",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "React components and hooks with no app knowledge: form fields, layout, cards, Markdown, toasts and canvas effects.",
   "private": true,
   "type": "module",
