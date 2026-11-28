@@ -150,6 +150,31 @@ $screen-height: 72px;
   background: translucent($color-accent, 0.55);
 }
 
+// ── Side navigation ──
+// SideNavDemo sets the column's width as --nav-column-width; the page beside it wraps below the
+// column when the panel is too narrow for both.
+
+.navDemo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: $space-md;
+}
+
+.navColumn {
+  box-sizing: border-box;
+  flex: 0 0 var(--nav-column-width, 240px);
+  max-width: 100%;
+  padding: $space-md $space-sm;
+  border: 1px dashed $color-border-hover;
+  border-radius: $radius-md;
+}
+
+.navPage {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
 // ── Lists ──
 
 .postList {

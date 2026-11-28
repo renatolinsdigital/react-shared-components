@@ -13,6 +13,7 @@ import PageTransitionDemo from './sections/PageTransitionDemo';
 import SectionDemo from './sections/SectionDemo';
 import SelectDemo from './sections/SelectDemo';
 import ShimmerImageDemo from './sections/ShimmerImageDemo';
+import SideNavDemo from './sections/SideNavDemo';
 import TagDemo from './sections/TagDemo';
 import TagFilterDemo from './sections/TagFilterDemo';
 import TextAreaDemo from './sections/TextAreaDemo';
@@ -94,6 +95,9 @@ export const DEMO_GROUPS: DemoGroup[] = [
       'Fades content in whenever a key, such as the route, changes.',
       PageTransitionDemo,
     ),
+  ]),
+  group('Navigation', 'Menus of links, grouped and highlighted, that fit any column.', 'compass', [
+    componentDemo('SideNav', 'A vertical menu of links in titled groups, with icons.', SideNavDemo),
   ]),
   group('Forms', 'Fields tied to their labels, and buttons in four variants.', 'form', [
     componentDemo('Button', 'A pill button in four variants and three sizes.', ButtonDemo),

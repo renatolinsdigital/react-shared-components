@@ -31,6 +31,12 @@ const PATHS = {
       <path d="M3 9h18M9 9v12" />
     </>
   ),
+  compass: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m15.5 8.5-2 5-5 2 2-5Z" />
+    </>
+  ),
   form: (
     <>
       <rect x="3" y="6" width="18" height="12" rx="2" />

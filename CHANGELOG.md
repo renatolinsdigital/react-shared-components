@@ -6,6 +6,13 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Added
+
+- `SideNav`, a vertical menu of links, loose or in titled groups, with an optional icon on each
+  link and group. It fills the width of whatever holds it and has no position or spacing of its
+  own. `activeHref` highlights the current link and sets `aria-current`, and `as` renders the
+  links through a router's link component. The demo page's sidebar is now one.
+
 ## [2.0.0] - 2026-11-28
 
 Two props became required and one was replaced, so this release is a major one.

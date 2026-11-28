@@ -1,0 +1,107 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+// The menu knows nothing of where it sits: no position, height, padding or border of its own. It
+// fills the width it is given, and whatever holds it decides the rest (a sticky, scrolling
+// column, a drawer, a panel).
+.sideNav {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: $font-sans;
+  line-height: 1.6;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// A group stands apart from whatever comes before and after it
+.group:not(:first-child),
+.group + li {
+  margin-top: $space-lg;
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  margin: 0 0 $space-xs;
+  font-family: $font-mono;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: $color-text-muted;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 5px $space-sm 5px $space-md;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  text-decoration: none;
+  transition:
+    color $transition-fast,
+    background-color $transition-fast;
+
+  // The accent bar at the left edge, grown on the active link
+  &::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    bottom: 7px;
+    left: 0;
+    width: 2px;
+    border-radius: 2px;
+    background: $color-accent;
+    transform: scaleY(0);
+    transition: transform $transition-base;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: translucent($color-text, 0.04);
+    color: $color-text;
+  }
+}
+
+.active {
+  background: $color-accent-dim;
+  color: $color-accent;
+
+  &::before {
+    transform: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: $color-accent-dim;
+    color: $color-accent;
+  }
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+// Long labels wrap rather than overflow a narrow column
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link::before {
+    transition: none;
+  }
+}

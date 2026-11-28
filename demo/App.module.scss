@@ -143,7 +143,8 @@
   }
 }
 
-// Hidden on small screens, where the overview cards take its place
+// The column that holds the SideNav: sticky, scrolling on its own, and hidden on small screens,
+// where the overview cards take its place. The menu inside fills it.
 .sidebar {
   display: none;
 
@@ -157,75 +158,6 @@
     padding: $space-xl $space-md $space-xl $space-lg;
     border-right: 1px solid $color-border;
     scrollbar-width: thin;
-  }
-}
-
-.navGroup {
-  margin-top: $space-lg;
-}
-
-.navTitle {
-  display: flex;
-  align-items: center;
-  gap: $space-sm;
-  margin: 0 0 $space-xs;
-  font-family: $font-mono;
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: $color-text-muted;
-}
-
-.navList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.navLink {
-  position: relative;
-  display: block;
-  padding: 5px $space-sm 5px $space-md;
-  border-radius: $radius-sm;
-  font-size: $font-size-sm;
-  color: $color-text-secondary;
-  text-decoration: none;
-  transition:
-    color $transition-fast,
-    background-color $transition-fast;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 7px;
-    bottom: 7px;
-    left: 0;
-    width: 2px;
-    border-radius: 2px;
-    background: $color-accent;
-    transform: scaleY(0);
-    transition: transform $transition-base;
-  }
-
-  &:hover,
-  &:focus-visible {
-    background: translucent($color-text, 0.04);
-    color: $color-text;
-  }
-}
-
-.navLinkActive {
-  background: $color-accent-dim;
-  color: $color-accent;
-
-  &::before {
-    transform: none;
-  }
-
-  &:hover,
-  &:focus-visible {
-    background: $color-accent-dim;
-    color: $color-accent;
   }
 }
 

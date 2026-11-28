@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { Container, ToastProvider } from 'react-shared-components';
+import { Container, SideNav, ToastProvider } from 'react-shared-components';
+import type { SideNavProps } from 'react-shared-components';
 import BrandMark from './components/BrandMark';
 import Hero from './components/Hero';
 import Icon from './components/Icon';
@@ -15,6 +16,16 @@ import type { Theme } from './theme';
 import styles from './App.module.scss';
 
 const REVEAL_MS = 600;
+
+/** The sidebar: the overview, then a group per demo group, in page order. */
+const NAV_ITEMS: SideNavProps['items'] = [
+  { label: 'Overview', href: `#${OVERVIEW_ID}` },
+  ...DEMO_GROUPS.map((demoGroup) => ({
+    title: demoGroup.title,
+    icon: <Icon name={demoGroup.icon} size={13} />,
+    items: demoGroup.entries.map((entry) => ({ label: entry.title, href: `#${entry.id}` })),
+  })),
+];
 
 /**
  * Applies a theme. Where the browser has view transitions, the new theme grows as a circle from
@@ -62,18 +73,20 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
   const activeId = useActiveSection(SECTION_IDS);
-  const sidebarRef = useRef<HTMLElement>(null);
+  const sidebarRef = useRef<HTMLDivElement>(null);
 
-  // Keeps the highlighted link inside the sidebar's own scroll area. The sidebar is sticky, so it
-  // is the links' offsetParent and offsetTop measures from its top.
+  // Keeps the highlighted link inside the sidebar's own scroll area. It scrolls the sidebar alone:
+  // scrollIntoView would also stop the page's smooth scroll to the section. The link's place is
+  // measured from the sidebar's top, whatever the menu's markup between the two.
   useEffect(() => {
     const sidebar = sidebarRef.current;
     const activeLink = sidebar?.querySelector<HTMLElement>('[aria-current]');
     if (!sidebar || !activeLink) return;
 
     const margin = 24;
-    const linkTop = activeLink.offsetTop;
-    const linkBottom = linkTop + activeLink.offsetHeight;
+    const linkBounds = activeLink.getBoundingClientRect();
+    const linkTop = linkBounds.top - sidebar.getBoundingClientRect().top + sidebar.scrollTop;
+    const linkBottom = linkTop + linkBounds.height;
     if (linkTop - margin < sidebar.scrollTop) {
       sidebar.scrollTo({ top: linkTop - margin });
     } else if (linkBottom + margin > sidebar.scrollTop + sidebar.clientHeight) {
@@ -83,9 +96,6 @@ export default function App() {
 
   const toggleTheme = (event: MouseEvent<HTMLButtonElement>) =>
     switchTheme(nextTheme, setTheme, event.currentTarget);
-
-  const navLinkClass = (id: string) =>
-    `${styles.navLink} ${activeId === id ? styles.navLinkActive : ''}`;
 
   return (
     <ThemeContext value={theme}>
@@ -124,36 +134,14 @@ export default function App() {
           <Hero />
 
           <div className={styles.layout}>
-            <nav ref={sidebarRef} className={styles.sidebar} aria-label="Components and hooks">
-              <a
-                className={navLinkClass(OVERVIEW_ID)}
-                href={`#${OVERVIEW_ID}`}
-                aria-current={activeId === OVERVIEW_ID ? 'location' : undefined}
-              >
-                Overview
-              </a>
-              {DEMO_GROUPS.map((demoGroup) => (
-                <div key={demoGroup.id} className={styles.navGroup}>
-                  <p className={styles.navTitle}>
-                    <Icon name={demoGroup.icon} size={13} />
-                    {demoGroup.title}
-                  </p>
-                  <ul className={styles.navList}>
-                    {demoGroup.entries.map((entry) => (
-                      <li key={entry.id}>
-                        <a
-                          className={navLinkClass(entry.id)}
-                          href={`#${entry.id}`}
-                          aria-current={activeId === entry.id ? 'location' : undefined}
-                        >
-                          {entry.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </nav>
+            <div ref={sidebarRef} className={styles.sidebar}>
+              <SideNav
+                label="Components and hooks"
+                items={NAV_ITEMS}
+                activeHref={activeId ? `#${activeId}` : null}
+                ariaCurrent="location"
+              />
+            </div>
 
             <div className={styles.content}>
               <Container>

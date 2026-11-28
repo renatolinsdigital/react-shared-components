@@ -1,7 +1,7 @@
 # React Shared Components
 
 React 19 components and hooks for building a site and its admin screens: form fields, layout,
-cards, tags, Markdown, toasts and canvas effects. They know nothing about the app around them,
+navigation, cards, tags, Markdown, toasts and canvas effects. They know nothing about the app around them,
 come in dark and light themes, take every visible word as a prop, and ship with TypeScript types.
 
 ![React 19](https://img.shields.io/badge/React-19-informational)
@@ -106,6 +106,12 @@ Each component has a README beside its code, with every prop and an example.
 | [PageHero](src/components/PageHero/README.md)             | The intro block of a listing page, with a counter badge.             |
 | [PageTransition](src/components/PageTransition/README.md) | Fades content in whenever a key (the route) changes.                 |
 
+### Navigation
+
+| Component                                   | What it does                                                             |
+| ------------------------------------------- | ------------------------------------------------------------------------ |
+| [SideNav](src/components/SideNav/README.md) | A vertical menu of links in titled groups, with icons. Fills its column. |
+
 ### Forms
 
 | Component                                       | What it does                                        |
@@ -196,7 +202,8 @@ The components name three fonts and fall back to system fonts without them. Load
 
 No component holds a word of interface text. Anything a visitor reads arrives as a prop:
 `Select`'s `placeholder`, `TagFilter`'s `allLabel` and `groupLabel`, `Tag`'s `removeLabel`,
-`ToastProvider`'s `dismissLabel`, `MarkdownEditor`'s `label` and `labels`. Pass them in the
+`ToastProvider`'s `dismissLabel`, `MarkdownEditor`'s `label` and `labels`, `SideNav`'s `label`
+and every link and group title. Pass them in the
 page's language. That includes the names only a screen reader hears: see
 [Accessibility](#accessibility).
 
@@ -219,6 +226,7 @@ no name at all, TypeScript requires the prop.
 | `Card` with `href`                | Its `title`; the description becomes its description        | Yes                                       |
 | `ShimmerImage`                    | `alt`, or `""` for a decorative picture                     | Yes                                       |
 | `TagFilter` row                   | `groupLabel`, which makes the row a named group             | No                                        |
+| `SideNav`                         | `label`, which names its navigation landmark                | Yes                                       |
 | `Section`                         | `aria-labelledby` or `aria-label`, which make it a landmark | No                                        |
 
 ```tsx
@@ -313,8 +321,8 @@ library itself:
 - an overview `Card` for each component and hook, filtered by group with `TagFilter`;
 - a section per component with a live preview, its usage code (highlighted, with a copy button)
   and a link to its README;
-- a sidebar that follows the reader, and a dark and light theme switch that remembers the choice
-  and starts from the system preference.
+- a `SideNav` sidebar that follows the reader, and a dark and light theme switch that remembers
+  the choice and starts from the system preference.
 
 Run it locally with hot reload:
 
