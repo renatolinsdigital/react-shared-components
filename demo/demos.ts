@@ -82,7 +82,11 @@ function group(
 /** Every component and hook in the library, in the order the page and its sidebar show them. */
 export const DEMO_GROUPS: DemoGroup[] = [
   group('Layout', 'Page structure: width, vertical rhythm, intros and route fades.', 'layout', [
-    componentDemo('Container', 'Centres content and caps its width.', ContainerDemo),
+    componentDemo(
+      'Container',
+      'Centres content and caps its width at a breakpoint.',
+      ContainerDemo,
+    ),
     componentDemo('Section', 'A full-width page band with vertical rhythm.', SectionDemo),
     componentDemo('PageHero', 'The intro block of a listing page, with a counter.', PageHeroDemo),
     componentDemo(

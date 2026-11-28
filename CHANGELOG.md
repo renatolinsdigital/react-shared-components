@@ -6,10 +6,14 @@ a fix is a patch.
 
 ## [Unreleased]
 
-Two props became required, so the next release is a major one.
+Two props became required and one was replaced, so the next release is a major one.
 
 ### Changed
 
+- **Breaking:** `Container`'s widths follow the library's breakpoints. `size` picks one: `sm`
+  640px, `md` 768px, `lg` 1024px, `xl` 1280px or `xxl` 1600px. It replaces `narrow`, which capped
+  the width at 900px: use `size="md"` or `size="lg"` instead. The default cap is now `xl`, 1280px,
+  where it was 1400px.
 - **Breaking:** `Tag`'s `removeLabel` is required whenever `onRemove` is set. The remove button
   shows only `×`, and without a name a screen reader had nothing to call it.
 - **Breaking:** `MarkdownEditor`'s `label` is required. Nothing else passes through to its text

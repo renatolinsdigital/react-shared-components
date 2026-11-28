@@ -1,36 +1,99 @@
-import { Container } from 'react-shared-components';
+import { useEffect, useRef } from 'react';
+import { Container, Tag } from 'react-shared-components';
+import type { ContainerProps } from 'react-shared-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import demo from './demo.module.scss';
 
-const CODE = `<Container>Up to 1400px wide, centred, 2rem side padding</Container>
-<Container narrow>Up to 900px wide</Container>
-<Container as="article" narrow>Renders an <article></Container>`;
+type ContainerSize = NonNullable<ContainerProps['size']>;
+
+interface SizeEntry {
+  size: ContainerSize;
+  name: string;
+  width: number;
+  description: string;
+}
+
+const SIZES: SizeEntry[] = [
+  {
+    size: 'sm',
+    name: 'Small',
+    width: 640,
+    description: 'Small mobile devices and larger phones.',
+  },
+  { size: 'md', name: 'Medium', width: 768, description: 'Tablets and compact layouts.' },
+  { size: 'lg', name: 'Large', width: 1024, description: 'Laptops and small desktop screens.' },
+  { size: 'xl', name: 'Extra Large', width: 1280, description: 'Standard desktop screens.' },
+  {
+    size: 'xxl',
+    name: 'Ultra Wide',
+    width: 1600,
+    description: 'Large desktop monitors and wide-screen layouts.',
+  },
+];
+
+const DEFAULT_SIZE: ContainerSize = 'xl';
+
+/** The width of the screen each container is drawn in, before it is scaled to fit the panel. */
+const SCREEN_WIDTH = 1920;
+
+const CODE = `<Container>Up to 1280px wide: xl, the default</Container>
+<Container size="sm">Up to 640px wide</Container>
+<Container size="md">Up to 768px wide</Container>
+<Container size="lg">Up to 1024px wide</Container>
+<Container size="xxl">Up to 1600px wide</Container>
+<Container as="article" size="md">Renders an <article></Container>`;
 
 export default function ContainerDemo(heading: DemoHeading) {
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // Every row draws a 1920px screen at the panel's width. The scale goes straight onto the list as
+  // a custom property, so a resize restyles the drawings without a render.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const observer = new ResizeObserver(() => {
+      list.style.setProperty('--scale', String(list.clientWidth / SCREEN_WIDTH));
+    });
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <DemoSection
       {...heading}
       description={
         <>
-          Centres content and caps its width. <code>narrow</code> suits reading text;{' '}
-          <code>as</code> picks the element.
+          Centres content and caps its width at one of five breakpoints. <code>size</code> picks the
+          breakpoint, <code>xl</code> by default; <code>as</code> picks the element.
         </>
       }
       code={CODE}
     >
-      <div className={demo.stack}>
-        <div className={demo.frame}>
-          <Container>
-            <div className={demo.frameLabel}>Container: up to 1400px wide</div>
-          </Container>
-        </div>
-        <div className={demo.frame}>
-          <Container narrow>
-            <div className={demo.frameLabel}>Container narrow: up to 900px wide</div>
-          </Container>
-        </div>
-      </div>
+      <p className={demo.caption}>
+        Each bar is a real Container on a {SCREEN_WIDTH}px screen, drawn to scale. Its lighter ends
+        are the 2rem side padding.
+      </p>
+      <ul ref={listRef} className={demo.sizeList}>
+        {SIZES.map(({ size, name, width, description }) => (
+          <li key={size}>
+            <div className={demo.sizeHeader}>
+              <code className={demo.sizeKey}>{size}</code>
+              <span className={demo.sizeName}>{name}</span>
+              {size === DEFAULT_SIZE && <Tag label="default" />}
+              <span className={demo.sizeWidth}>{width}px</span>
+            </div>
+            <p className={demo.sizeDescription}>{description}</p>
+            <div className={demo.screen} aria-hidden="true">
+              <div className={demo.screenStage} style={{ width: SCREEN_WIDTH }}>
+                <Container size={size} className={demo.sizeBar}>
+                  <div className={demo.sizeContent} />
+                </Container>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
     </DemoSection>
   );
 }

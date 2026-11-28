@@ -66,6 +66,90 @@
   }
 }
 
+// ── Container sizes ──
+// Each row draws a wide screen to scale. ContainerDemo sets the stage's width and puts the scale
+// (the row's width over the stage's) on the list as --scale.
+
+$screen-height: 72px;
+
+.sizeList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sizeHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-xs $space-sm;
+}
+
+.sizeKey {
+  padding: 1px 6px;
+  border-radius: $radius-sm;
+  background: $color-accent-dim;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-accent;
+}
+
+.sizeName {
+  font-family: $font-display;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.sizeWidth {
+  margin-left: auto;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.sizeDescription {
+  margin: $space-xs 0 $space-sm;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.screen {
+  position: relative;
+  height: calc(#{$screen-height} * var(--scale, 0.5));
+  overflow: hidden;
+  border-radius: $radius-sm;
+  background: translucent($color-text, 0.04);
+  outline: 1px dashed $color-border-hover;
+  outline-offset: -1px;
+}
+
+// Laid out at full size, then shrunk to the row's width
+.screenStage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: $screen-height;
+  transform: scale(var(--scale, 0.5));
+  transform-origin: 0 0;
+}
+
+// The container's whole box; its content, inside the side padding, is the stronger fill
+.sizeBar {
+  height: 100%;
+  border-radius: $radius-md;
+  background: translucent($color-accent, 0.18);
+}
+
+.sizeContent {
+  height: 100%;
+  border-radius: $radius-sm;
+  background: translucent($color-accent, 0.55);
+}
+
 // ── Lists ──
 
 .postList {

@@ -39,7 +39,7 @@
   box-sizing: border-box;
   display: grid;
   gap: $space-3xl;
-  max-width: $container-max;
+  max-width: $bp-xl; // The width of the page's Container, size xl
   margin: 0 auto;
   padding: $space-3xl $space-lg $space-4xl;
 

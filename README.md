@@ -99,12 +99,12 @@ Each component has a README beside its code, with every prop and an example.
 
 ### Layout
 
-| Component                                                 | What it does                                                       |
-| --------------------------------------------------------- | ------------------------------------------------------------------ |
-| [Container](src/components/Container/README.md)           | Centres content and caps its width (1400px, or 900px when narrow). |
-| [Section](src/components/Section/README.md)               | A full-width page band with vertical rhythm.                       |
-| [PageHero](src/components/PageHero/README.md)             | The intro block of a listing page, with a counter badge.           |
-| [PageTransition](src/components/PageTransition/README.md) | Fades content in whenever a key (the route) changes.               |
+| Component                                                 | What it does                                                         |
+| --------------------------------------------------------- | -------------------------------------------------------------------- |
+| [Container](src/components/Container/README.md)           | Centres content and caps its width at a breakpoint, 640px to 1600px. |
+| [Section](src/components/Section/README.md)               | A full-width page band with vertical rhythm.                         |
+| [PageHero](src/components/PageHero/README.md)             | The intro block of a listing page, with a counter badge.             |
+| [PageTransition](src/components/PageTransition/README.md) | Fades content in whenever a key (the route) changes.                 |
 
 ### Forms
 

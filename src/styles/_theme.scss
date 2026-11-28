@@ -97,8 +97,6 @@ $space-6xl: 8rem;
 
 // ── Layout ──
 $navbar-height: 72px;
-$container-max: 1400px;
-$container-narrow: 900px;
 $sidebar-width: 260px;
 
 // ── Border Radius ──
@@ -119,7 +117,17 @@ $z-modal: 200;
 $z-cursor: 300;
 
 // ── Breakpoints ──
-$bp-sm: 640px;
-$bp-md: 768px;
-$bp-lg: 1024px;
-$bp-xl: 1280px;
+// The screen widths `respond-to` steps at, and the widths a `Container` can cap itself at.
+$bp-sm: 640px; // Small: small mobile devices and larger phones
+$bp-md: 768px; // Medium: tablets and compact layouts
+$bp-lg: 1024px; // Large: laptops and small desktop screens
+$bp-xl: 1280px; // Extra Large: standard desktop screens
+$bp-xxl: 1600px; // Ultra Wide: large desktop monitors and wide-screen layouts
+
+$breakpoints: (
+  sm: $bp-sm,
+  md: $bp-md,
+  lg: $bp-lg,
+  xl: $bp-xl,
+  xxl: $bp-xxl,
+);
