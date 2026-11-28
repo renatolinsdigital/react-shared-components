@@ -6,7 +6,9 @@ a fix is a patch.
 
 ## [Unreleased]
 
-Two props became required and one was replaced, so the next release is a major one.
+## [2.0.0] - 2026-11-28
+
+Two props became required and one was replaced, so this release is a major one.
 
 ### Changed
 
