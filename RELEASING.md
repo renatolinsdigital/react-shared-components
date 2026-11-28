@@ -124,7 +124,8 @@ Tags are annotated (`git tag -a`), so each one records who made it and when.
    git push origin v1.2.0
    ```
 
-   Push the tag only after the push of `master` has succeeded.
+   Push the tag only after the push of `master` has succeeded. Where the demo is deployed on
+   Vercel, the push of `master` also redeploys it.
 
 7. **Install the release once, as an app would**, in an empty folder outside the repo:
 
@@ -136,9 +137,17 @@ Tags are annotated (`git tag -a`), so each one records who made it and when.
 
    It should print the new version, with `node_modules/react-shared-components/dist/` in place.
 
-8. **Optionally, publish a GitHub release** from the tag (Releases, then "Draft a new release",
-   then pick the tag), with that version's changelog section as its notes. Apps do not need it,
-   but it gives people browsing the repo a readable history.
+8. **Publish a GitHub release** from the tag, with that version's changelog section as its
+   notes. Apps do not need it, but it gives people browsing the repo a readable history, and
+   GitHub shows the latest one on the repo's front page. With the GitHub CLI, put the section
+   (without its heading) in a file and run:
+
+   ```bash
+   gh release create v1.2.0 --title "1.2.0" --notes-file notes.md --verify-tag
+   ```
+
+   `--verify-tag` stops `gh` from creating the tag itself when the push in step 6 did not
+   happen. On the website: Releases, then "Draft a new release", then pick the tag.
 
 9. **Upgrade the apps** that use the library: in each, run
    `npm install github:renatolinsdigital/react-shared-components#v1.2.0`, then its own checks.
