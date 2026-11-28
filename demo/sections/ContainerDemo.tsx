@@ -78,7 +78,7 @@ export default function ContainerDemo(heading: DemoHeading) {
         {SIZES.map(({ size, name, width, description }) => (
           <li key={size}>
             <div className={demo.sizeHeader}>
-              <code className={demo.sizeKey}>{size}</code>
+              <code className={demo.propKey}>{size}</code>
               <span className={demo.sizeName}>{name}</span>
               {size === DEFAULT_SIZE && <Tag label="default" />}
               <span className={demo.sizeWidth}>{width}px</span>

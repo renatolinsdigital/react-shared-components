@@ -30,22 +30,22 @@
   color: $color-text-muted;
 }
 
+// A prop or value as it reads in the code, such as `md` or `noPadding`
+.propKey {
+  padding: 1px 6px;
+  border-radius: $radius-sm;
+  background: $color-accent-dim;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-accent;
+}
+
 // ── Framed examples (layout components) ──
 
 .frame {
   overflow: hidden;
   border: 1px dashed $color-border-hover;
   border-radius: $radius-md;
-}
-
-.frameLabel {
-  padding: $space-md;
-  border: 1px solid translucent($color-accent, 0.4);
-  border-radius: $radius-sm;
-  background: $color-accent-dim;
-  font-family: $font-mono;
-  font-size: $font-size-xs;
-  color: $color-text-secondary;
 }
 
 .fakePage {
@@ -86,15 +86,6 @@ $screen-height: 72px;
   flex-wrap: wrap;
   align-items: center;
   gap: $space-xs $space-sm;
-}
-
-.sizeKey {
-  padding: 1px 6px;
-  border-radius: $radius-sm;
-  background: $color-accent-dim;
-  font-family: $font-mono;
-  font-size: $font-size-xs;
-  color: $color-accent;
 }
 
 .sizeName {
@@ -148,6 +139,72 @@ $screen-height: 72px;
   height: 100%;
   border-radius: $radius-sm;
   background: translucent($color-accent, 0.55);
+}
+
+// ── Section bands ──
+// SectionDemo stacks real Sections in a frame, measures each one's padding and lays a hatched
+// strip of that height over each padded edge. The Container inside gets a dashed outline.
+
+.band {
+  position: relative;
+}
+
+.bandContainer {
+  outline: 1px dashed translucent($color-accent, 0.6);
+  outline-offset: -1px;
+}
+
+.bandContent {
+  padding: $space-md 0;
+}
+
+.bandTitle {
+  margin: $space-sm 0 $space-xs;
+  font-family: $font-display;
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.bandText {
+  margin: 0;
+  max-width: 520px;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.paddingMark {
+  position: absolute;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    translucent($color-text, 0.08) 0 1px,
+    transparent 1px 7px
+  );
+  pointer-events: none;
+}
+
+.paddingTop {
+  top: 0;
+}
+
+.paddingBottom {
+  bottom: 0;
+}
+
+.paddingLabel {
+  padding: 2px $space-sm;
+  border: 1px solid $color-border;
+  border-radius: $radius-full;
+  background: $color-bg-card;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  white-space: nowrap;
 }
 
 // ── Side navigation ──
