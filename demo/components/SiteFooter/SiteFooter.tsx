@@ -31,7 +31,7 @@ export default function SiteFooter() {
               <span className={styles.version}>v{VERSION}</span>
             </p>
             <p className={styles.note}>
-              MIT licensed. This page is built from the components it shows, rain included.
+              MIT licensed. This page is built from the components it shows.
             </p>
           </div>
           <nav aria-label="Project links">

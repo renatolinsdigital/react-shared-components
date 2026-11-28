@@ -19,7 +19,9 @@
 .inner {
   display: flex;
   flex-wrap: wrap;
+  // The note and the links share a text baseline: box bottoms leave the links a pixel high
   align-items: flex-end;
+  align-items: last baseline;
   justify-content: space-between;
   gap: $space-xl;
   padding: $space-4xl 0 $space-3xl;
@@ -42,7 +44,6 @@
 }
 
 .note {
-  max-width: 420px;
   margin: 0;
   font-size: $font-size-sm;
   color: $color-text-secondary;

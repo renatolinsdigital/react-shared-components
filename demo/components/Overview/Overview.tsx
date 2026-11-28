@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import type { CSSProperties, PointerEvent } from 'react';
 import { TagFilter } from 'react-shared-components';
-import { DEMO_COUNT, DEMO_GROUPS, OVERVIEW_ID } from '../../demos';
+import { COMPONENT_COUNT, DEMO_GROUPS, HOOK_COUNT, OVERVIEW_ID } from '../../demos';
 import Icon from '../Icon';
 import styles from './Overview.module.scss';
 
 const GROUP_TITLES = DEMO_GROUPS.map((demoGroup) => demoGroup.title);
 
 const FACTS = [
-  { value: String(DEMO_COUNT), label: 'components and hooks' },
+  { value: String(COMPONENT_COUNT), label: 'components' },
   { value: '2', label: 'themes, one attribute' },
-  { value: '0', label: 'words of built-in text' },
+  { value: String(HOOK_COUNT), label: 'hooks' },
 ];
 
 // Moves the card's glow to the pointer

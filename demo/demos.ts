@@ -21,6 +21,7 @@ import UseDragReorderDemo from './sections/UseDragReorderDemo';
 import UseRotatingMessageDemo from './sections/UseRotatingMessageDemo';
 
 export interface DemoEntry extends DemoHeading {
+  kind: 'component' | 'hook';
   /** One line for the overview card. */
   summary: string;
   Demo: ComponentType<DemoHeading>;
@@ -48,6 +49,7 @@ function componentDemo(
   Demo: ComponentType<DemoHeading>,
 ): DemoEntry {
   return {
+    kind: 'component',
     id: toAnchorId(componentName),
     title: componentName,
     readmePath: `src/components/${componentName}/README.md`,
@@ -58,6 +60,7 @@ function componentDemo(
 
 function hookDemo(hookName: string, summary: string, Demo: ComponentType<DemoHeading>): DemoEntry {
   return {
+    kind: 'hook',
     id: toAnchorId(hookName),
     title: hookName,
     readmePath: 'src/hooks/README.md',
@@ -148,10 +151,10 @@ export const DEMO_GROUPS: DemoGroup[] = [
   ]),
 ];
 
-export const DEMO_COUNT = DEMO_GROUPS.reduce(
-  (total, demoGroup) => total + demoGroup.entries.length,
-  0,
-);
+const ALL_ENTRIES = DEMO_GROUPS.flatMap((demoGroup) => demoGroup.entries);
+
+export const COMPONENT_COUNT = ALL_ENTRIES.filter((entry) => entry.kind === 'component').length;
+export const HOOK_COUNT = ALL_ENTRIES.filter((entry) => entry.kind === 'hook').length;
 
 /** The anchor of the overview grid at the top of the docs. */
 export const OVERVIEW_ID = 'overview';
@@ -159,5 +162,5 @@ export const OVERVIEW_ID = 'overview';
 /** Every anchor the sidebar tracks, in page order. */
 export const SECTION_IDS: readonly string[] = [
   OVERVIEW_ID,
-  ...DEMO_GROUPS.flatMap((demoGroup) => demoGroup.entries.map((entry) => entry.id)),
+  ...ALL_ENTRIES.map((entry) => entry.id),
 ];
