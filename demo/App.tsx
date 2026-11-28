@@ -160,8 +160,8 @@ export default function App() {
                         <p className={styles.groupDescription}>{demoGroup.description}</p>
                       </div>
                     </header>
-                    {demoGroup.entries.map(({ Demo, id, title, readmePath }) => (
-                      <Demo key={id} id={id} title={title} readmePath={readmePath} />
+                    {demoGroup.entries.map(({ Demo, id, title, docPath, docLabel }) => (
+                      <Demo key={id} id={id} title={title} docPath={docPath} docLabel={docLabel} />
                     ))}
                   </div>
                 ))}

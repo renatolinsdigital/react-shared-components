@@ -16,6 +16,7 @@ a fix is a patch.
 - Typography and Iconography sections in `docs/design-system.md`: the three families and their
   jobs, the scale, weights, line heights and letter spacing; and how icons are drawn, sized,
   coloured and named. `docs/theming.md` lists the font weights to load.
+- A Foundations group on the demo page, with a `Text` demo and an Iconography demo.
 
 ## [2.1.0] - 2026-11-28
 

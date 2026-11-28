@@ -412,3 +412,86 @@ $screen-height: 72px;
   border-radius: 50%;
   background: $color-success;
 }
+
+// ── Text: roles and the type scale ──
+
+.specimenList,
+.typeScale {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // The value names hug their text instead of filling their column
+  .propKey {
+    justify-self: start;
+  }
+}
+
+.specimenList {
+  gap: $space-md;
+
+  li {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: $space-lg;
+  }
+}
+
+.typeScale {
+  gap: $space-sm;
+
+  li {
+    display: grid;
+    grid-template-columns: 2.75rem 4.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: $space-md;
+  }
+}
+
+.truncateBox {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  max-width: 260px;
+  padding: $space-md;
+  border: 1px dashed $color-border-hover;
+  border-radius: $radius-md;
+}
+
+// ── Iconography ──
+
+.iconGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: $space-sm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iconTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-sm;
+  min-width: 0;
+  padding: $space-md $space-sm;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  color: $color-text;
+
+  // A centred flex item is as wide as its text: this lets a long name stop at the tile's edge
+  > * {
+    max-width: 100%;
+  }
+}
+
+// An icon and its words on one line, centred on each other
+.iconPair {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+}

@@ -4,6 +4,7 @@ import type { IconName } from './components/Icon';
 import ButtonDemo from './sections/ButtonDemo';
 import CardDemo from './sections/CardDemo';
 import ContainerDemo from './sections/ContainerDemo';
+import IconographyDemo from './sections/IconographyDemo';
 import MarkdownDemo from './sections/MarkdownDemo';
 import MarkdownEditorDemo from './sections/MarkdownEditorDemo';
 import MatrixContainerDemo from './sections/MatrixContainerDemo';
@@ -17,13 +18,15 @@ import SideNavDemo from './sections/SideNavDemo';
 import TagDemo from './sections/TagDemo';
 import TagFilterDemo from './sections/TagFilterDemo';
 import TextAreaDemo from './sections/TextAreaDemo';
+import TextDemo from './sections/TextDemo';
 import TextInputDemo from './sections/TextInputDemo';
 import ToastDemo from './sections/ToastDemo';
 import UseDragReorderDemo from './sections/UseDragReorderDemo';
 import UseRotatingMessageDemo from './sections/UseRotatingMessageDemo';
 
 export interface DemoEntry extends DemoHeading {
-  kind: 'component' | 'hook';
+  /** A guide shows a part of the design system, such as its icons, rather than one export. */
+  kind: 'component' | 'hook' | 'guide';
   /** One line for the overview card. */
   summary: string;
   Demo: ComponentType<DemoHeading>;
@@ -54,7 +57,8 @@ function componentDemo(
     kind: 'component',
     id: toAnchorId(componentName),
     title: componentName,
-    readmePath: `src/components/${componentName}/README.md`,
+    docPath: `src/components/${componentName}/README.md`,
+    docLabel: 'README',
     summary,
     Demo,
   };
@@ -65,10 +69,20 @@ function hookDemo(hookName: string, summary: string, Demo: ComponentType<DemoHea
     kind: 'hook',
     id: toAnchorId(hookName),
     title: hookName,
-    readmePath: 'src/hooks/README.md',
+    docPath: 'src/hooks/README.md',
+    docLabel: 'README',
     summary,
     Demo,
   };
+}
+
+function guideDemo(
+  title: string,
+  summary: string,
+  docPath: string,
+  Demo: ComponentType<DemoHeading>,
+): DemoEntry {
+  return { kind: 'guide', id: toAnchorId(title), title, docPath, docLabel: 'Guide', summary, Demo };
 }
 
 function group(
@@ -82,6 +96,19 @@ function group(
 
 /** Every component and hook in the library, in the order the page and its sidebar show them. */
 export const DEMO_GROUPS: DemoGroup[] = [
+  group('Foundations', 'Type and icons: the decisions every component draws on.', 'type', [
+    componentDemo(
+      'Text',
+      'Text in the type roles, sizes, weights and tones of the system.',
+      TextDemo,
+    ),
+    guideDemo(
+      'Iconography',
+      'How icons are drawn, sized and coloured, and how they get a name.',
+      'docs/design-system.md#iconography',
+      IconographyDemo,
+    ),
+  ]),
   group('Layout', 'Page structure: width, vertical rhythm, intros and route fades.', 'layout', [
     componentDemo(
       'Container',

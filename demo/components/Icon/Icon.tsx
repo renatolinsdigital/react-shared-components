@@ -73,9 +73,13 @@ const PATHS = {
       <path d="M16 3h1a2 2 0 0 1 2 2v4a3 3 0 0 0 2 3 3 3 0 0 0-2 3v4a2 2 0 0 1-2 2h-1" />
     </>
   ),
+  type: <path d="M5 7V4h14v3M12 4v16M9 20h6" />,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof PATHS;
+
+/** Every icon in the set, in the order they are drawn above. */
+export const ICON_NAMES = Object.keys(PATHS) as IconName[];
 
 interface IconProps {
   name: IconName;

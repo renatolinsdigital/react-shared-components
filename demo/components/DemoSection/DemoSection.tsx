@@ -8,7 +8,10 @@ import styles from './DemoSection.module.scss';
 export interface DemoHeading {
   id: string;
   title: string;
-  readmePath: string;
+  /** The page that documents it, as a path in the repo: a README, or a guide in docs/. */
+  docPath: string;
+  /** The link to that page: "README" or "Guide". */
+  docLabel: string;
 }
 
 export interface DemoSectionProps extends DemoHeading {
@@ -23,7 +26,8 @@ export interface DemoSectionProps extends DemoHeading {
 export default function DemoSection({
   id,
   title,
-  readmePath,
+  docPath,
+  docLabel,
   description,
   code,
   children,
@@ -41,13 +45,13 @@ export default function DemoSection({
         </div>
         <a
           className={styles.readmeLink}
-          href={repoFileUrl(readmePath)}
+          href={repoFileUrl(docPath)}
           target="_blank"
           rel="noreferrer"
-          aria-label={`${title} README, on GitHub`}
+          aria-label={`${title} ${docLabel}, on GitHub`}
         >
           <Icon name="book" size={14} />
-          README
+          {docLabel}
           <Icon name="arrowUpRight" size={13} className={styles.external} />
         </a>
       </header>
