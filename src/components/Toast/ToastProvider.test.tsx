@@ -81,4 +81,16 @@ describe('ToastProvider', () => {
     expect(message.compareDocumentPosition(closeButton)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(screen.getByText('✓')).toHaveAttribute('aria-hidden', 'true');
   });
+
+  it('runs the progress bar for the toast duration, from the toast itself', () => {
+    renderWithToasts(3000);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    // Inside the padded content, the bar sat above the bottom edge and short of the sides
+    const toast = screen.getByRole('button', { name: 'Dismiss' }).parentElement!;
+    const progressBar = toast.querySelector<HTMLElement>('[style*="animation-duration"]');
+    expect(progressBar?.parentElement).toBe(toast);
+    expect(progressBar?.style.animationDuration).toBe('3000ms');
+  });
 });

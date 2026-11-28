@@ -68,8 +68,9 @@ addToast(message: string, variant?: ToastVariant, durationMs?: number): void
 - Toasts stack in a fixed column, 360px wide, at the top right (`z-index: 9999`).
 - Each toast is opaque: its variant's colour tints the `--color-bg-elevated` background, so the
   page never shows through it.
-- Each toast slides in, runs its progress bar for `durationMs`, then slides out over 220ms. For
-  visitors who prefer reduced motion it fades in and out instead, with no slide.
+- Each toast slides in, runs its progress bar along its bottom edge for `durationMs`, then
+  slides out over 220ms. For visitors who prefer reduced motion it fades in and out instead,
+  with no slide.
 - The close button removes a toast early and cancels its timer.
 - Unmounting the provider clears every pending timer.
 - `useToast()` outside a provider returns an `addToast` that does nothing, rather than throwing.

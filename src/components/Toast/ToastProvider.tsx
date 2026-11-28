@@ -120,7 +120,6 @@ function ToastContainer({
               </span>
               <span className={styles.message}>{toast.message}</span>
             </div>
-            <div className={styles.progress} style={{ animationDuration: `${toast.duration}ms` }} />
           </div>
           {/* After the message, so the message is read first; the styles place it top right */}
           <button
@@ -131,6 +130,8 @@ function ToastContainer({
           >
             ×
           </button>
+          {/* A child of the toast, not of its padded content, so it runs along the bottom edge */}
+          <div className={styles.progress} style={{ animationDuration: `${toast.duration}ms` }} />
         </div>
       ))}
     </div>

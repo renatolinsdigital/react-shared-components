@@ -23,6 +23,8 @@
   border-radius: $radius-md;
   border: 1px solid transparent;
   background: $color-bg-elevated;
+  // Clips the progress bar to the rounded corners
+  overflow: hidden;
   pointer-events: all;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
   animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -172,12 +174,12 @@
 }
 
 // ── Progress bar ──
+// Along the toast's bottom edge, the full width of it, inside the border
 .progress {
   position: absolute;
   bottom: 0;
   left: 0;
   height: 2px;
-  border-radius: 0 0 $radius-md $radius-md;
   animation: progress linear forwards;
 
   .success & {
@@ -204,7 +206,6 @@
 }
 
 .toastInner {
-  position: relative;
   width: 100%;
   overflow: hidden;
   padding-right: 18px;

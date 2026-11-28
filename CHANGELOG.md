@@ -6,6 +6,11 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Fixed
+
+- A toast's progress bar runs along its bottom edge, the full width of it. It sat above the edge,
+  inset by the toast's padding.
+
 ## [2.2.0] - 2026-11-28
 
 ### Added

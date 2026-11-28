@@ -17,6 +17,16 @@ describe('Toast styles', () => {
     expect(toast['background-color']).toBeUndefined();
     expect(toast['background-image']).toMatch(/^linear-gradient\(/);
   });
+
+  it('runs the progress bar along the bottom edge, clipped to the rounded corners', () => {
+    const toast = resolveStyle(stylesheet, ['.toast']);
+    const progressBar = resolveStyle(stylesheet, ['.progress']);
+
+    expect(toast.position).toBe('relative');
+    expect(toast.overflow).toBe('hidden');
+    expect(progressBar).toMatchObject({ position: 'absolute', bottom: '0', left: '0' });
+    expect(keyframes(stylesheet, 'progress')).toMatch(/from\s*\{\s*width:\s*100%/);
+  });
 });
 
 describe('Toast styles with reduced motion', () => {
