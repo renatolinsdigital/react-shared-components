@@ -5,13 +5,13 @@ import type { DemoHeading } from '../components/DemoSection';
 import demo from './demo.module.scss';
 
 const TOPICS = ['Motion', 'Canvas', 'Accessibility', 'Typography'];
-const ALL_SKILLS = ['React', 'TypeScript', 'GSAP', 'Canvas'];
+const ALL_SKILLS = ['React', 'TypeScript', 'SCSS', 'Canvas'];
 
 const CODE = `<Tag label="Next.js" />
 
 <Tag label="Motion" active={isActive} onClick={toggleMotion} />
 
-<Tag label="GSAP" active onRemove={removeGsap} removeLabel="Remove GSAP" />`;
+<Tag label="SCSS" active onRemove={removeScss} removeLabel="Remove SCSS" />`;
 
 export default function TagDemo(heading: DemoHeading) {
   const [activeTopics, setActiveTopics] = useState<string[]>(['Motion']);

@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import type { DemoHeading } from './components/DemoSection';
+import type { IconName } from './components/Icon';
 import ButtonDemo from './sections/ButtonDemo';
 import ContainerDemo from './sections/ContainerDemo';
 import MarkdownDemo from './sections/MarkdownDemo';
@@ -20,81 +21,143 @@ import UseDragReorderDemo from './sections/UseDragReorderDemo';
 import UseRotatingMessageDemo from './sections/UseRotatingMessageDemo';
 
 export interface DemoEntry extends DemoHeading {
+  /** One line for the overview card. */
+  summary: string;
   Demo: ComponentType<DemoHeading>;
 }
 
 export interface DemoGroup {
+  /** The anchor of the group's heading. */
+  id: string;
   title: string;
+  description: string;
+  icon: IconName;
   entries: DemoEntry[];
 }
 
 function toAnchorId(name: string): string {
-  return name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+  return name
+    .replace(/([a-z])([A-Z])/g, '$1-$2')
+    .replace(/\s+/g, '-')
+    .toLowerCase();
 }
 
-function componentDemo(componentName: string, Demo: ComponentType<DemoHeading>): DemoEntry {
+function componentDemo(
+  componentName: string,
+  summary: string,
+  Demo: ComponentType<DemoHeading>,
+): DemoEntry {
   return {
     id: toAnchorId(componentName),
     title: componentName,
     readmePath: `src/components/${componentName}/README.md`,
+    summary,
     Demo,
   };
 }
 
-function hookDemo(hookName: string, Demo: ComponentType<DemoHeading>): DemoEntry {
-  return { id: toAnchorId(hookName), title: hookName, readmePath: 'src/hooks/README.md', Demo };
+function hookDemo(hookName: string, summary: string, Demo: ComponentType<DemoHeading>): DemoEntry {
+  return {
+    id: toAnchorId(hookName),
+    title: hookName,
+    readmePath: 'src/hooks/README.md',
+    summary,
+    Demo,
+  };
+}
+
+function group(
+  title: string,
+  description: string,
+  icon: IconName,
+  entries: DemoEntry[],
+): DemoGroup {
+  return { id: `group-${toAnchorId(title)}`, title, description, icon, entries };
 }
 
 /** Every component and hook in the library, in the order the page and its sidebar show them. */
 export const DEMO_GROUPS: DemoGroup[] = [
-  {
-    title: 'Layout',
-    entries: [
-      componentDemo('Container', ContainerDemo),
-      componentDemo('Section', SectionDemo),
-      componentDemo('PageHero', PageHeroDemo),
-      componentDemo('PageTransition', PageTransitionDemo),
+  group('Layout', 'Page structure: width, vertical rhythm, intros and route fades.', 'layout', [
+    componentDemo('Container', 'Centres content and caps its width.', ContainerDemo),
+    componentDemo('Section', 'A full-width page band with vertical rhythm.', SectionDemo),
+    componentDemo('PageHero', 'The intro block of a listing page, with a counter.', PageHeroDemo),
+    componentDemo(
+      'PageTransition',
+      'Fades content in whenever a key, such as the route, changes.',
+      PageTransitionDemo,
+    ),
+  ]),
+  group('Forms', 'Fields tied to their labels, and buttons in four variants.', 'form', [
+    componentDemo('Button', 'A pill button in four variants and three sizes.', ButtonDemo),
+    componentDemo('TextInput', 'A labelled input with an error message.', TextInputDemo),
+    componentDemo('TextArea', 'A labelled, vertically resizable text area.', TextAreaDemo),
+    componentDemo('Select', 'A labelled native select with a placeholder option.', SelectDemo),
+  ]),
+  group('Tags', 'Pill labels, toggles and a filter row that keeps no state.', 'tag', [
+    componentDemo('Tag', 'A pill label: plain, a toggle button, or removable.', TagDemo),
+    componentDemo(
+      'TagFilter',
+      'A row of tags that filters a list, with an "All" chip.',
+      TagFilterDemo,
+    ),
+  ]),
+  group('Content', 'Markdown in and out, and images that arrive gracefully.', 'document', [
+    componentDemo('Markdown', 'Renders Markdown safely, with GitHub tables.', MarkdownDemo),
+    componentDemo(
+      'MarkdownEditor',
+      'A Markdown text area with a toolbar and a live preview.',
+      MarkdownEditorDemo,
+    ),
+    componentDemo(
+      'ShimmerImage',
+      'An image that shimmers while loading, then fades in.',
+      ShimmerImageDemo,
+    ),
+  ]),
+  group('Feedback', 'Notifications that stack, count down and step aside.', 'bell', [
+    componentDemo('Toast', 'Stacked, timed notifications from useToast().', ToastDemo),
+  ]),
+  group(
+    'Canvas effects',
+    'Animated backgrounds on requestAnimationFrame, coloured through props.',
+    'sparkle',
+    [
+      componentDemo(
+        'MatrixContainer',
+        'Katakana rain behind its children, tunable live.',
+        MatrixContainerDemo,
+      ),
+      componentDemo(
+        'OrbitalDots',
+        'A drifting particle network behind its children.',
+        OrbitalDotsDemo,
+      ),
     ],
-  },
-  {
-    title: 'Forms',
-    entries: [
-      componentDemo('Button', ButtonDemo),
-      componentDemo('TextInput', TextInputDemo),
-      componentDemo('TextArea', TextAreaDemo),
-      componentDemo('Select', SelectDemo),
-    ],
-  },
-  {
-    title: 'Tags',
-    entries: [componentDemo('Tag', TagDemo), componentDemo('TagFilter', TagFilterDemo)],
-  },
-  {
-    title: 'Content',
-    entries: [
-      componentDemo('Markdown', MarkdownDemo),
-      componentDemo('MarkdownEditor', MarkdownEditorDemo),
-      componentDemo('ShimmerImage', ShimmerImageDemo),
-    ],
-  },
-  {
-    title: 'Feedback',
-    entries: [componentDemo('Toast', ToastDemo)],
-  },
-  {
-    title: 'Canvas effects',
-    entries: [
-      componentDemo('MatrixContainer', MatrixContainerDemo),
-      componentDemo('OrbitalDots', OrbitalDotsDemo),
-    ],
-  },
-  {
-    title: 'Hooks',
-    entries: [
-      hookDemo('useDragReorder', UseDragReorderDemo),
-      hookDemo('useRotatingMessage', UseRotatingMessageDemo),
-    ],
-  },
+  ),
+  group('Hooks', 'Behaviour without markup, for lists and rotating text.', 'hook', [
+    hookDemo(
+      'useDragReorder',
+      'Drag-and-drop reordering for a list, on HTML5 drag events.',
+      UseDragReorderDemo,
+    ),
+    hookDemo(
+      'useRotatingMessage',
+      'Cycles through messages on a timer, with a fade.',
+      UseRotatingMessageDemo,
+    ),
+  ]),
 ];
 
-export const DEMO_COUNT = DEMO_GROUPS.reduce((total, group) => total + group.entries.length, 0);
+export const DEMO_COUNT = DEMO_GROUPS.reduce(
+  (total, demoGroup) => total + demoGroup.entries.length,
+  0,
+);
+
+/** The anchor of the overview grid at the top of the docs. */
+export const OVERVIEW_ID = 'overview';
+
+/** Every anchor the sidebar tracks, in page order. */
+export const SECTION_IDS: readonly string[] = [
+  OVERVIEW_ID,
+  ...DEMO_GROUPS.flatMap((demoGroup) => demoGroup.entries.map((entry) => entry.id)),
+];

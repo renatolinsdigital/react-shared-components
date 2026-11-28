@@ -14,7 +14,7 @@ The **Markdown** component renders GitHub-flavoured Markdown:
 
 | Tool | Use |
 | --- | --- |
-| GSAP | Motion |
+| Vite | Builds |
 | Canvas | Effects |`;
 
 const CODE = `<Markdown className={styles.prose}>{post.content}</Markdown>`;

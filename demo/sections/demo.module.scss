@@ -216,45 +216,7 @@
   }
 }
 
-.logoRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: $space-2xl;
-}
-
-.logoCell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $space-md;
-  margin: 0;
-}
-
-.heroLogo {
-  display: flex;
-  justify-content: center;
-  border: 1px solid $color-border;
-  border-radius: $radius-md;
-  background: $color-bg;
-}
-
 // ── Hooks ──
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  min-width: 140px;
-}
-
-.statValue {
-  font-family: $font-display;
-  font-size: $font-size-3xl;
-  font-weight: 700;
-  line-height: 1.1;
-  color: $color-accent;
-  font-variant-numeric: tabular-nums;
-}
 
 .statusPill {
   display: inline-flex;

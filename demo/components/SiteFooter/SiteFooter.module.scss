@@ -1,0 +1,77 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+.footer {
+  border-top: 1px solid $color-border;
+  background: $color-bg;
+
+  // Fades the rain out toward the top edge, so it rises from the bottom of the page
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(to bottom, $color-bg 0%, translucent($color-bg, 0.4) 100%);
+    pointer-events: none;
+  }
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-xl;
+  padding: $space-4xl 0 $space-3xl;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  margin: 0 0 $space-sm;
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $color-text;
+}
+
+.version {
+  font-weight: 400;
+  color: $color-text-muted;
+}
+
+.note {
+  max-width: 420px;
+  margin: 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs $space-lg;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  svg {
+    opacity: 0.6;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $color-accent;
+  }
+}

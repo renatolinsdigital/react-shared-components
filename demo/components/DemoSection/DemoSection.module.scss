@@ -1,67 +1,105 @@
 @use 'theme' as *;
-
-$top-bar-height: 60px;
+@use 'mixins' as *;
+@use '../../layout' as *;
 
 .section {
   padding: $space-2xl 0;
-  border-bottom: 1px solid $color-border;
   // Keeps the heading clear of the sticky top bar when the sidebar jumps here
   scroll-margin-top: $top-bar-height;
+
+  & + & {
+    border-top: 1px solid $color-border;
+  }
 }
 
 .header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: $space-sm $space-md;
-  margin-bottom: $space-sm;
+  gap: $space-md $space-xl;
+  margin-bottom: $space-lg;
+}
+
+.intro {
+  flex: 1 1 420px;
+  min-width: 0;
 }
 
 .title {
-  margin: 0;
+  margin: 0 0 $space-sm;
   font-family: $font-display;
   font-size: $font-size-xl;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: $color-text;
 }
 
-.readmePath {
-  font-family: $font-mono;
-  font-size: $font-size-xs;
-  color: $color-text-muted;
-}
-
 .description {
-  margin: 0 0 $space-lg;
+  margin: 0;
   max-width: 720px;
-  font-size: $font-size-sm;
+  font-size: 0.9375rem;
   color: $color-text-secondary;
 
   code {
+    padding: 1px 5px;
+    border-radius: $radius-sm;
+    background: $color-accent-dim;
     font-family: $font-mono;
-    font-size: 0.9em;
+    font-size: 0.85em;
     color: $color-accent;
   }
 }
 
-.preview {
-  padding: $space-xl;
+.readmeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
   border: 1px solid $color-border;
-  border-radius: $radius-lg $radius-lg 0 0;
-  background: $color-bg-elevated;
-}
-
-.code {
-  margin: 0;
-  padding: $space-lg;
-  overflow-x: auto;
-  border: 1px solid $color-border;
-  border-top: none;
-  border-radius: 0 0 $radius-lg $radius-lg;
-  background: $color-bg;
+  border-radius: $radius-full;
   font-family: $font-mono;
   font-size: $font-size-xs;
-  line-height: 1.7;
   color: $color-text-secondary;
+  text-decoration: none;
+  transition:
+    color $transition-fast,
+    border-color $transition-fast,
+    background-color $transition-fast;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $color-accent;
+    background: $color-accent-dim;
+    color: $color-accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+.external {
+  opacity: 0.6;
+}
+
+.panel {
+  overflow: hidden;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  background: $color-bg-elevated;
+  box-shadow: 0 1px 0 translucent($color-text, 0.03) inset;
+}
+
+// A faint dot grid, so the preview reads as a stage rather than as part of the page
+.preview {
+  padding: $space-xl $space-lg;
+  background-image: radial-gradient(translucent($color-text, 0.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-position: -9px -9px;
+
+  @include respond-to(md) {
+    padding: $space-2xl;
+  }
 }

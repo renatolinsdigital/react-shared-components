@@ -33,7 +33,10 @@ map: what each component does, how the build, the theming and the demo work.
 ## Checks
 
 `npm test`, `npm run type-check`, `npm run lint` (zero warnings) and `npm run build`. For
-anything visible, run `npm run dev` and look at the demo in both themes.
+anything visible, run `npm run dev` and look at the demo in both themes. After a change to the
+build, `package.json` or how styles load, also `npm run build:demo` and `npm run preview`: the dev
+server does not tree-shake, so it can look right while the deployed demo (Vercel, from
+`vercel.json`) is broken.
 
 ## Origin
 

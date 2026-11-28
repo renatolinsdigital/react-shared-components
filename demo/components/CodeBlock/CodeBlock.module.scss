@@ -1,0 +1,88 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+// Code stays on a dark surface in both themes, the way most documentation shows it
+.block {
+  @include palette(dark);
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+  background: $color-bg;
+}
+
+.bar {
+  @include flex-between;
+  gap: $space-md;
+  padding: $space-sm $space-md $space-sm $space-lg;
+  border-bottom: 1px solid translucent($color-text, 0.06);
+}
+
+.caption {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.language {
+  padding: 1px 6px;
+  border-radius: $radius-sm;
+  background: translucent($color-text, 0.06);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-text-muted;
+}
+
+.pre {
+  margin: 0;
+  padding: $space-lg;
+  overflow-x: auto;
+  font-family: $font-mono;
+  font-size: 0.8125rem;
+  line-height: 1.75;
+  color: translucent($color-text, 0.78);
+  tab-size: 2;
+
+  code {
+    font-family: inherit;
+  }
+}
+
+// ── Token colours ──
+
+.comment {
+  color: $color-text-muted;
+  font-style: italic;
+}
+
+.string,
+.number {
+  color: $color-warning;
+}
+
+.keyword {
+  color: $color-accent-secondary;
+}
+
+.component {
+  color: $color-accent;
+}
+
+.element {
+  color: translucent($color-accent, 0.7);
+}
+
+.attribute {
+  color: $color-info;
+}
+
+.call {
+  color: $color-text;
+}
+
+.punctuation {
+  color: $color-text-muted;
+}

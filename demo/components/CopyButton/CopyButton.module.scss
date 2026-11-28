@@ -1,0 +1,44 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+.button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid $color-border;
+  border-radius: $radius-full;
+  background: translucent($color-bg, 0.6);
+  font-family: $font-mono;
+  font-size: 11px;
+  line-height: 1;
+  color: $color-text-secondary;
+  cursor: pointer;
+  transition:
+    color $transition-fast,
+    border-color $transition-fast,
+    background-color $transition-fast;
+
+  &:hover {
+    border-color: $color-border-hover;
+    color: $color-text;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+.copied {
+  border-color: translucent($color-success, 0.5);
+  color: $color-success;
+
+  &:hover {
+    border-color: $color-success;
+    color: $color-success;
+  }
+}

@@ -1,0 +1,22 @@
+@use 'theme' as *;
+
+.mark {
+  display: inline-grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(2, 7px);
+  gap: 3px;
+  padding: 5px;
+  border-radius: 7px;
+  background: $color-accent;
+
+  span {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: $color-bg;
+
+    &:last-child {
+      opacity: 0.45;
+    }
+  }
+}

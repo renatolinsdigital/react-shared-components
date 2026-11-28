@@ -5,6 +5,9 @@ node_modules
 dist
 demo-dist
 
+# the Vercel CLI's link to a project
+.vercel
+
 # testing
 coverage
 

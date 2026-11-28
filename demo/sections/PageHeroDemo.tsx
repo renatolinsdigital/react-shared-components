@@ -15,7 +15,7 @@ export default function PageHeroDemo(heading: DemoHeading) {
   return (
     <DemoSection
       {...heading}
-      description="The intro block of a listing page: eyebrow, title, subtitle and a counter badge. Its top padding leaves room for a fixed 72px navbar. The top of this page is one too."
+      description="The intro block of a listing page: eyebrow, title, subtitle and a counter badge. Its top padding leaves room for a fixed 72px navbar."
       code={CODE}
     >
       <div className={demo.frame}>

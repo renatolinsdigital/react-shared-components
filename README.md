@@ -4,6 +4,10 @@ React 19 components and hooks for building a site and its admin screens: form fi
 tags, Markdown, toasts and canvas effects. They know nothing about the app around them, come in
 dark and light themes, take every visible word as a prop, and ship with TypeScript types.
 
+![React 19](https://img.shields.io/badge/React-19-informational)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-informational)
+![License: MIT](https://img.shields.io/badge/license-MIT-success)
+
 - **Themeable.** Colours are CSS custom properties: switch to light with one attribute, or
   override any token.
 - **Any language.** No component holds interface text. Labels arrive as props.
@@ -13,6 +17,21 @@ dark and light themes, take every visible word as a prop, and ship with TypeScri
   on, so it looks right in an app with no CSS reset.
 - **Plain React or Next.js.** One ES module with `'use client'` at the top, so it works in a Vite
   app and in the Next.js App Router alike.
+
+## Contents
+
+- [Install](#install)
+- [Quick start](#quick-start)
+- [Components](#components)
+- [Theming](#theming)
+- [Text and language](#text-and-language)
+- [Next.js](#nextjs)
+- [The demo site](#the-demo-site)
+- [How the project builds](#how-the-project-builds)
+- [Deploying the demo](#deploying-the-demo)
+- [Development](#development)
+- [Versioning](#versioning)
+- [License](#license)
 
 ## Install
 
@@ -205,7 +224,20 @@ Two components are plain React where Next.js has its own tools:
 - `ShimmerImage` is a plain `<img>`, so it skips the `next/image` optimizer. Pass `srcSet` and
   `sizes` when responsive images matter; its README has more.
 
-## Try the demo
+## The demo site
+
+The `demo/` folder is a one-page site that shows every component and hook working, built from the
+library itself:
+
+- a hero made of live components: a sign-up form that raises a toast, toggle tags, and a
+  `MatrixContainer` card, over an `OrbitalDots` background;
+- an overview card for each component and hook, filtered by group with `TagFilter`;
+- a section per component with a live preview, its usage code (highlighted, with a copy button)
+  and a link to its README;
+- a sidebar that follows the reader, and a dark and light theme switch that remembers the choice
+  and starts from the system preference.
+
+Run it locally with hot reload:
 
 ```bash
 git clone https://github.com/renatolinsdigital/react-shared-components.git
@@ -214,44 +246,142 @@ npm install
 npm run dev                    # http://localhost:5173
 ```
 
-The demo page shows every component and hook working, with the code for each, and a button to
-switch between the dark and light themes.
+## How the project builds
 
-## Versioning
+One Vite config, [vite.config.ts](vite.config.ts), produces two separate things. The command and
+the mode pick which:
 
-Releases follow `MAJOR.MINOR.PATCH`: a breaking change to a component's props or exports is
-major, a new component or prop is minor, a fix is a patch. Each release is a git tag (`v1.1.0`),
-with its notes in [CHANGELOG.md](CHANGELOG.md). [RELEASING.md](RELEASING.md) explains how a
-release is made and when to tag one.
+|                      | Component library                               | Demo site                                |
+| -------------------- | ----------------------------------------------- | ---------------------------------------- |
+| Command              | `npm run build`                                 | `npm run build:demo`                     |
+| Entry                | `src/bundleEntry.ts`                            | `demo/index.html`                        |
+| Output               | `dist/`                                         | `demo-dist/`                             |
+| What comes out       | `index.js`, `styles.css`, type declarations     | `index.html`, hashed JS and CSS, favicon |
+| React and other deps | Left out: the app brings its own                | Bundled in: the site stands alone        |
+| Who uses it          | Apps that install a release                     | Visitors, through a static host          |
+| When it runs         | On `npm install` of a tag (`prepare`), and here | Here, and on the host that deploys it    |
 
-## Contributing
+Neither folder is committed: both are in `.gitignore`.
+
+### The component library
+
+`npm run build` runs two steps:
+
+1. **`vite build`** bundles `src/bundleEntry.ts` in library mode into one ES module,
+   `dist/index.js`, with `'use client'` at the top. Every component's styles and the colour
+   tokens go into `dist/styles.css`. `react`, `react-dom`, `react-markdown` and `remark-gfm` stay
+   external, so an app never gets a second copy of React.
+2. **`tsc -p tsconfig.build.json`** writes the type declarations from `src/index.ts` into `dist/`.
+
+Only `dist/` ships (the `files` field in `package.json`). An app that installs a tag gets this
+build: npm runs the `prepare` script, which is `npm run build`, during the install.
+
+### The demo site
+
+`npm run build:demo` (Vite's `demo` mode) builds `demo/` into `demo-dist/`: static files, with no
+server code. The demo imports the library by its package name, exactly as an app would, but the
+Vite config and `tsconfig.json` point that name at `src/`, so the page always shows the current
+source rather than a release. Asset paths are relative (`base: './'`), so the folder works at a
+domain root or under a sub-path.
+
+`npm run preview` serves the built folder at http://localhost:4173 for a last look.
+
+`npm run dev` serves the same page unbundled, and the production build can differ: only the
+production build drops code that `package.json` calls free of side effects. After changing the
+build, `package.json` or how the library's styles load, check `npm run build:demo` and
+`npm run preview` as well. A test, `src/test/demoBuild.test.ts`, builds the demo and fails if the
+colour tokens go missing from it.
+
+## Deploying the demo
+
+### Vercel
+
+The repo carries a [vercel.json](vercel.json), so Vercel needs nothing typed into its settings:
+
+| Setting          | Value                       |
+| ---------------- | --------------------------- |
+| Framework preset | Vite                        |
+| Root directory   | The repo root (the default) |
+| Build command    | `npm run build:demo`        |
+| Output directory | `demo-dist`                 |
+| Install command  | The default, `npm install`  |
+
+**From the dashboard:**
+
+1. Push the repo to GitHub.
+2. In Vercel, choose **Add New**, then **Project**, and import the repo.
+3. Leave the build settings as they come: Vercel reads them from `vercel.json`.
+4. Select **Deploy**.
+
+After that, every push to `master` deploys to production and every pull request gets a preview
+URL of its own.
+
+**From the command line:**
+
+```bash
+npx vercel                     # link the folder to a Vercel project, deploy a preview
+npx vercel --prod              # deploy to production
+```
+
+The CLI keeps the project link in a `.vercel/` folder, which `.gitignore` leaves out.
+
+Good to know:
+
+- The install runs `prepare`, so Vercel builds the library before the demo. It adds a few seconds,
+  and it doubles as a check that the library still builds.
+- Vercel picks its Node.js version with `engines.node` from `package.json` in mind: the build needs
+  20.19, or 22.12 or later.
+- `vercel.json` caches the hashed files in `/assets/` for a year. `index.html` is revalidated on
+  every request, so a new deploy shows at once.
+- The deployed demo follows `master`, not the latest tag, so it can show work that is not in a
+  release yet. The version on the page comes from `package.json`.
+
+### Other static hosts
+
+Any host that serves a folder works with the same two settings: the build command
+`npm run build:demo` and the publish folder `demo-dist`. That covers Netlify and Cloudflare Pages.
+Since the asset paths are relative, a sub-path such as a GitHub Pages project site works too.
+
+## Development
 
 Bug reports and pull requests are welcome on GitHub.
 
-| Command              | What it does                                                  |
-| -------------------- | ------------------------------------------------------------- |
-| `npm run dev`        | The demo page at http://localhost:5173, with hot reload.      |
-| `npm run build`      | The library into `dist/`: `index.js`, `styles.css` and types. |
-| `npm run build:demo` | The demo as a static site in `demo-dist/`.                    |
-| `npm run preview`    | Serves the built demo.                                        |
-| `npm test`           | The Vitest suite (React Testing Library, jsdom).              |
-| `npm run type-check` | TypeScript, over the library and the demo.                    |
-| `npm run lint`       | ESLint with Prettier, zero warnings allowed.                  |
-| `npm run format`     | Formats everything with Prettier.                             |
+### Scripts
 
-### Layout of the repo
+| Command                | What it does                                                  |
+| ---------------------- | ------------------------------------------------------------- |
+| `npm run dev`          | The demo at http://localhost:5173, with hot reload.           |
+| `npm run build`        | The library into `dist/`: `index.js`, `styles.css` and types. |
+| `npm run build:demo`   | The demo as a static site in `demo-dist/`.                    |
+| `npm run preview`      | Serves the built demo at http://localhost:4173.               |
+| `npm test`             | The Vitest suite (React Testing Library, jsdom).              |
+| `npm run type-check`   | TypeScript, over the library and the demo.                    |
+| `npm run lint`         | ESLint with Prettier, zero warnings allowed.                  |
+| `npm run format`       | Formats everything with Prettier.                             |
+| `npm run format:check` | Reports files Prettier would change, without changing them.   |
+
+Before a pull request: `npm test`, `npm run type-check`, `npm run lint` and `npm run build`. For
+anything visible, look at the demo in both themes.
+
+### Repository layout
 
 ```
 src/
   components/<Name>/   Name.tsx, Name.module.scss, index.ts, README.md, Name.test.tsx
   hooks/               the two hooks, their tests and their README
   styles/              _theme.scss (tokens), _mixins.scss, tokens.scss (the CSS variables)
+  test/                test setup, and the test of the demo build
   index.ts             the public API
   bundleEntry.ts       the build entry: the API plus the tokens
 demo/
-  App.tsx              the page: top bar, sidebar, one section per demo
-  demos.ts             the list of demos, which drives the page and the sidebar
+  index.html           the page shell: fonts, meta tags, the theme set before the first paint
+  App.tsx              the page: top bar, hero, sidebar, overview, one section per demo, footer
+  demos.ts             the list of demos, which drives the overview, the sidebar and the page
   sections/            one demo per component and hook
+  components/          the page's own parts: Hero, Overview, DemoSection, CodeBlock and more
+  public/              copied into the build as is (the favicon)
+vite.config.ts         the library, demo and test builds
+vercel.json            how Vercel builds and serves the demo
 ```
 
 SCSS modules start with `@use 'theme' as *;` and `@use 'mixins' as *;`: Vite resolves the short
@@ -263,7 +393,8 @@ names from `src/styles`.
    exports it and its props type, and a `README.md`.
 2. Its exports in `src/index.ts`.
 3. A test beside it, `Name.test.tsx`, finding elements by role and label.
-4. A demo in `demo/sections/<Name>Demo.tsx`, listed in `demo/demos.ts`.
+4. A demo in `demo/sections/<Name>Demo.tsx`, listed in `demo/demos.ts` with a one-line summary
+   for its overview card.
 5. A row in the tables above, and a line in `CHANGELOG.md`.
 
 ### Trying a change in an app
@@ -278,6 +409,13 @@ npm pack                       # builds, then writes react-shared-components-<ve
 # in the app
 npm install ../react-shared-components/react-shared-components-<version>.tgz
 ```
+
+## Versioning
+
+Releases follow `MAJOR.MINOR.PATCH`: a breaking change to a component's props or exports is
+major, a new component or prop is minor, a fix is a patch. Each release is a git tag (`v1.1.0`),
+with its notes in [CHANGELOG.md](CHANGELOG.md). [RELEASING.md](RELEASING.md) explains how a
+release is made and when to tag one.
 
 ## License
 

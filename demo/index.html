@@ -3,10 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>react-shared-components: live demo</title>
     <meta
       name="description"
-      content="Live demo of react-shared-components: form fields, layout, Markdown, toasts, canvas effects and hooks."
+      content="Live demo of react-shared-components: React 19 form fields, layout, Markdown, toasts, canvas effects and hooks, in dark and light themes."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="react-shared-components" />
+    <meta
+      property="og:description"
+      content="React 19 components and hooks that know nothing about your app. Every one live, with its code."
+    />
+    <meta name="color-scheme" content="dark light" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +22,20 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <title>react-shared-components</title>
+    <!-- Sets the theme before the first paint: the stored choice (demo/theme.ts), or else the
+         system preference. Keep the key in step with THEME_STORAGE_KEY. -->
+    <script>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('rsc-demo-theme');
+        } catch (error) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
