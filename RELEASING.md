@@ -114,11 +114,13 @@ Tags are annotated (`git tag -a`), so each one records who made it and when.
    The list should show the new version and hold `dist/` (`index.js`, `styles.css` and the
    `.d.ts` files), `LICENSE`, `README.md` and `package.json`.
 
-6. **Commit, tag and push**, `master` first:
+6. **Commit, tag and push**, `master` first. The release commit holds only the version: any
+   other change is committed before it, with a message of its own (see
+   [docs/git.md](docs/git.md)).
 
    ```bash
-   git add -A
-   git commit -m "release 1.2.0"
+   git add package.json package-lock.json CHANGELOG.md README.md docs/getting-started.md
+   git commit -m "chore(release): 1.2.0"
    git tag -a v1.2.0 -m "1.2.0"
    git push origin master
    git push origin v1.2.0

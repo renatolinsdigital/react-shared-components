@@ -3,7 +3,7 @@
 A React 19 component library and design system (TypeScript, SCSS modules) with a Vite demo page.
 The README is the short map: each topic in a few lines, linking to its full explanation in
 `docs/` (design system, getting started, components, theming, accessibility, demo, build,
-development). A change to how something works updates the page in `docs/` that explains it, and
+development, git). A change to how something works updates the page in `docs/` that explains it, and
 the README only when its summary or links change.
 
 ## Rules
@@ -56,9 +56,31 @@ carried: `LogoMark` and `useCountUp`. A fix to `ShimmerImage` probably belongs i
 The library is plain React, and its docs and demo name no framework. The `'use client'` banner
 the build puts on the bundle stays: plain React apps ignore it, and the site needs it.
 
+## Git
+
+`docs/git.md` holds the practices in full. When committing here:
+
+- Messages follow Conventional Commits: `type(scope): summary`, such as
+  `feat(text): add the Text component` or `fix(toast): keep the stack opaque`. The summary is
+  imperative ("add", not "adds"), lower case, no full stop, at most 72 characters. A body, after a
+  blank line, says why. The types, the scopes (a component in kebab case, or `demo`, `styles`,
+  `docs`, `design-system`, `deps`, `release`) and how they map to versions are in `docs/git.md`.
+- One change per commit, whole: the code with its test, its README and its `CHANGELOG.md` line.
+  Unrelated changes in the working tree become separate commits; formatting goes apart in a
+  `style` commit. The checks pass on every commit.
+- Stage by path and read `git diff --staged` before committing. Never commit `dist/`,
+  `demo-dist/`, a `.tgz` or a `.env`.
+- Commit and push only when asked, and push only when the request says to push: "commit" alone
+  means commit. Approval to push covers that push, not later ones.
+- The repo commits to `master` directly, since releases are cut from it. Use a branch
+  (`<type>/<short-description>`) when asked, or for work that spans sessions or wants review.
+- Never force-push `master`, never rewrite pushed history (fix it with `git revert` or a new
+  commit), never move or delete a pushed tag.
+
 ## Releasing
 
 Apps install a release by its git tag, so a release is a tagged commit on `master`.
 `RELEASING.md` holds the whole process: choosing the version, when to release and tag, the steps,
 and what to do when a push or a tag goes wrong. Follow it, and change it when the process
-changes. A pushed tag is never moved: a broken release is fixed by the next patch.
+changes. The release commit is `chore(release): X.Y.Z`. A pushed tag is never moved: a broken
+release is fixed by the next patch.

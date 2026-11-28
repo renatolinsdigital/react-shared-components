@@ -12,6 +12,7 @@ The [README](../README.md) is the short map. These pages are the full explanatio
 | [The demo site](demo.md)              | What the demo shows, why it lives in this repo, and deploying it.                                                                      |
 | [How the project builds](build.md)    | The library build and the demo build, from one Vite config.                                                                            |
 | [Development](development.md)         | Scripts, checks, the repo layout, adding a component, trying a change in an app.                                                       |
+| [Git practices](git.md)               | Commit messages, what goes in a commit, branches, pushes, tags, undoing mistakes.                                                      |
 
 Also in the repo root: [CHANGELOG.md](../CHANGELOG.md) for what each release changed, and
 [RELEASING.md](../RELEASING.md) for how a release is made.

@@ -124,6 +124,7 @@ Each name links to the component's README, with every prop and an example.
 | [The demo site](docs/demo.md)              | What the demo shows, running it, deploying it.                                         |
 | [How the project builds](docs/build.md)    | The library build and the demo build, from one Vite config.                            |
 | [Development](docs/development.md)         | Scripts, checks, the repo layout, adding a component.                                  |
+| [Git practices](docs/git.md)               | Commit messages, branches, pushes and tags.                                            |
 
 ## Versioning
 

@@ -11,6 +11,7 @@ Working on the library itself. Bug reports and pull requests are welcome on GitH
 - [Writing the docs](#writing-the-docs)
 - [Trying a change in an app](#trying-a-change-in-an-app)
 - [Versioning and releases](#versioning-and-releases)
+- [Git practices](git.md), on a page of its own
 
 ## Scripts
 
@@ -32,6 +33,9 @@ Run `npm test`, `npm run type-check`, `npm run lint` and `npm run build`. For an
 look at the demo in dark and light mode. After a change to the build, `package.json` or how the
 styles load, also run `npm run build:demo` and `npm run preview`: see
 [How the project builds](build.md#the-demo-site).
+
+Commit messages follow Conventional Commits (`feat(text): add the Text component`), one change
+per commit. Branches, pushes, tags and undoing mistakes are in [Git practices](git.md).
 
 ## Repository layout
 
