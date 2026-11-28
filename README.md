@@ -8,6 +8,8 @@ dark and light themes, take every visible word as a prop, and ship with TypeScri
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-informational)
 ![License: MIT](https://img.shields.io/badge/license-MIT-success)
 
+![Demo Print](./print/print.png)
+
 - **Themeable.** Colours are CSS custom properties: switch to light with one attribute, or
   override any token.
 - **Any language.** No component holds interface text. Labels arrive as props.
