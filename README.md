@@ -25,6 +25,13 @@ TypeScript types.
 ## How it fits into an app
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    padding: 24
+---
 flowchart LR
   install["npm install"] --> shared
   download["Download"] --> shared
