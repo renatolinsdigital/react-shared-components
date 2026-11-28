@@ -4,8 +4,6 @@ What a user of the library would notice, newest first. The version follows `MAJO
 a breaking change to a component's props or exports is major, a new component or prop is minor,
 a fix is a patch.
 
-## [Unreleased]
-
 ## [1.2.0] - 2026-11-28
 
 ### Added
