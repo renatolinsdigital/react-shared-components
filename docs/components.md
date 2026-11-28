@@ -6,6 +6,12 @@ prop, an example, and a section on accessibility. The demo page shows each one l
 The habits they share (`variant` and `size`, `as`, `className`, how names are given) are in
 [The design system](design-system.md#how-a-components-api-is-shaped).
 
+## Foundations
+
+| Component                                | What it does                                                    |
+| ---------------------------------------- | --------------------------------------------------------------- |
+| [Text](../src/components/Text/README.md) | Text in the type roles, sizes, weights and tones of the system. |
+
 ## Layout
 
 | Component                                                    | What it does                                                         |

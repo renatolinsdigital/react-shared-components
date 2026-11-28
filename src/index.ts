@@ -51,6 +51,9 @@ export type { TagProps } from './components/Tag';
 export { default as TagFilter } from './components/TagFilter';
 export type { TagFilterProps } from './components/TagFilter';
 
+export { default as Text } from './components/Text';
+export type { TextProps, TextSize, TextTone, TextVariant, TextWeight } from './components/Text';
+
 export { default as TextArea } from './components/TextArea';
 export type { TextAreaProps } from './components/TextArea';
 

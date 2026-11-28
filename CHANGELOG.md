@@ -6,6 +6,14 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Added
+
+- `Text`, for the app's own paragraphs, headings, labels and inline emphasis in the system's type.
+  `as` picks the element for its meaning and the props pick the look: `variant` (`body`,
+  `display`, `label`, `eyebrow` or `mono`), `size` (a step of the type scale, `xs` to `5xl`),
+  `weight`, `italic`, `tone` (a colour token), `align`, and `truncate` for one line or a number
+  of lines. Its types `TextVariant`, `TextSize`, `TextWeight` and `TextTone` are exported.
+
 ## [2.1.0] - 2026-11-28
 
 ### Added

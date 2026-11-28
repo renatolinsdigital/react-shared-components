@@ -83,6 +83,36 @@ $font-size-4xl: 3.5rem;
 $font-size-5xl: 5rem;
 $font-size-hero: clamp(3rem, 8vw, 8rem);
 
+// The scale by name, for classes that pick a step (Text's `size`). The keys are quoted because
+// Sass reads an unquoted `2xl` as the number 2 in a unit called `xl`.
+$font-sizes: (
+  'xs': $font-size-xs,
+  'sm': $font-size-sm,
+  'base': $font-size-base,
+  'md': $font-size-md,
+  'lg': $font-size-lg,
+  'xl': $font-size-xl,
+  '2xl': $font-size-2xl,
+  '3xl': $font-size-3xl,
+  '4xl': $font-size-4xl,
+  '5xl': $font-size-5xl,
+);
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Large type needs less room between lines than reading text does
+$line-height-tight: 1.2; // display text and titles
+$line-height-snug: 1.4; // labels and other short lines
+$line-height-base: 1.6; // body text
+
+// Capitals and small sizes need more room between letters; large display type needs less
+$tracking-tight: -0.01em; // display text
+$tracking-label: 0.05em; // uppercase labels
+$tracking-eyebrow: 0.1em; // small uppercase mono labels
+
 // ── Spacing ──
 $space-xs: 0.25rem;
 $space-sm: 0.5rem;

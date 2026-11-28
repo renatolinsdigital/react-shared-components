@@ -1,0 +1,128 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+// Text looks the same whatever element it renders: the element carries the meaning, the props
+// carry the look. So the base takes back what browsers give headings, <strong>, <em>, <code> and
+// <small>, and the classes below set every look there is.
+.text {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+// ── Variants: the type roles ──
+// They come before the sizes and weights, which override them at the same specificity.
+
+.body {
+  line-height: $line-height-base;
+}
+
+.display {
+  font-family: $font-display;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  letter-spacing: $tracking-tight;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-snug;
+  letter-spacing: $tracking-label;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-snug;
+  letter-spacing: $tracking-eyebrow;
+  text-transform: uppercase;
+}
+
+.mono {
+  font-family: $font-mono;
+}
+
+// ── Sizes, weights and style ──
+
+@each $name, $size in $font-sizes {
+  .size-#{$name} {
+    font-size: $size;
+  }
+}
+
+.weight-regular {
+  font-weight: $font-weight-regular;
+}
+
+.weight-medium {
+  font-weight: $font-weight-medium;
+}
+
+.weight-semibold {
+  font-weight: $font-weight-semibold;
+}
+
+.weight-bold {
+  font-weight: $font-weight-bold;
+}
+
+.italic {
+  font-style: italic;
+}
+
+// ── Tones: one colour token each ──
+
+$tones: (
+  'default': $color-text,
+  'secondary': $color-text-secondary,
+  'muted': $color-text-muted,
+  'accent': $color-accent,
+  'danger': $color-danger,
+  'success': $color-success,
+  'warning': $color-warning,
+  'info': $color-info,
+);
+
+@each $name, $color in $tones {
+  .tone-#{$name} {
+    color: $color;
+  }
+}
+
+// ── Alignment and truncation ──
+
+.align-start {
+  text-align: start;
+}
+
+.align-center {
+  text-align: center;
+}
+
+.align-end {
+  text-align: end;
+}
+
+// One line, cut with an ellipsis. Needs a block, or a flex or grid item: inline text cannot clip.
+.truncate {
+  @include truncate;
+  min-width: 0;
+}
+
+// A number of lines, from the --text-lines the component sets
+.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--text-lines);
+  overflow: hidden;
+  min-width: 0;
+}
