@@ -12,6 +12,16 @@ a fix is a patch.
   link and group. It fills the width of whatever holds it and has no position or spacing of its
   own. `activeHref` highlights the current link and sets `aria-current`, and `as` renders the
   links through a router's link component. The demo page's sidebar is now one.
+- A `docs/` folder with the full guides: getting started, components, theming, accessibility,
+  the demo, the build and development. A new guide, `docs/design-system.md`, explains the ideas
+  that keep the components consistent: the tokens, the two modes, the one signal colour, the
+  shapes, the type roles, motion and the interaction states. `docs/theming.md` lists the measured
+  contrast of every text colour.
+
+### Changed
+
+- The README is now a short map that links into `docs/`, with a diagram of how the library fits
+  into a React app.
 
 ## [2.0.0] - 2026-11-28
 

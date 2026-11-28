@@ -1,0 +1,145 @@
+# Getting started
+
+How to install a release in a React app and wire it in: the stylesheet, the toast provider,
+routing and server rendering.
+
+## Contents
+
+- [Install](#install)
+- [Requirements](#requirements)
+- [The stylesheet](#the-stylesheet)
+- [Quick start](#quick-start)
+- [Routing](#routing)
+- [Server rendering](#server-rendering)
+- [Upgrading](#upgrading)
+- [Next steps](#next-steps)
+
+## Install
+
+The package is not on npm. Install a release from GitHub by its tag:
+
+```bash
+npm install github:renatolinsdigital/react-shared-components#v2.0.0
+```
+
+npm downloads the repo at that tag and builds it during the install, so the first install takes
+a little longer. The app's lockfile then pins the tag's commit, and every later install gets the
+same build. [CHANGELOG.md](../CHANGELOG.md) lists the releases.
+
+## Requirements
+
+| What                           | Version                  | Why                                                  |
+| ------------------------------ | ------------------------ | ---------------------------------------------------- |
+| `react`, `react-dom`           | 19                       | Peer dependencies: the app brings its own.           |
+| Node.js                        | 20.19, or 22.12 or later | npm builds the package with Vite during the install. |
+| `react-markdown`, `remark-gfm` | 10, 4                    | Installed with the package, for `Markdown`.          |
+
+## The stylesheet
+
+Every component's styles and the colour tokens are in one file. Import it once, at the root of
+the app:
+
+```tsx
+import 'react-shared-components/styles.css';
+```
+
+Nothing renders right without it. The app's own CSS goes after it, so the app can override a
+colour token or adjust a component through `className`: see [Theming](theming.md).
+
+The components need no CSS reset, and work alongside one.
+
+## Quick start
+
+```tsx
+import 'react-shared-components/styles.css';
+import { Button, TextInput, ToastProvider, useToast } from 'react-shared-components';
+
+function NewsletterForm() {
+  const { addToast } = useToast();
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        addToast('You are subscribed.');
+      }}
+    >
+      <TextInput label="Email" type="email" required />
+      <Button type="submit">Subscribe</Button>
+    </form>
+  );
+}
+
+export default function App() {
+  return (
+    <ToastProvider dismissLabel="Dismiss notification">
+      <NewsletterForm />
+    </ToastProvider>
+  );
+}
+```
+
+`ToastProvider` is the only provider. Wrap the part of the tree that raises toasts, usually the
+whole app. `addToast(message, variant, durationMs)` takes a variant (`'success'`, the default,
+`'error'`, `'warning'` or `'info'`) and a duration in milliseconds (4000 by default).
+
+Every props type is exported as well:
+
+```ts
+import type { ButtonProps } from 'react-shared-components';
+```
+
+## Routing
+
+The library has no router. The components that render links, `Card` and `SideNav`, take an `as`
+prop: pass the router's link component, and they navigate without a page load.
+
+```tsx
+<Card title="Projects" href="/projects" as={RouterLink} />
+<SideNav label="Documentation" items={items} activeHref={pathname} as={RouterLink} />
+```
+
+The link component receives `href`. A router whose link takes another prop for the address needs
+a small wrapper:
+
+```tsx
+function AppLink({ href, ...props }: React.ComponentProps<'a'>) {
+  return <RouterLink to={href} {...props} />;
+}
+```
+
+`PageTransition` fades the page whenever its `transitionKey` changes: pass the current path.
+
+## Server rendering
+
+The bundle starts with `'use client'`. Plain React apps ignore it; a framework that renders on the
+server treats every component as a client component, so they can be used from server-rendered
+pages.
+
+Two components have something to say about it:
+
+- `PageTransition` fades in on mount by default, which keeps a server-rendered page blank until
+  the scripts load. Pass `appear={false}` and the first page shows in the server HTML; later
+  changes of `transitionKey` still fade.
+- `ShimmerImage` reveals an image that finished loading before the page hydrated, instead of
+  shimmering over it forever.
+
+## Upgrading
+
+Install a newer tag the same way. [CHANGELOG.md](../CHANGELOG.md) says what changed, and marks
+what breaks: a major version (`3.0.0`) may need changes in the app, a minor or a patch does not.
+
+To follow a range instead of one tag, install with `#semver:`:
+
+```bash
+npm install "github:renatolinsdigital/react-shared-components#semver:^2.0.0"
+```
+
+That installs the newest `2.x` release at install time, and the lockfile pins it as usual.
+
+## Next steps
+
+- [Components](components.md): what each component does, with a link to its README.
+- [Theming](theming.md): the dark and light modes, the tokens, the fonts.
+- [Accessibility](accessibility.md): the names, states and keyboard behaviour the app supplies.
+- [The design system](design-system.md): the ideas that keep the components consistent.

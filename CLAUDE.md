@@ -1,7 +1,10 @@
 # react-shared-components
 
-A React 19 component library (TypeScript, SCSS modules) with a Vite demo page. The README is the
-map: what each component does, how the build, the theming and the demo work.
+A React 19 component library and design system (TypeScript, SCSS modules) with a Vite demo page.
+The README is the short map: each topic in a few lines, linking to its full explanation in
+`docs/` (design system, getting started, components, theming, accessibility, demo, build,
+development). A change to how something works updates the page in `docs/` that explains it, and
+the README only when its summary or links change.
 
 ## Rules
 
@@ -14,7 +17,8 @@ map: what each component does, how the build, the theming and the demo work.
   props type) and `README.md`. A change to props or behaviour updates the README in the same
   change, and a README never claims what the code does not do.
 - A new component is exported from `src/index.ts`, gets a test, and gets a demo in
-  `demo/sections/`, listed in `demo/demos.ts`. Steps: "Adding a component" in the README.
+  `demo/sections/`, listed in `demo/demos.ts`. Steps: "Adding a component" in
+  `docs/development.md`. Its styles follow `docs/design-system.md`: tokens, shapes, states.
 - Library code imports with relative paths: the type build does not rewrite aliases. The demo
   imports by the package name, which Vite and `tsconfig.json` point at the source.
 - Components cannot count on a CSS reset: each sets the `box-sizing`, margins, borders and fonts

@@ -6,7 +6,7 @@ The package is not on npm. Apps install it from GitHub by a git tag, so **a rele
 a commit on `master` that sets the new version, tagged `vX.Y.Z` and pushed.
 
 In short: checks pass on `master`, set the version with `npm version`, move the changelog entries,
-point the README at the new tag, commit, tag `vX.Y.Z`, push `master`, then push the tag.
+point the install commands at the new tag, commit, tag `vX.Y.Z`, push `master`, then push the tag.
 
 ## How apps get a release
 
@@ -54,8 +54,8 @@ needs. Update `engines` in `package.json` to match: raising it is a major releas
 - Release when `## [Unreleased]` in `CHANGELOG.md` holds something apps should get: a fix someone
   is waiting for, or a finished feature. Several changes can wait there and ship together.
 - A change no app can notice never needs a release: the demo, the tests, tooling, and the docs
-  that stay in the repo (this file, `CLAUDE.md`, the component READMEs). `README.md` ships inside
-  the package, but a README-only change can still wait for the next release.
+  that stay in the repo (this file, `CLAUDE.md`, `docs/`, the component READMEs). `README.md`
+  ships inside the package, but a README-only change can still wait for the next release.
 - Release only from `master`, with nothing uncommitted.
 
 ## When to tag
@@ -87,7 +87,7 @@ Tags are annotated (`git tag -a`), so each one records who made it and when.
    ```
 
    `--no-git-tag-version` stops npm from committing and tagging on its own, because the
-   changelog and the README still have to join the same commit.
+   changelog and the install commands still have to join the same commit.
 
 3. **Move the changelog entries.** In `CHANGELOG.md`, move everything under `## [Unreleased]`
    into a new heading for the version, dated today, and leave `## [Unreleased]` empty above it:
@@ -102,8 +102,8 @@ Tags are annotated (`git tag -a`), so each one records who made it and when.
    - `Tooltip`, a hint shown on hover and focus.
    ```
 
-4. **Point the README at the new tag:** the install command under "Install", and the example tag
-   under "Versioning".
+4. **Point the install commands at the new tag:** under "Install" in `README.md` and in
+   `docs/getting-started.md`.
 
 5. **Check what will ship.**
 
