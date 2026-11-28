@@ -45,7 +45,7 @@ export const MATRIX_CONFIG: MatrixConfig = {
 };
 
 /**
- * Overrides per theme, for a caller that knows the active one to pass as
+ * Overrides per colour mode, for a caller that knows the active one to pass as
  * `config`. The defaults above are drawn for a dark background. On a light one
  * the lime glyphs vanish, and dark glyphs at the same opacity read much fainter
  * than light ones on black, so light mode uses a deeper green, drawn stronger.

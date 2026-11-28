@@ -139,7 +139,7 @@ function CanvasCard() {
 
 export default function Hero() {
   const theme = useDemoTheme();
-  // OrbitalDots reads its config once, so a new theme remounts it with the new accent
+  // OrbitalDots reads its config once, so a mode switch remounts it with the new accent
   const dotsConfig = useMemo(() => ({ ...BACKGROUND_DOTS, color: ACCENT_RGB[theme] }), [theme]);
 
   return (
@@ -161,9 +161,9 @@ export default function Hero() {
             app.
           </h1>
           <p className={styles.lede}>
-            Form fields, layout, Markdown, toasts and canvas effects. Dark and light themes from CSS
-            custom properties, types for every prop, and not one word of built-in text: every label
-            arrives as a prop, in any language.
+            Form fields, layout, Markdown, toasts and canvas effects. One theme with a dark and a
+            light mode, from CSS custom properties, types for every prop, and not one word of
+            built-in text: every label arrives as a prop, in any language.
           </p>
           <div className={styles.actions}>
             <a className={`${styles.action} ${styles.primary}`} href={`#${OVERVIEW_ID}`}>

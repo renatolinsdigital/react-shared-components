@@ -48,5 +48,5 @@ less useful.
 ## Notes
 
 - Vertical padding is 4rem, and 5rem from 768px up.
-- `dark` is named after the default palette. It means "page background", so in the light theme it
-  is light.
+- `dark` is named after the default palette. It means "page background", so in light mode it is
+  light.

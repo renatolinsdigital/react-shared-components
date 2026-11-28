@@ -20,7 +20,7 @@ import { MATRIX_THEME_CONFIG, MatrixContainer } from 'react-shared-components';
   ...
 </MatrixContainer>
 
-// Following the site theme (theme is 'dark' or 'light')
+// Following the page's colour mode (theme is 'dark' or 'light')
 const matrixConfig = useMemo(() => MATRIX_THEME_CONFIG[theme], [theme]);
 <MatrixContainer config={matrixConfig}>...</MatrixContainer>
 ```
@@ -61,7 +61,7 @@ Defaults, exported as `MATRIX_CONFIG` from `matrixConfig.ts`:
 | `color`           | `'210,255,120'` | Glyph colour as an `'R,G,B'` triple.                                 |
 
 The defaults are drawn for a dark background, and kept faint on purpose: the rain sits behind
-text. `MATRIX_THEME_CONFIG` holds an override per theme. Its `light` entry swaps to a deeper
+text. `MATRIX_THEME_CONFIG` holds an override per mode. Its `light` entry swaps to a deeper
 green, drawn stronger, because lime glyphs vanish on a light page.
 
 ### Live config
@@ -104,7 +104,7 @@ component merge on every render.
   </Button>
   ```
 
-## Theme note
+## Colour modes
 
-A canvas cannot read the CSS colour tokens. A caller that knows the theme passes the colour in
-`config`, as `MATRIX_THEME_CONFIG` does.
+A canvas cannot read the CSS colour tokens. A caller that knows the active mode passes the colour
+in `config`, as `MATRIX_THEME_CONFIG` does.

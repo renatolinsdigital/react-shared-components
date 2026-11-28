@@ -28,7 +28,7 @@ const NAV_ITEMS: SideNavProps['items'] = [
 ];
 
 /**
- * Applies a theme. Where the browser has view transitions, the new theme grows as a circle from
+ * Applies a mode. Where the browser has view transitions, the new mode grows as a circle from
  * the button that asked for it; elsewhere, and for visitors who ask for reduced motion, it swaps.
  */
 function switchTheme(next: Theme, setTheme: (theme: Theme) => void, origin: HTMLElement) {
@@ -65,7 +65,7 @@ function switchTheme(next: Theme, setTheme: (theme: Theme) => void, origin: HTML
       );
     })
     .catch(() => {
-      // The transition was skipped: the theme has still been applied
+      // The transition was skipped: the mode has still been applied
     });
 }
 
@@ -122,8 +122,8 @@ export default function App() {
               type="button"
               className={styles.themeToggle}
               onClick={toggleTheme}
-              aria-label={`Switch to the ${nextTheme} theme`}
-              title={`Switch to the ${nextTheme} theme`}
+              aria-label={`Switch to ${nextTheme} mode`}
+              title={`Switch to ${nextTheme} mode`}
             >
               <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
             </button>

@@ -21,9 +21,9 @@ function cssOf(result: unknown): string {
 // The demo reaches the library through src/bundleEntry.ts, which re-exports the API and imports
 // the colour tokens. While package.json's `sideEffects` called that file pure, a production build
 // bound the re-exports straight to index.ts and skipped the token import: the deployed demo had
-// no colours in either theme, though `npm run dev` looked right.
+// no colours in either mode, though `npm run dev` looked right.
 describe('the demo build', () => {
-  it('carries the colour tokens of both themes', async () => {
+  it('carries the colour tokens of both modes', async () => {
     const result = await build({
       configFile: fileURLToPath(new URL('../../vite.config.ts', import.meta.url)),
       mode: 'demo',

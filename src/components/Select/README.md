@@ -45,5 +45,5 @@ straight through.
 - The placeholder option has the value `""`. Add `required` to stop a form submitting until the
   visitor picks something real.
 - Uncontrolled, pass `defaultValue=""` so the placeholder shows first.
-- The arrow is an inline SVG in a fixed grey (`#999`) that reads on both themes but does not
+- The arrow is an inline SVG in a fixed grey (`#999`) that reads in both modes but does not
   follow them.

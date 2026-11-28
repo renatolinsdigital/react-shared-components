@@ -124,8 +124,8 @@ export default function SectionDemo(heading: DemoHeading) {
       </p>
       <div className={demo.frame}>
         <Band propsLabel='variant="dark"' isDefault title="Page background">
-          The page&apos;s own colour. The name comes from the default palette: in the light theme
-          this band is light.
+          The page&apos;s own colour. The name comes from the default palette: in light mode this
+          band is light.
         </Band>
         <Band variant="elevated" propsLabel='variant="elevated"' title="Raised surface">
           A step up from the page, to set a band apart. Alternating the two divides a long page into

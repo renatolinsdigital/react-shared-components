@@ -1,7 +1,7 @@
 @use 'theme' as *;
 @use 'mixins' as *;
 
-// Code stays on a dark surface in both themes, the way most documentation shows it
+// Code stays on a dark surface in both modes, the way most documentation shows it
 .block {
   @include palette(dark);
   box-sizing: border-box;

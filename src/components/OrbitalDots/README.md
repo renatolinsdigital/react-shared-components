@@ -95,8 +95,8 @@ The canvas adapts automatically whenever the wrapper resizes thanks to a `Resize
 ## Configuration
 
 All defaults live in `orbitalDotsConfig.ts`, exported as `ORBITAL_DOTS_CONFIG`. A canvas cannot
-read the CSS colour tokens, so a themed page passes the accent as `color` and remounts on a
-theme change (`key={theme}`), since the config is read once.
+read the CSS colour tokens, so a page with dark and light modes passes the accent as `color` and
+remounts on a mode switch (`key={theme}`), since the config is read once.
 
 ```ts
 export const ORBITAL_DOTS_CONFIG: OrbitalDotsConfig = {

@@ -40,7 +40,7 @@ body {
   border: 0;
 }
 
-// The theme switch reveals the new page as a growing circle (App.tsx drives the clip-path), so
+// The mode switch reveals the new page as a growing circle (App.tsx drives the clip-path), so
 // the browser's default cross-fade is turned off
 ::view-transition-old(root),
 ::view-transition-new(root) {

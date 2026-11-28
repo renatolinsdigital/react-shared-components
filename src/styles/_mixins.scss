@@ -9,10 +9,10 @@
 
 // Declares one palette's colour tokens on this element and its subtree.
 // global-styles does it on <html>; a module includes `palette(dark)` for a
-// surface that stays dark in the light theme too, such as text over a photo.
-@mixin palette($theme) {
-  color-scheme: $theme;
-  @each $name, $value in map.get($palettes, $theme) {
+// surface that stays dark in light mode too, such as text over a photo.
+@mixin palette($mode) {
+  color-scheme: $mode;
+  @each $name, $value in map.get($palettes, $mode) {
     --color-#{$name}: #{$value};
   }
   color: var(--color-text);

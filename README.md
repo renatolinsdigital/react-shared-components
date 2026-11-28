@@ -2,15 +2,15 @@
 
 React 19 components and hooks for building a site and its admin screens: form fields, layout,
 navigation, cards, tags, Markdown, toasts and canvas effects. They know nothing about the app around them,
-come in dark and light themes, take every visible word as a prop, and ship with TypeScript types.
+have a dark and a light mode, take every visible word as a prop, and ship with TypeScript types.
 
 ![React 19](https://img.shields.io/badge/React-19-informational)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-informational)
 ![License: MIT](https://img.shields.io/badge/license-MIT-success)
 
-![Demo Print](./print/banner.png)
+![Demo Print](./print/repo-banner.png)
 
-- **Themeable.** Colours are CSS custom properties: switch to light with one attribute, or
+- **Themeable.** Colours are CSS custom properties: switch to light mode with one attribute, or
   override any token.
 - **Any language.** No component holds interface text. Labels arrive as props.
 - **Accessible.** Every control has a name for screen readers, and TypeScript requires the names
@@ -161,8 +161,9 @@ Both are documented in [src/hooks/README.md](src/hooks/README.md).
 
 ## Theming
 
-`styles.css` declares the colour tokens as CSS custom properties. Dark is the default; put
-`data-theme="light"` on `<html>` (or on any element, for that subtree) to switch to light:
+The library has one theme, in two colour modes: dark and light. `styles.css` declares the colour
+tokens as CSS custom properties. Dark is the default; put `data-theme="light"` on `<html>` (or on
+any element, for that subtree) to switch to light mode:
 
 ```ts
 document.documentElement.dataset.theme = 'light';
@@ -184,10 +185,10 @@ To change a colour, override its token after the import:
 | `--color-accent`, `--color-accent-hover`, `--color-accent-dim`, `--color-accent-secondary` | Accent         |
 | `--color-danger`, `--color-success`, `--color-warning`, `--color-info`                     | Status colours |
 
-The full palettes live in [src/styles/\_theme.scss](src/styles/_theme.scss).
+The palettes of both modes live in [src/styles/\_theme.scss](src/styles/_theme.scss).
 
 Canvases cannot read CSS variables. `MatrixContainer` and `OrbitalDots` take their colour as a
-config value: pass the accent of the active theme (the demo does, in
+config value: pass the accent of the active mode (the demo does, in
 [demo/theme.ts](demo/theme.ts)).
 
 ### Fonts
@@ -321,7 +322,7 @@ library itself:
 - an overview `Card` for each component and hook, filtered by group with `TagFilter`;
 - a section per component with a live preview, its usage code (highlighted, with a copy button)
   and a link to its README;
-- a `SideNav` sidebar that follows the reader, and a dark and light theme switch that remembers
+- a `SideNav` sidebar that follows the reader, and a dark and light mode switch that remembers
   the choice and starts from the system preference.
 
 Run it locally with hot reload:
@@ -463,7 +464,7 @@ Bug reports and pull requests are welcome on GitHub.
 | `npm run format:check` | Reports files Prettier would change, without changing them.   |
 
 Before a pull request: `npm test`, `npm run type-check`, `npm run lint` and `npm run build`. For
-anything visible, look at the demo in both themes.
+anything visible, look at the demo in dark and light mode.
 
 ### Repository layout
 
@@ -476,7 +477,7 @@ src/
   index.ts             the public API
   bundleEntry.ts       the build entry: the API plus the tokens
 demo/
-  index.html           the page shell: fonts, meta tags, the theme set before the first paint
+  index.html           the page shell: fonts, meta tags, the mode set before the first paint
   App.tsx              the page: top bar, hero, sidebar, overview, one section per demo, footer
   demos.ts             the list of demos, which drives the overview, the sidebar and the page
   sections/            one demo per component and hook

@@ -77,7 +77,7 @@ Tags are annotated (`git tag -a`), so each one records who made it and when.
    npm test && npm run type-check && npm run lint && npm run format:check && npm run build
    ```
 
-   For a visible change, also run `npm run dev` and look at the demo in both themes.
+   For a visible change, also run `npm run dev` and look at the demo in dark and light mode.
 
 2. **Set the version** in `package.json` and in both root `version` fields of
    `package-lock.json`:

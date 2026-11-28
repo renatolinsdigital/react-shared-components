@@ -26,14 +26,17 @@ map: what each component does, how the build, the theming and the demo work.
   a comma, brackets or two sentences. Ranges take a word: `0 to 1`.
 - Tests use Vitest and React Testing Library, finding elements by role and label. A bug fix
   comes with a test that failed before it.
-- The repo is public under MIT, and nothing in it is anyone's logo or brand: the Renato Lins
-  logo left for the site in 1.0.2. `LICENSE` stays the plain MIT text: one added line and GitHub
+- The components carry no brand: none draws a logo or shows a name, so what an app installs is
+  neutral. That is why the Renato Lins logo (`LogoMark`) left for the site in 1.0.2. The README
+  and the demo are the project's own pages and may be branded: the banner in `print/`, a logo or
+  the author's name on the demo page.
+- The repo is public under MIT. `LICENSE` stays the plain MIT text: one added line and GitHub
   stops recognising it, showing "Other" instead of MIT.
 
 ## Checks
 
 `npm test`, `npm run type-check`, `npm run lint` (zero warnings) and `npm run build`. For
-anything visible, run `npm run dev` and look at the demo in both themes. After a change to the
+anything visible, run `npm run dev` and look at the demo in dark and light mode. After a change to the
 build, `package.json` or how styles load, also `npm run build:demo` and `npm run preview`: the dev
 server does not tree-shake, so it can look right while the deployed demo (Vercel, from
 `vercel.json`) is broken.

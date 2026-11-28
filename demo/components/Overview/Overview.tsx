@@ -9,7 +9,6 @@ const GROUP_TITLES = DEMO_GROUPS.map((demoGroup) => demoGroup.title);
 
 const FACTS = [
   { value: String(COMPONENT_COUNT), label: 'components' },
-  { value: '2', label: 'themes, one attribute' },
   { value: String(HOOK_COUNT), label: 'hooks' },
 ];
 
@@ -30,8 +29,8 @@ export default function Overview() {
             Everything in the box
           </h2>
           <p className={styles.lede}>
-            Each one runs live further down the page, next to the code that drives it. Switch themes
-            from the top bar: every component follows.
+            Each one runs live further down the page, next to the code that drives it. Switch
+            between dark and light mode from the top bar: every component follows.
           </p>
         </div>
         <dl className={styles.facts}>
