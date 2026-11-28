@@ -114,16 +114,16 @@ Each name links to the component's README, with every prop and an example.
 
 ## Documentation
 
-| Guide                                      | What it covers                                                                     |
-| ------------------------------------------ | ---------------------------------------------------------------------------------- |
-| [The design system](docs/design-system.md) | The ideas behind the components, and what keeps them consistent.                   |
-| [Getting started](docs/getting-started.md) | Install, the stylesheet, the toast provider, routing, server rendering.            |
-| [Components](docs/components.md)           | Every component and hook, and what it does.                                        |
-| [Theming](docs/theming.md)                 | Dark and light modes, the colour tokens, contrast, canvases, fonts.                |
-| [Accessibility](docs/accessibility.md)     | Names, states, keyboard and motion: what the components do, what the app supplies. |
-| [The demo site](docs/demo.md)              | What the demo shows, running it, deploying it.                                     |
-| [How the project builds](docs/build.md)    | The library build and the demo build, from one Vite config.                        |
-| [Development](docs/development.md)         | Scripts, checks, the repo layout, adding a component.                              |
+| Guide                                      | What it covers                                                                         |
+| ------------------------------------------ | -------------------------------------------------------------------------------------- |
+| [The design system](docs/design-system.md) | The ideas behind the components, typography and icons, and what keeps them consistent. |
+| [Getting started](docs/getting-started.md) | Install, the stylesheet, the toast provider, routing, server rendering.                |
+| [Components](docs/components.md)           | Every component and hook, and what it does.                                            |
+| [Theming](docs/theming.md)                 | Dark and light modes, the colour tokens, contrast, canvases, fonts.                    |
+| [Accessibility](docs/accessibility.md)     | Names, states, keyboard and motion: what the components do, what the app supplies.     |
+| [The demo site](docs/demo.md)              | What the demo shows, running it, deploying it.                                         |
+| [How the project builds](docs/build.md)    | The library build and the demo build, from one Vite config.                            |
+| [Development](docs/development.md)         | Scripts, checks, the repo layout, adding a component.                                  |
 
 ## Versioning
 

@@ -13,6 +13,9 @@ a fix is a patch.
   `display`, `label`, `eyebrow` or `mono`), `size` (a step of the type scale, `xs` to `5xl`),
   `weight`, `italic`, `tone` (a colour token), `align`, and `truncate` for one line or a number
   of lines. Its types `TextVariant`, `TextSize`, `TextWeight` and `TextTone` are exported.
+- Typography and Iconography sections in `docs/design-system.md`: the three families and their
+  jobs, the scale, weights, line heights and letter spacing; and how icons are drawn, sized,
+  coloured and named. `docs/theming.md` lists the font weights to load.
 
 ## [2.1.0] - 2026-11-28
 

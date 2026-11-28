@@ -132,18 +132,32 @@ colour to the canvases as well.
 
 ## Fonts
 
-The components name three fonts, and fall back to system fonts without them. The app loads them:
+The components name three fonts, and fall back to system fonts without them. The app loads them,
+in these weights:
 
-- **Inter** for body text,
-- **Space Grotesk** for headings,
-- **JetBrains Mono** for labels and code.
+| Font           | For                      | Weights    |
+| -------------- | ------------------------ | ---------- |
+| Inter          | Body text and controls   | 400 to 700 |
+| Space Grotesk  | Titles and display text  | 400 to 700 |
+| JetBrains Mono | Labels, code and numbers | 400, 500   |
 
-Buttons and fields take the page's font, so set Inter on the app's `<body>` for them to match the
-rest. What each font is for is in [The design system](design-system.md#5-type-with-roles).
+For example, from Google Fonts:
+
+```html
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+/>
+```
+
+Buttons, fields and `Text`'s body and label text take the page's font, so set Inter on the app's
+`<body>` for them to match the rest. Why each font has the job it has is in
+[The design system](design-system.md#typography).
 
 ## What cannot be overridden
 
-Only the colours are custom properties. Spacing, font sizes, radii, durations and breakpoints are
-Sass values, compiled into `styles.css` as plain numbers: they are the system's constants, and a
+Only the colours are custom properties. Spacing, font sizes, weights, line heights, letter
+spacing, radii, durations and breakpoints are Sass values, compiled into `styles.css` as plain
+numbers: they are the system's constants, and a
 CSS variable cannot change them. To adjust one component, pass a `className`; its rules join the
 component's own, and the app's stylesheet, loaded after the library's, wins at equal specificity.
