@@ -1,9 +1,14 @@
 # dependencies
 node_modules
 
-# builds
+# builds, and the tarball npm pack writes
 dist
 demo-dist
+*.tgz
+
+# secrets
+.env
+.env.*
 
 # the Vercel CLI's link to a project
 .vercel
