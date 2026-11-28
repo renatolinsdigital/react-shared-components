@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { CSSProperties, PointerEvent } from 'react';
-import { TagFilter } from 'react-shared-components';
+import type { CSSProperties } from 'react';
+import { Card, TagFilter } from 'react-shared-components';
 import { COMPONENT_COUNT, DEMO_GROUPS, HOOK_COUNT, OVERVIEW_ID } from '../../demos';
 import Icon from '../Icon';
 import styles from './Overview.module.scss';
@@ -12,15 +12,6 @@ const FACTS = [
   { value: '2', label: 'themes, one attribute' },
   { value: String(HOOK_COUNT), label: 'hooks' },
 ];
-
-// Moves the card's glow to the pointer
-function followPointer(event: PointerEvent<HTMLUListElement>) {
-  const card = (event.target as HTMLElement).closest<HTMLElement>('a');
-  if (!card) return;
-  const bounds = card.getBoundingClientRect();
-  card.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
-  card.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
-}
 
 /** A card per component and hook, filtered by group with the library's own TagFilter. */
 export default function Overview() {
@@ -61,20 +52,16 @@ export default function Overview() {
       />
 
       {/* Keyed by the filter, so the cards replay their entrance on every change */}
-      <ul key={activeGroup ?? 'all'} className={styles.grid} onPointerMove={followPointer}>
+      <ul key={activeGroup ?? 'all'} className={styles.grid}>
         {cards.map((card, cardIndex) => (
           <li key={card.id} style={{ '--card-index': cardIndex } as CSSProperties}>
-            <a className={styles.card} href={`#${card.id}`}>
-              <span className={styles.cardTop}>
-                <span className={styles.cardIcon}>
-                  <Icon name={card.group.icon} size={18} />
-                </span>
-                <span className={styles.cardGroup}>{card.group.title}</span>
-              </span>
-              <span className={styles.cardTitle}>{card.title}</span>
-              <span className={styles.cardSummary}>{card.summary}</span>
-              <Icon name="arrowRight" size={16} className={styles.cardArrow} />
-            </a>
+            <Card
+              href={`#${card.id}`}
+              icon={<Icon name={card.group.icon} size={18} />}
+              eyebrow={card.group.title}
+              title={card.title}
+              description={card.summary}
+            />
           </li>
         ))}
       </ul>

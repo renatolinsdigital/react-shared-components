@@ -6,6 +6,13 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Added
+
+- `Card`, a bordered surface with a title and an optional icon tile, eyebrow and description.
+  With `href` the whole card is a link: it lifts on hover and focus, a glow follows the pointer,
+  and an arrow slides in. The link is named by the title alone. `as` renders it through a router's
+  link component, and `headingLevel` puts the title in the page outline.
+
 ## [1.1.2] - 2026-11-28
 
 ### Fixed

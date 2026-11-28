@@ -1,8 +1,8 @@
 # React Shared Components
 
 React 19 components and hooks for building a site and its admin screens: form fields, layout,
-tags, Markdown, toasts and canvas effects. They know nothing about the app around them, come in
-dark and light themes, take every visible word as a prop, and ship with TypeScript types.
+cards, tags, Markdown, toasts and canvas effects. They know nothing about the app around them,
+come in dark and light themes, take every visible word as a prop, and ship with TypeScript types.
 
 ![React 19](https://img.shields.io/badge/React-19-informational)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-informational)
@@ -13,8 +13,8 @@ dark and light themes, take every visible word as a prop, and ship with TypeScri
 - **Themeable.** Colours are CSS custom properties: switch to light with one attribute, or
   override any token.
 - **Any language.** No component holds interface text. Labels arrive as props.
-- **Accessible.** Every field is tied to its label, everything clickable is a real `<button>`,
-  and toggles carry `aria-pressed`.
+- **Accessible.** Every field is tied to its label, everything clickable is a real `<button>` or
+  link, and toggles carry `aria-pressed`.
 - **One stylesheet, no reset.** Each component sets the box model, margins and fonts it relies
   on, so it looks right in an app with no CSS reset.
 - **Plain React or Next.js.** One ES module with `'use client'` at the top, so it works in a Vite
@@ -124,6 +124,7 @@ Each component has a README beside its code, with every prop and an example.
 
 | Component                                                 | What it does                                                   |
 | --------------------------------------------------------- | -------------------------------------------------------------- |
+| [Card](src/components/Card/README.md)                     | A titled surface; with `href`, a link that lifts and glows.    |
 | [Markdown](src/components/Markdown/README.md)             | Renders Markdown safely, with GitHub tables and strikethrough. |
 | [MarkdownEditor](src/components/MarkdownEditor/README.md) | A Markdown text area with a toolbar and a live preview.        |
 | [ShimmerImage](src/components/ShimmerImage/README.md)     | An image that shimmers while loading, then fades in.           |
@@ -233,7 +234,7 @@ library itself:
 
 - a hero made of live components: a sign-up form that raises a toast, toggle tags, and a
   `MatrixContainer` card, over an `OrbitalDots` background;
-- an overview card for each component and hook, filtered by group with `TagFilter`;
+- an overview `Card` for each component and hook, filtered by group with `TagFilter`;
 - a section per component with a live preview, its usage code (highlighted, with a copy button)
   and a link to its README;
 - a sidebar that follows the reader, and a dark and light theme switch that remembers the choice

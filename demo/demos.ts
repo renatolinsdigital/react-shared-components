@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import type { DemoHeading } from './components/DemoSection';
 import type { IconName } from './components/Icon';
 import ButtonDemo from './sections/ButtonDemo';
+import CardDemo from './sections/CardDemo';
 import ContainerDemo from './sections/ContainerDemo';
 import MarkdownDemo from './sections/MarkdownDemo';
 import MarkdownEditorDemo from './sections/MarkdownEditorDemo';
@@ -104,7 +105,8 @@ export const DEMO_GROUPS: DemoGroup[] = [
       TagFilterDemo,
     ),
   ]),
-  group('Content', 'Markdown in and out, and images that arrive gracefully.', 'document', [
+  group('Content', 'Cards, Markdown in and out, and images that arrive gracefully.', 'document', [
+    componentDemo('Card', 'A titled surface; with href, a link that lifts and glows.', CardDemo),
     componentDemo('Markdown', 'Renders Markdown safely, with GitHub tables.', MarkdownDemo),
     componentDemo(
       'MarkdownEditor',
