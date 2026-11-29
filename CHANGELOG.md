@@ -6,6 +6,10 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-11-29
+
+Also the first npm release with the change in 2.4.2.
+
 ### Added
 
 - `Icon`, a set of 17 line icons drawn to the system's rules: a 24px grid, a 1.7 stroke in
@@ -15,6 +19,8 @@ a fix is a patch.
   drew for itself until now.
 
 ## [2.4.2] - 2026-11-29
+
+Tagged on GitHub but not published to npm: 2.5.0 holds the same change.
 
 ### Changed
 
