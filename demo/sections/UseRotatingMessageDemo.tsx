@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, useRotatingMessage } from 'react-shared-components';
+import { Button, useRotatingMessage } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import demo from './demo.module.scss';

@@ -6,7 +6,7 @@ touches the screen edge.
 ## Usage
 
 ```tsx
-import { Container } from 'react-shared-components';
+import { Container } from 'rl-react-components';
 
 <Container>Up to 1280px wide</Container>
 <Container size="md">Up to 768px wide, for reading text</Container>

@@ -1,5 +1,5 @@
-import { Text } from 'react-shared-components';
-import type { TextSize, TextTone, TextVariant, TextWeight } from 'react-shared-components';
+import { Text } from 'rl-react-components';
+import type { TextSize, TextTone, TextVariant, TextWeight } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import { VERSION } from '../site';

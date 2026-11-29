@@ -9,8 +9,8 @@ import {
   TextInput,
   useRotatingMessage,
   useToast,
-} from 'react-shared-components';
-import type { MatrixConfig, OrbitalDotsConfig } from 'react-shared-components';
+} from 'rl-react-components';
+import type { MatrixConfig, OrbitalDotsConfig } from 'rl-react-components';
 import { OVERVIEW_ID } from '../../demos';
 import { INSTALL_COMMAND, INSTALL_SPEC, REPO_URL, VERSION } from '../../site';
 import { ACCENT_RGB, useDemoTheme } from '../../theme';

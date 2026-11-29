@@ -1,6 +1,8 @@
 # react-shared-components
 
 A React 19 component library and design system (TypeScript, SCSS modules) with a Vite demo page.
+It is published to npm as `rl-react-components` (the name `react-shared-components` there belongs
+to someone else), and that is the name apps and the demo import.
 The README is the short map: each topic in a few lines, linking to its full explanation in
 `docs/` (design system, getting started, components, theming, accessibility, demo, build,
 development, git). A change to how something works updates the page in `docs/` that explains it, and
@@ -48,7 +50,7 @@ server does not tree-shake, so it can look right while the deployed demo (Vercel
 ## Origin
 
 The code came from `src/shared` in the renato-lins site (`D:/projects/nextjs/renato-lins`), which
-now installs this library from GitHub by its release tag. The site keeps what depends on its
+installs this library from GitHub by a release tag (it can move to the npm package). The site keeps what depends on its
 framework (its own `ShimmerImage` on the framework's image component, and a wrapper that feeds
 the pathname to `PageTransition`) and everything that runs on GSAP, which this library once
 carried: `LogoMark` and `useCountUp`. A fix to `ShimmerImage` probably belongs in both.
@@ -79,8 +81,10 @@ the build puts on the bundle stays: plain React apps ignore it, and the site nee
 
 ## Releasing
 
-Apps install a release by its git tag, so a release is a tagged commit on `master`.
-`RELEASING.md` holds the whole process: choosing the version, when to release and tag, the steps,
-and what to do when a push or a tag goes wrong. Follow it, and change it when the process
-changes. The release commit is `chore(release): X.Y.Z`. A pushed tag is never moved: a broken
+A release is a tagged commit on `master`, published from that commit to npm; apps install it
+from npm or by its git tag. `RELEASING.md` holds the whole process: choosing the version, when to
+release and tag, the steps, and what to do when a push or a tag goes wrong. `docs/publishing.md`
+holds the npm side. Follow them, and change them when the process changes. `npm publish` needs
+the owner's npm login and two-factor code, so it is theirs to run: prepare everything up to it
+and hand over. The release commit is `chore(release): X.Y.Z`. A pushed tag is never moved: a broken
 release is fixed by the next patch.

@@ -6,7 +6,7 @@ users typed.
 ## Usage
 
 ```tsx
-import { Markdown } from 'react-shared-components';
+import { Markdown } from 'rl-react-components';
 
 <Markdown className={styles.prose}>{post.content}</Markdown>
 ```

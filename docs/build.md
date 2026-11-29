@@ -3,15 +3,15 @@
 One Vite config, [vite.config.ts](../vite.config.ts), produces two separate things. The command
 and the mode pick which:
 
-|                      | Component library                               | Demo site                                |
-| -------------------- | ----------------------------------------------- | ---------------------------------------- |
-| Command              | `npm run build`                                 | `npm run build:demo`                     |
-| Entry                | `src/bundleEntry.ts`                            | `demo/index.html`                        |
-| Output               | `dist/`                                         | `demo-dist/`                             |
-| What comes out       | `index.js`, `styles.css`, type declarations     | `index.html`, hashed JS and CSS, favicon |
-| React and other deps | Left out: the app brings its own                | Bundled in: the site stands alone        |
-| Who uses it          | Apps that install a release                     | Visitors, through a static host          |
-| When it runs         | On `npm install` of a tag (`prepare`), and here | Here, and on the host that deploys it    |
+|                      | Component library                              | Demo site                                |
+| -------------------- | ---------------------------------------------- | ---------------------------------------- |
+| Command              | `npm run build`                                | `npm run build:demo`                     |
+| Entry                | `src/bundleEntry.ts`                           | `demo/index.html`                        |
+| Output               | `dist/`                                        | `demo-dist/`                             |
+| What comes out       | `index.js`, `styles.css`, type declarations    | `index.html`, hashed JS and CSS, favicon |
+| React and other deps | Left out: the app brings its own               | Bundled in: the site stands alone        |
+| Who uses it          | Apps that install a release                    | Visitors, through a static host          |
+| When it runs         | On `npm publish` and on `npm install` of a tag | Here, and on the host that deploys it    |
 
 Neither folder is committed: both are in `.gitignore`.
 
@@ -26,9 +26,10 @@ Neither folder is committed: both are in `.gitignore`.
 2. **`tsc -p tsconfig.build.json`** writes the type declarations from `src/index.ts` into `dist/`.
 
 Only `dist/` ships (the `files` field in `package.json`), with the files npm always includes:
-`package.json`, `README.md` and `LICENSE`. The `docs/` folder stays in the repo. An app that
-installs a tag gets this build: npm runs the `prepare` script, which is `npm run build`, during
-the install.
+`package.json`, `README.md` and `LICENSE`. The `docs/` folder stays in the repo. npm runs the
+`prepare` script, which is `npm run build`, at two moments: on `npm publish`, so the package on
+npm holds a fresh build (see [Publishing to npm](publishing.md)), and on the app's machine when an
+app installs a tag from GitHub.
 
 ## The demo site
 

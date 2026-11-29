@@ -16,7 +16,7 @@
     "noFallthroughCasesInSwitch": true,
     "types": ["vite/client", "node"],
     "paths": {
-      "react-shared-components": ["./src/index.ts"]
+      "rl-react-components": ["./src/index.ts"]
     }
   },
   "include": ["src", "demo", "vite.config.ts", "eslint.config.js"]

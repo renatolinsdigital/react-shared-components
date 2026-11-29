@@ -13,6 +13,7 @@ The [README](../README.md) is the short map. These pages are the full explanatio
 | [How the project builds](build.md)    | The library build and the demo build, from one Vite config.                                                                            |
 | [Development](development.md)         | Scripts, checks, the repo layout, adding a component, trying a change in an app.                                                       |
 | [Git practices](git.md)               | Commit messages, what goes in a commit, branches, pushes, tags, undoing mistakes.                                                      |
+| [Publishing to npm](publishing.md)    | The package name, what gets published, the npm account, the publish command, and fixing mistakes.                                      |
 
 Also in the repo root: [CHANGELOG.md](../CHANGELOG.md) for what each release changed, and
 [RELEASING.md](../RELEASING.md) for how a release is made.

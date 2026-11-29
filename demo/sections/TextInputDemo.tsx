@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TextInput } from 'react-shared-components';
+import { TextInput } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import demo from './demo.module.scss';

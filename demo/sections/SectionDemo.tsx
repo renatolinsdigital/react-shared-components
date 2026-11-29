@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
-import { Container, Section, Tag } from 'react-shared-components';
-import type { SectionProps } from 'react-shared-components';
+import { Container, Section, Tag } from 'rl-react-components';
+import type { SectionProps } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import demo from './demo.module.scss';

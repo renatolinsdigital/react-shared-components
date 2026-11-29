@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { Container, Tag } from 'react-shared-components';
-import type { ContainerProps } from 'react-shared-components';
+import { Container, Tag } from 'rl-react-components';
+import type { ContainerProps } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import demo from './demo.module.scss';

@@ -113,7 +113,7 @@ colour in their `config`, as an `'r,g,b'` string. A page with both modes passes 
 active one:
 
 ```tsx
-import { MATRIX_THEME_CONFIG, MatrixContainer, OrbitalDots } from 'react-shared-components';
+import { MATRIX_THEME_CONFIG, MatrixContainer, OrbitalDots } from 'rl-react-components';
 
 // theme is 'dark' or 'light', from the app's own state
 const matrixConfig = useMemo(() => MATRIX_THEME_CONFIG[theme], [theme]);

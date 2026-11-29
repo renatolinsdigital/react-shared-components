@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button, OrbitalDots } from 'react-shared-components';
-import type { OrbitalDotsConfig } from 'react-shared-components';
+import { Button, OrbitalDots } from 'rl-react-components';
+import type { OrbitalDotsConfig } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import { ACCENT_RGB, useDemoTheme } from '../theme';

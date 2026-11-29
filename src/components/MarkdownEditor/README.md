@@ -6,8 +6,8 @@ takes all of its text as props, so it can speak any language.
 ## Usage
 
 ```tsx
-import { MarkdownEditor } from 'react-shared-components';
-import type { MarkdownEditorLabels } from 'react-shared-components';
+import { MarkdownEditor } from 'rl-react-components';
+import type { MarkdownEditorLabels } from 'rl-react-components';
 
 const EDITOR_LABELS: MarkdownEditorLabels = {
   actions: {

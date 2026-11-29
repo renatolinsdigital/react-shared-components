@@ -12,7 +12,7 @@ enforces it.
 ## Usage
 
 ```tsx
-import { Tag } from 'react-shared-components';
+import { Tag } from 'rl-react-components';
 
 <Tag label="React" />
 

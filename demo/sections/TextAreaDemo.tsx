@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TextArea } from 'react-shared-components';
+import { TextArea } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import demo from './demo.module.scss';

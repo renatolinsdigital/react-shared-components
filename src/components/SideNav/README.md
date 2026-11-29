@@ -10,8 +10,8 @@ demo page's sidebar is one.
 ## Usage
 
 ```tsx
-import { SideNav } from 'react-shared-components';
-import type { SideNavProps } from 'react-shared-components';
+import { SideNav } from 'rl-react-components';
+import type { SideNavProps } from 'rl-react-components';
 
 const items: SideNavProps['items'] = [
   { label: 'Introduction', href: '/docs', icon: <BookIcon /> },

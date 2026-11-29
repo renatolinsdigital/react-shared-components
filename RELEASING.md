@@ -2,24 +2,36 @@
 
 How a new version of react-shared-components gets from `master` to the apps that use it.
 
-The package is not on npm. Apps install it from GitHub by a git tag, so **a release is a tag**:
-a commit on `master` that sets the new version, tagged `vX.Y.Z` and pushed.
+**A release is a tag and an npm version**: a commit on `master` that sets the new version, tagged
+`vX.Y.Z` and pushed, then published from that commit to npm as `rl-react-components`.
 
 In short: checks pass on `master`, set the version with `npm version`, move the changelog entries,
-point the install commands at the new tag, commit, tag `vX.Y.Z`, push `master`, then push the tag.
+point the install commands at the new version, commit, tag `vX.Y.Z`, push `master`, push the tag,
+then `npm publish`.
 
 ## How apps get a release
 
+Most apps install from npm:
+
 ```bash
-npm install github:renatolinsdigital/react-shared-components#v1.0.3
+npm install rl-react-components
 ```
 
-npm downloads the repo at that tag and runs the `prepare` script (`npm run build`) to build
-`dist/`. It installs what `files` in `package.json` lists (`dist/`), plus the files
-npm always includes: `package.json`, `README.md` and `LICENSE`. The app's lockfile records the
-commit the tag pointed to.
+That package is built once, when it is published: `prepare` runs `npm run build`, and npm packs
+what `files` in `package.json` lists (`dist/`), plus the files it always includes:
+`package.json`, `README.md` and `LICENSE`. [docs/publishing.md](docs/publishing.md) explains the
+publishing itself.
 
-Three things follow from that:
+An app can also install a release from GitHub by its tag:
+
+```bash
+npm install github:renatolinsdigital/react-shared-components#v2.3.0
+```
+
+npm then downloads the repo at that tag and runs `prepare` on the app's machine to build `dist/`.
+The app's lockfile records the commit the tag pointed to.
+
+Four things follow from that:
 
 - **A change reaches an app only through a tag.** Pushing to `master` changes nothing for anyone
   until a release includes it.
@@ -27,7 +39,10 @@ Three things follow from that:
   If the tag later pointed elsewhere, a fresh install would build different code under the same
   version number.
 - **A tag must build.** `prepare` runs on the app's machine, with the app's Node, so a tag whose
-  build fails breaks every install of it.
+  build fails breaks every install of it from GitHub.
+- **A published version never changes.** npm refuses the same version number twice, even after
+  an unpublish, so the npm package and the tag of a version must hold the same code: publish
+  from the tagged commit, and only after the tag is pushed.
 
 An app can also follow a range instead of one tag: `#semver:^1.0.0` installs the newest `1.x`
 tag at install time, and the lockfile pins it as usual. That works only because every tag is a
@@ -102,8 +117,9 @@ Tags are annotated (`git tag -a`), so each one records who made it and when.
    - `Tooltip`, a hint shown on hover and focus.
    ```
 
-4. **Point the install commands at the new tag:** under "Install" in `README.md` and in
-   `docs/getting-started.md`.
+4. **Point the install commands at the new version** in `docs/getting-started.md`: the GitHub
+   tag under "Installing from GitHub" and the version under "Installing a packed file". The npm
+   commands name no version, so they need no change.
 
 5. **Check what will ship.**
 
@@ -119,7 +135,7 @@ Tags are annotated (`git tag -a`), so each one records who made it and when.
    [docs/git.md](docs/git.md)).
 
    ```bash
-   git add package.json package-lock.json CHANGELOG.md README.md docs/getting-started.md
+   git add package.json package-lock.json CHANGELOG.md docs/getting-started.md
    git commit -m "chore(release): 1.2.0"
    git tag -a v1.2.0 -m "1.2.0"
    git push origin master
@@ -129,17 +145,30 @@ Tags are annotated (`git tag -a`), so each one records who made it and when.
    Push the tag only after the push of `master` has succeeded. Where the demo is deployed on
    Vercel, the push of `master` also redeploys it.
 
-7. **Install the release once, as an app would**, in an empty folder outside the repo:
+7. **Publish to npm** from the tagged commit, as
+   [docs/publishing.md](docs/publishing.md#publishing-a-release) explains:
+
+   ```bash
+   git describe --exact-match --tags   # prints v1.2.0
+   npm ci
+   npm publish --dry-run
+   npm publish
+   ```
+
+8. **Install the release once, as an app would**, in an empty folder outside the repo, from npm
+   and from the tag:
 
    ```bash
    npm init -y
-   npm install github:renatolinsdigital/react-shared-components#v1.2.0 react react-dom
-   node -p "require('./node_modules/react-shared-components/package.json').version"
+   npm install rl-react-components@1.2.0 react react-dom
+   node -p "require('rl-react-components/package.json').version"
+   npm install github:renatolinsdigital/react-shared-components#v1.2.0
+   node -p "require('rl-react-components/package.json').version"
    ```
 
-   It should print the new version, with `node_modules/react-shared-components/dist/` in place.
+   Both should print the new version, with `node_modules/rl-react-components/dist/` in place.
 
-8. **Publish a GitHub release** from the tag, with that version's changelog section as its
+9. **Publish a GitHub release** from the tag, with that version's changelog section as its
    notes. Apps do not need it, but it gives people browsing the repo a readable history, and
    GitHub shows the latest one on the repo's front page. With the GitHub CLI, put the section
    (without its heading) in a file and run:
@@ -151,8 +180,8 @@ Tags are annotated (`git tag -a`), so each one records who made it and when.
    `--verify-tag` stops `gh` from creating the tag itself when the push in step 6 did not
    happen. On the website: Releases, then "Draft a new release", then pick the tag.
 
-9. **Upgrade the apps** that use the library: in each, run
-   `npm install github:renatolinsdigital/react-shared-components#v1.2.0`, then its own checks.
+10. **Upgrade the apps** that use the library: in each, run
+    `npm install rl-react-components@1.2.0` (or the same tag from GitHub), then its own checks.
 
 ## When something goes wrong
 
@@ -162,11 +191,13 @@ Tags are annotated (`git tag -a`), so each one records who made it and when.
 | The push of `master` is rejected              | Someone pushed first. Run `git pull --rebase`, run the checks again, move the local tag onto the rebased commit (`git tag -fa v1.2.0 -m "1.2.0"`), then push `master` and the tag. |
 | A pushed release has a bug, or does not build | Leave its tag alone. Fix the problem on `master` and release the next patch (`1.2.1`).                                                                                             |
 | A pushed tag points at the wrong commit       | Leave it too. Release the next patch, and say in its changelog entry which version to skip.                                                                                        |
+| `npm publish` fails, or published a bad build | See [When something goes wrong](docs/publishing.md#when-something-goes-wrong) in the publishing guide. A broken npm version is deprecated, never reused: release the next patch.   |
 
 ## Pre-releases
 
 To let an app try a version before it is final, release it as a pre-release:
-`npm version 1.2.0-beta.1 --no-git-tag-version`, tag `v1.2.0-beta.1`, and install it by that
-exact tag. A range such as `#semver:^1.1.0` skips pre-releases, so no app gets one by accident.
+`npm version 1.2.0-beta.1 --no-git-tag-version`, tag `v1.2.0-beta.1`, publish it with
+`npm publish --tag next` (so `latest` stays on the last final release), and install it by that
+exact version or tag. A range such as `#semver:^1.1.0` skips pre-releases, so no app gets one by accident.
 A pre-release gets no changelog heading of its own: its entries stay under `## [Unreleased]`
 until the final version ships.

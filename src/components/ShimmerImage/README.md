@@ -8,7 +8,7 @@ from a soft blur, once it has decoded. Made for covers and thumbnails.
 The parent must be positioned and sized, because the image fills it:
 
 ```tsx
-import { ShimmerImage } from 'react-shared-components';
+import { ShimmerImage } from 'rl-react-components';
 
 <div className={styles.cover}>
   <ShimmerImage src={project.coverUrl} alt={project.coverAlt} className={styles.coverImage} />

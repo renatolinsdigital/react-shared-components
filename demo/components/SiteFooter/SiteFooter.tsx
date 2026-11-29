@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Container, MATRIX_THEME_CONFIG, MatrixContainer } from 'react-shared-components';
+import { Container, MATRIX_THEME_CONFIG, MatrixContainer } from 'rl-react-components';
 import { AUTHOR, AUTHOR_URL, REPO_URL, VERSION, repoFileUrl } from '../../site';
 import { useDemoTheme } from '../../theme';
 import BrandMark from '../BrandMark';

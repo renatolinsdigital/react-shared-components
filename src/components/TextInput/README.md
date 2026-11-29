@@ -5,7 +5,7 @@ A labelled `<input>` with an optional error message underneath.
 ## Usage
 
 ```tsx
-import { TextInput } from 'react-shared-components';
+import { TextInput } from 'rl-react-components';
 
 <TextInput label="Name" placeholder="Ada Lovelace" />
 

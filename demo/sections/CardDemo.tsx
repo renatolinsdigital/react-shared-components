@@ -1,4 +1,4 @@
-import { Card, Tag } from 'react-shared-components';
+import { Card, Tag } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import Icon from '../components/Icon';

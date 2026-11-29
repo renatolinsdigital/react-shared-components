@@ -1,5 +1,5 @@
-import { Button, Card, Text } from 'react-shared-components';
-import type { TextTone } from 'react-shared-components';
+import { Button, Card, Text } from 'rl-react-components';
+import type { TextTone } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import Icon, { ICON_NAMES } from '../components/Icon';

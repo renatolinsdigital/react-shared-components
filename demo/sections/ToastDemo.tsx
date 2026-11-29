@@ -1,4 +1,4 @@
-import { Button, useToast } from 'react-shared-components';
+import { Button, useToast } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import demo from './demo.module.scss';

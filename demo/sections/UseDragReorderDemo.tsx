@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, useDragReorder } from 'react-shared-components';
+import { Button, useDragReorder } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import demo from './demo.module.scss';

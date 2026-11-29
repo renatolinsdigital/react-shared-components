@@ -14,6 +14,12 @@ a fix is a patch.
 
 ### Changed
 
+- The package is on npm, as `rl-react-components`: `npm install rl-react-components`. On npm the
+  name `react-shared-components` belongs to another package, so imports and the stylesheet take
+  the new name: `import 'rl-react-components/styles.css'`. A tag installed from GitHub arrives
+  under the new name too. To keep the old imports, install it under an alias:
+  `npm install react-shared-components@npm:rl-react-components`. "Upgrading" in
+  `docs/getting-started.md` has the steps, and `docs/publishing.md` explains the publishing.
 - `MatrixContainer` matches the standalone
   [matrix-container](https://github.com/renatolinsdigital/matrix-container) repo. Its defaults
   are now 20px glyphs in half the columns, 50 ms per row, bright green (`'0, 255, 0'`) at full

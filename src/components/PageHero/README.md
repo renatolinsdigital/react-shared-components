@@ -6,7 +6,7 @@ badge and an accent line that grows in.
 ## Usage
 
 ```tsx
-import { PageHero } from 'react-shared-components';
+import { PageHero } from 'rl-react-components';
 
 <PageHero
   eyebrow="Blog"

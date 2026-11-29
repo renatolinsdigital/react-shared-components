@@ -18,7 +18,7 @@ All content passed as `children` is rendered on top of the canvas via a
 ## Usage
 
 ```tsx
-import { OrbitalDots } from 'react-shared-components';
+import { OrbitalDots } from 'rl-react-components';
 
 // Basic: renders as a <div> and fills its parent
 <OrbitalDots className={styles.heroVisual} />

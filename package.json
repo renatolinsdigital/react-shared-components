@@ -1,8 +1,17 @@
 {
-  "name": "react-shared-components",
+  "name": "rl-react-components",
   "version": "2.2.0",
   "description": "React components and hooks with no app knowledge: form fields, layout, cards, Markdown, toasts and canvas effects.",
-  "private": true,
+  "keywords": [
+    "react",
+    "react-components",
+    "component-library",
+    "design-system",
+    "typescript",
+    "dark-mode",
+    "matrix-rain",
+    "canvas"
+  ],
   "type": "module",
   "files": [
     "dist"
@@ -15,7 +24,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
   },
   "sideEffects": [
     "**/*.css",
@@ -33,7 +43,12 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"{src,demo}/**/*.{ts,tsx,scss,json,md}\" \"docs/**/*.md\" \"*.{ts,js,json,md}\"",
     "format:check": "prettier --check \"{src,demo}/**/*.{ts,tsx,scss,json,md}\" \"docs/**/*.md\" \"*.{ts,js,json,md}\"",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run lint && npm run type-check && npm test"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "peerDependencies": {
     "react": "^19.0.0",

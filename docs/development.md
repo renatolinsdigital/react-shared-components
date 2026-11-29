@@ -94,15 +94,16 @@ own `node_modules/react`, and hooks then fail with "Invalid hook call".
 
 ```bash
 # in this repo
-npm pack                       # builds, then writes react-shared-components-<version>.tgz
+npm pack                       # builds, then writes rl-react-components-<version>.tgz
 
 # in the app
-npm install ../react-shared-components/react-shared-components-<version>.tgz
+npm install ../react-shared-components/rl-react-components-<version>.tgz
 ```
 
 ## Versioning and releases
 
 Releases follow `MAJOR.MINOR.PATCH`: a breaking change to a component's props or exports is
 major, a new component or prop is minor, a fix is a patch. Each release is a git tag
-(`vMAJOR.MINOR.PATCH`), with its notes in [CHANGELOG.md](../CHANGELOG.md).
-[RELEASING.md](../RELEASING.md) explains how a release is made and when to tag one.
+(`vMAJOR.MINOR.PATCH`) and the same version on npm, as `rl-react-components`, with its notes in
+[CHANGELOG.md](../CHANGELOG.md). [RELEASING.md](../RELEASING.md) explains how a release is made
+and when to tag one; [Publishing to npm](publishing.md) covers the npm side.

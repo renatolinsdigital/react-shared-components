@@ -10,7 +10,7 @@ can be small, and a `<p>` can be large; neither gets anything from the browser's
 ## Usage
 
 ```tsx
-import { Text } from 'react-shared-components';
+import { Text } from 'rl-react-components';
 
 <Text as="h2" variant="display" size="2xl">Projects</Text>
 

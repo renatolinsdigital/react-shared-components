@@ -6,7 +6,7 @@ filter. It holds no state: the caller keeps the active tag and does the filterin
 ## Usage
 
 ```tsx
-import { TagFilter } from 'react-shared-components';
+import { TagFilter } from 'rl-react-components';
 
 const [activeTag, setActiveTag] = useState<string | null>(null);
 const visiblePosts = activeTag ? posts.filter((post) => post.tags.includes(activeTag)) : posts;

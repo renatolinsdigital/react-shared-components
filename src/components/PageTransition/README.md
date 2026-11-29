@@ -6,7 +6,7 @@ routers: give it the current pathname and it fades on every navigation.
 ## Usage
 
 ```tsx
-import { PageTransition } from 'react-shared-components';
+import { PageTransition } from 'rl-react-components';
 
 // A server-rendered page: show the first page at once, fade later navigations
 <PageTransition transitionKey={pathname} appear={false}>{children}</PageTransition>

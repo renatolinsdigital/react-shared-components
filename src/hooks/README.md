@@ -3,7 +3,7 @@
 Two small hooks with no UI of their own. Each one is exported from the package root.
 
 ```ts
-import { useDragReorder, useRotatingMessage } from 'react-shared-components';
+import { useDragReorder, useRotatingMessage } from 'rl-react-components';
 ```
 
 ---

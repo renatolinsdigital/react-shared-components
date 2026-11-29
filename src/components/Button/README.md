@@ -6,7 +6,7 @@ theme tokens.
 ## Usage
 
 ```tsx
-import { Button } from 'react-shared-components';
+import { Button } from 'rl-react-components';
 
 <Button type="submit">Save project</Button>
 <Button type="button" variant="secondary" onClick={openPreview}>Preview</Button>

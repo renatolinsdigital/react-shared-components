@@ -5,7 +5,7 @@ A labelled native `<select>` with a custom arrow and an empty first option as it
 ## Usage
 
 ```tsx
-import { Select } from 'react-shared-components';
+import { Select } from 'rl-react-components';
 
 <Select
   label="Service"

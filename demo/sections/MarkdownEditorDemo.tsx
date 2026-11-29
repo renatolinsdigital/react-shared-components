@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { MarkdownEditor } from 'react-shared-components';
-import type { MarkdownEditorLabels } from 'react-shared-components';
+import { MarkdownEditor } from 'rl-react-components';
+import type { MarkdownEditorLabels } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 

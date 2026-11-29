@@ -7,8 +7,8 @@ import {
   MATRIX_THEME_CONFIG,
   MatrixContainer,
   Tag,
-} from 'react-shared-components';
-import type { MatrixConfig } from 'react-shared-components';
+} from 'rl-react-components';
+import type { MatrixConfig } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import { useDemoTheme } from '../theme';

@@ -59,7 +59,7 @@ const demoConfig: UserConfig = {
   base: './',
   resolve: {
     // The demo imports the library by its package name, exactly as an app would, but from source.
-    alias: [{ find: /^react-shared-components$/, replacement: libraryEntry }],
+    alias: [{ find: /^rl-react-components$/, replacement: libraryEntry }],
   },
   build: {
     outDir: fromRoot('./demo-dist'),

@@ -9,7 +9,7 @@ The demo page's overview grid is made of these cards.
 ## Usage
 
 ```tsx
-import { Card } from 'react-shared-components';
+import { Card } from 'rl-react-components';
 
 <Card
   href="#container"

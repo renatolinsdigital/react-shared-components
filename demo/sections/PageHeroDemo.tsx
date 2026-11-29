@@ -1,4 +1,4 @@
-import { PageHero } from 'react-shared-components';
+import { PageHero } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import demo from './demo.module.scss';

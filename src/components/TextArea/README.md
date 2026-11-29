@@ -5,7 +5,7 @@ A labelled `<textarea>` that the visitor can resize vertically.
 ## Usage
 
 ```tsx
-import { TextArea } from 'react-shared-components';
+import { TextArea } from 'rl-react-components';
 
 <TextArea
   label="Message"

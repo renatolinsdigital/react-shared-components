@@ -11,7 +11,7 @@ named presets and a quiet backdrop for each colour mode.
 ## Usage
 
 ```tsx
-import { MatrixContainer } from 'react-shared-components';
+import { MatrixContainer } from 'rl-react-components';
 
 <MatrixContainer
   as="section"
@@ -29,7 +29,7 @@ With no `config` it draws the defaults: bright green rain, half the columns, at 
 `MATRIX_PRESETS` holds three looks. Spread one and change what you like:
 
 ```tsx
-import { MATRIX_PRESETS, MatrixContainer } from 'react-shared-components';
+import { MATRIX_PRESETS, MatrixContainer } from 'rl-react-components';
 
 <MatrixContainer config={MATRIX_PRESETS.subtle}>...</MatrixContainer>
 

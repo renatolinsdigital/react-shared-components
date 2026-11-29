@@ -7,7 +7,7 @@ below it.
 ## Usage
 
 ```tsx
-import { ToastProvider, useToast } from 'react-shared-components';
+import { ToastProvider, useToast } from 'rl-react-components';
 
 // Once, near the root
 <ToastProvider dismissLabel="Dismiss notification">

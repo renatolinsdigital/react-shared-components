@@ -6,7 +6,7 @@ surface. Pair it with [`Container`](../Container/README.md) to cap the width of 
 ## Usage
 
 ```tsx
-import { Container, Section } from 'react-shared-components';
+import { Container, Section } from 'rl-react-components';
 
 <Section id="projects">
   <Container>...</Container>

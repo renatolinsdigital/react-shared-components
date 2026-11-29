@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { Container, SideNav, ToastProvider } from 'react-shared-components';
-import type { SideNavProps } from 'react-shared-components';
+import { Container, SideNav, ToastProvider } from 'rl-react-components';
+import type { SideNavProps } from 'rl-react-components';
 import BrandMark from './components/BrandMark';
 import Hero from './components/Hero';
 import Icon from './components/Icon';

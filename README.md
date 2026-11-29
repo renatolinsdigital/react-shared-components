@@ -5,6 +5,7 @@ screens, all drawn from one set of colour tokens, scales and rules. They know no
 app around them, have a dark and a light mode, take every visible word as a prop, and ship with
 TypeScript types.
 
+[![npm](https://img.shields.io/npm/v/rl-react-components)](https://www.npmjs.com/package/rl-react-components)
 ![React 19](https://img.shields.io/badge/React-19-informational)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-informational)
 ![License: MIT](https://img.shields.io/badge/license-MIT-success)
@@ -53,24 +54,22 @@ wiring.
 
 ## Install
 
-The package is not on npm. Install a release from GitHub by its tag:
+The package is on npm as `rl-react-components` (the repo keeps its own name):
 
 ```bash
-npm install github:renatolinsdigital/react-shared-components#v2.2.0
+npm install rl-react-components
 ```
 
-Or download a release from the [releases page](https://github.com/renatolinsdigital/react-shared-components/releases),
-build it, and install the packed file: see
-[Getting started](docs/getting-started.md#installing-a-downloaded-release). Either way it needs
-React 19, and Node.js 20.19 or 22.12 or later for the build.
+It needs React 19. A release can also be installed from GitHub by its tag, or from a packed file
+kept in the app: see [Getting started](docs/getting-started.md#install).
 
 ## Quick start
 
 Import the stylesheet once, at the root of the app, then use the components anywhere below it:
 
 ```tsx
-import 'react-shared-components/styles.css';
-import { Button, TextInput, ToastProvider, useToast } from 'react-shared-components';
+import 'rl-react-components/styles.css';
+import { Button, TextInput, ToastProvider, useToast } from 'rl-react-components';
 
 function NewsletterForm() {
   const { addToast } = useToast();
@@ -132,10 +131,11 @@ Each name links to the component's README, with every prop and an example.
 | [How the project builds](docs/build.md)    | The library build and the demo build, from one Vite config.                            |
 | [Development](docs/development.md)         | Scripts, checks, the repo layout, adding a component.                                  |
 | [Git practices](docs/git.md)               | Commit messages, branches, pushes and tags.                                            |
+| [Publishing to npm](docs/publishing.md)    | The npm account, the checks, the publish command, and what to do when it goes wrong.   |
 
 ## Versioning
 
-Releases follow `MAJOR.MINOR.PATCH`, each one a git tag with its notes in
+Releases follow `MAJOR.MINOR.PATCH`, each one a git tag and a version on npm, with its notes in
 [CHANGELOG.md](CHANGELOG.md). [RELEASING.md](RELEASING.md) explains how a release is made.
 
 ## License

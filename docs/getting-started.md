@@ -6,7 +6,8 @@ routing and server rendering.
 ## Contents
 
 - [Install](#install)
-  - [Installing a downloaded release](#installing-a-downloaded-release)
+  - [Installing from GitHub](#installing-from-github)
+  - [Installing a packed file](#installing-a-packed-file)
 - [Requirements](#requirements)
 - [The stylesheet](#the-stylesheet)
 - [Quick start](#quick-start)
@@ -17,47 +18,58 @@ routing and server rendering.
 
 ## Install
 
-The package is not on npm. Install a release from GitHub by its tag:
+From npm:
 
 ```bash
-npm install github:renatolinsdigital/react-shared-components#v2.2.0
+npm install rl-react-components
+```
+
+The package arrives built: `dist/` holds the bundle, its stylesheet and the type declarations.
+[CHANGELOG.md](../CHANGELOG.md) lists the releases.
+
+On npm the package is `rl-react-components`, because `react-shared-components` there belongs to
+someone else. The repo on GitHub keeps its name. Import from `rl-react-components`.
+
+### Installing from GitHub
+
+A release can also come straight from its git tag:
+
+```bash
+npm install github:renatolinsdigital/react-shared-components#v2.3.0
 ```
 
 npm downloads the repo at that tag and builds it during the install, so the first install takes
-a little longer. The app's lockfile then pins the tag's commit, and every later install gets the
-same build. [CHANGELOG.md](../CHANGELOG.md) lists the releases.
+a little longer and needs the Node.js version under [Requirements](#requirements). The app's
+lockfile then pins the tag's commit, and every later install gets the same build.
 
-### Installing a downloaded release
+### Installing a packed file
 
-An app that should not reach GitHub when it installs can keep a built copy of a release instead.
-Download the source code of a release from the
-[releases page](https://github.com/renatolinsdigital/react-shared-components/releases), unpack
-it, then build and pack it:
+An app that should not reach a registry when it installs can keep the packed release in its own
+repo. Download it from npm:
 
 ```bash
-cd react-shared-components-<version>
-npm install                    # also builds dist/
-npm pack                       # writes react-shared-components-<version>.tgz
+npm pack rl-react-components@2.3.0   # writes rl-react-components-2.3.0.tgz
 ```
 
 Copy the `.tgz` into the app, in a folder such as `vendor/`, commit it, and install it from there:
 
 ```bash
-npm install ./vendor/react-shared-components-<version>.tgz
+npm install ./vendor/rl-react-components-2.3.0.tgz
 ```
 
-Install the packed file, not the archive from the releases page and not the unpacked folder. npm
-builds the package during the install only when it comes from git, so the archive arrives with no
-`dist/` and nothing to import. A folder is linked rather than copied, and brings its own copy of
-React, which makes hooks fail with "Invalid hook call".
+Install the packed file, not the source archive from the
+[releases page](https://github.com/renatolinsdigital/react-shared-components/releases) and not an
+unpacked folder. The source archive has no `dist/`, so there is nothing to import. A folder is
+linked rather than copied, and brings its own copy of React, which makes hooks fail with "Invalid
+hook call".
 
 ## Requirements
 
-| What                           | Version                  | Why                                                  |
-| ------------------------------ | ------------------------ | ---------------------------------------------------- |
-| `react`, `react-dom`           | 19                       | Peer dependencies: the app brings its own.           |
-| Node.js                        | 20.19, or 22.12 or later | npm builds the package with Vite during the install. |
-| `react-markdown`, `remark-gfm` | 10, 4                    | Installed with the package, for `Markdown`.          |
+| What                           | Version                  | Why                                             |
+| ------------------------------ | ------------------------ | ----------------------------------------------- |
+| `react`, `react-dom`           | 19                       | Peer dependencies: the app brings its own.      |
+| Node.js                        | 20.19, or 22.12 or later | Only from GitHub: npm then builds it with Vite. |
+| `react-markdown`, `remark-gfm` | 10, 4                    | Installed with the package, for `Markdown`.     |
 
 ## The stylesheet
 
@@ -65,7 +77,7 @@ Every component's styles and the colour tokens are in one file. Import it once, 
 the app:
 
 ```tsx
-import 'react-shared-components/styles.css';
+import 'rl-react-components/styles.css';
 ```
 
 Nothing renders right without it. The app's own CSS goes after it, so the app can override a
@@ -76,8 +88,8 @@ The components need no CSS reset, and work alongside one.
 ## Quick start
 
 ```tsx
-import 'react-shared-components/styles.css';
-import { Button, TextInput, ToastProvider, useToast } from 'react-shared-components';
+import 'rl-react-components/styles.css';
+import { Button, TextInput, ToastProvider, useToast } from 'rl-react-components';
 
 function NewsletterForm() {
   const { addToast } = useToast();
@@ -111,7 +123,7 @@ whole app. `addToast(message, variant, durationMs)` takes a variant (`'success'`
 Every props type is exported as well:
 
 ```ts
-import type { ButtonProps } from 'react-shared-components';
+import type { ButtonProps } from 'rl-react-components';
 ```
 
 ## Routing
@@ -151,10 +163,34 @@ Two components have something to say about it:
 
 ## Upgrading
 
-Install a newer tag the same way. [CHANGELOG.md](../CHANGELOG.md) says what changed, and marks
+From npm, `npm install rl-react-components@latest` moves to the newest release, and
+`npm outdated` shows what is newer. [CHANGELOG.md](../CHANGELOG.md) says what changed, and marks
 what breaks: a major version (`3.0.0`) may need changes in the app, a minor or a patch does not.
 
-To follow a range instead of one tag, install with `#semver:`:
+### From a GitHub tag before 2.3.0
+
+Up to 2.2.0 the package was named `react-shared-components` and installed only from GitHub. To
+move to npm, swap the package and change the imports, the stylesheet's included:
+
+```bash
+npm uninstall react-shared-components
+npm install rl-react-components
+```
+
+```tsx
+import 'rl-react-components/styles.css';
+import { Button } from 'rl-react-components';
+```
+
+To keep the old imports instead, install the npm package under the old name with an alias:
+
+```bash
+npm install react-shared-components@npm:rl-react-components
+```
+
+### Following a range of tags
+
+An app that installs from GitHub can follow a range instead of one tag, with `#semver:`:
 
 ```bash
 npm install "github:renatolinsdigital/react-shared-components#semver:^2.0.0"
