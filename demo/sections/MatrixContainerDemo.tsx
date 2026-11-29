@@ -33,19 +33,21 @@ function numbersOf(config: Partial<MatrixConfig>): Numbers {
   return Object.fromEntries(NUMBER_KEYS.map((key) => [key, merged[key]])) as Numbers;
 }
 
-// Gem colours spread around the wheel, as in the standalone repo's demo. 'mode' follows the page.
+// Gem colours spread around the wheel, as in the standalone repo's demo. Peridot is the page's own
+// green, from MATRIX_THEME_CONFIG: a soft lime in dark mode, a deeper green in light mode.
 const COLOURS = [
+  { key: 'peridot', label: 'Peridot', rgb: null },
   { key: 'emerald', label: 'Emerald', rgb: '0, 255, 0' },
   { key: 'turquoise', label: 'Turquoise', rgb: '0, 220, 255' },
   { key: 'sapphire', label: 'Sapphire', rgb: '0, 128, 255' },
   { key: 'amethyst', label: 'Amethyst', rgb: '178, 0, 255' },
   { key: 'ruby', label: 'Ruby', rgb: '255, 40, 40' },
-  { key: 'roseQuartz', label: 'Rose quartz', rgb: '255, 79, 163' },
+  { key: 'spinel', label: 'Spinel', rgb: '255, 79, 163' },
   { key: 'amber', label: 'Amber', rgb: '255, 176, 0' },
   { key: 'citrine', label: 'Citrine', rgb: '255, 215, 0' },
 ] as const;
 
-type ColourKey = 'mode' | (typeof COLOURS)[number]['key'];
+type ColourKey = (typeof COLOURS)[number]['key'];
 
 const KATAKANA = MATRIX_CONFIG.chars.filter((glyph) => !/\d/.test(glyph)).join('');
 
@@ -129,7 +131,7 @@ function Slider({ label, value, min, max, step, onChange, valueText }: SliderPro
 export default function MatrixContainerDemo(heading: DemoHeading) {
   const theme = useDemoTheme();
   const [numbers, setNumbers] = useState<Numbers>(() => numbersOf({}));
-  const [colourKey, setColourKey] = useState<ColourKey>('mode');
+  const [colourKey, setColourKey] = useState<ColourKey>('peridot');
   const [glyphKey, setGlyphKey] = useState<GlyphKey>('default');
   const [canvasOpacity, setCanvasOpacity] = useState(1);
   const [paused, setPaused] = useState(false);
@@ -151,10 +153,7 @@ export default function MatrixContainerDemo(heading: DemoHeading) {
   }, []);
 
   const modeColour = MATRIX_THEME_CONFIG[theme].color ?? MATRIX_CONFIG.color;
-  const color =
-    colourKey === 'mode'
-      ? modeColour
-      : (COLOURS.find((colour) => colour.key === colourKey)?.rgb ?? MATRIX_CONFIG.color);
+  const color = COLOURS.find((colour) => colour.key === colourKey)?.rgb ?? modeColour;
   const glyphText = GLYPH_SETS.find((set) => set.key === glyphKey)?.text ?? null;
 
   // Memoised so the running animation only hears about real changes
@@ -176,11 +175,21 @@ export default function MatrixContainerDemo(heading: DemoHeading) {
     if (nextColour) setColourKey(nextColour);
   };
 
-  const resetAll = () => {
-    applyLook({}, 'emerald');
-    setGlyphKey('default');
-    setCanvasOpacity(1);
-  };
+  // Each look is named for the rain it draws. Classic is the defaults; Mist is the page's backdrop.
+  const looks = [
+    {
+      name: 'Classic',
+      apply: () => {
+        applyLook({}, 'emerald');
+        setGlyphKey('default');
+        setCanvasOpacity(1);
+      },
+    },
+    { name: 'Drizzle', apply: () => applyLook(MATRIX_PRESETS.drizzle) },
+    { name: 'Downpour', apply: () => applyLook(MATRIX_PRESETS.downpour) },
+    { name: 'Storm', apply: () => applyLook(MATRIX_PRESETS.storm) },
+    { name: 'Mist', apply: () => applyLook(MATRIX_THEME_CONFIG[theme], 'peridot') },
+  ];
 
   return (
     <DemoSection
@@ -189,8 +198,10 @@ export default function MatrixContainerDemo(heading: DemoHeading) {
         <>
           Katakana rain on a canvas behind its children. Every control below changes{' '}
           <code>config</code>, and the running animation takes it at once, with no restart. Start
-          from a preset, pick a colour and glyphs, then tune the numbers; the code follows. Drag the
-          corner of the box to resize it.
+          from a look: Classic is the defaults, Drizzle, Downpour and Storm are{' '}
+          <code>MATRIX_PRESETS</code>, and Mist is <code>MATRIX_THEME_CONFIG</code> for this mode.
+          Then pick a colour and glyphs and tune the numbers; the code follows. Drag the corner of
+          the box to resize it.
         </>
       }
       code={code}
@@ -219,41 +230,17 @@ export default function MatrixContainerDemo(heading: DemoHeading) {
         <div>
           <p className={demo.caption}>Start from</p>
           <div className={demo.row}>
-            <Button type="button" variant="secondary" size="small" onClick={resetAll}>
-              Defaults
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              size="small"
-              onClick={() => applyLook(MATRIX_PRESETS.subtle)}
-            >
-              Subtle
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              size="small"
-              onClick={() => applyLook(MATRIX_PRESETS.dense)}
-            >
-              Dense
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              size="small"
-              onClick={() => applyLook(MATRIX_PRESETS.dramatic)}
-            >
-              Dramatic
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              size="small"
-              onClick={() => applyLook(MATRIX_THEME_CONFIG[theme], 'mode')}
-            >
-              Backdrop for this mode
-            </Button>
+            {looks.map((look) => (
+              <Button
+                key={look.name}
+                type="button"
+                variant="secondary"
+                size="small"
+                onClick={look.apply}
+              >
+                {look.name}
+              </Button>
+            ))}
           </div>
         </div>
 
@@ -261,22 +248,12 @@ export default function MatrixContainerDemo(heading: DemoHeading) {
           <p className={demo.caption} id={colourLabelId}>
             Colour
           </p>
-          <div className={demo.row} role="group" aria-labelledby={colourLabelId}>
-            <span
-              className={demo.swatch}
-              style={{ '--swatch': `rgb(${modeColour})` } as CSSProperties}
-            >
-              <Tag
-                label="This mode"
-                active={colourKey === 'mode'}
-                onClick={() => setColourKey('mode')}
-              />
-            </span>
+          <div className={demo.swatchRow} role="group" aria-labelledby={colourLabelId}>
             {COLOURS.map((colour) => (
               <span
                 key={colour.key}
                 className={demo.swatch}
-                style={{ '--swatch': `rgb(${colour.rgb})` } as CSSProperties}
+                style={{ '--swatch': `rgb(${colour.rgb ?? modeColour})` } as CSSProperties}
               >
                 <Tag
                   label={colour.label}

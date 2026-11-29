@@ -85,11 +85,13 @@ describe('MatrixContainer', () => {
   it('repaints a still canvas in a new colour at once', () => {
     const canvas = stubCanvas();
     const { rerender } = render(
-      <MatrixContainer paused config={{ ...MATRIX_PRESETS.dense, color: '0, 220, 255' }} />,
+      <MatrixContainer paused config={{ ...MATRIX_PRESETS.downpour, color: '0, 220, 255' }} />,
     );
     expect(canvas.context.fillStyle).toMatch(/^rgba\(0, 220, 255,/);
 
-    rerender(<MatrixContainer paused config={{ ...MATRIX_PRESETS.dense, color: '255, 40, 40' }} />);
+    rerender(
+      <MatrixContainer paused config={{ ...MATRIX_PRESETS.downpour, color: '255, 40, 40' }} />,
+    );
 
     expect(canvas.context.fillStyle).toMatch(/^rgba\(255, 40, 40,/);
   });

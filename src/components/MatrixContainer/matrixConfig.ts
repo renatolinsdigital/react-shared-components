@@ -44,17 +44,18 @@ export const MATRIX_CONFIG: MatrixConfig = {
   ),
 };
 
-/** The names of the looks in `MATRIX_PRESETS`. */
-export type MatrixPresetName = 'subtle' | 'dense' | 'dramatic';
+/** The names of the looks in `MATRIX_PRESETS`, each a kind of rain. */
+export type MatrixPresetName = 'drizzle' | 'downpour' | 'storm';
 
 /**
- * Ready-made looks, merged over the defaults like any other `config`. Spread
- * one and add to it: `{ ...MATRIX_PRESETS.subtle, color: '0, 220, 255' }`.
- * Each sets its own trail opacity, so the head stays the brightest glyph.
+ * Ready-made looks, merged over the defaults like any other `config`, and
+ * named for the rain they draw. Spread one and add to it:
+ * `{ ...MATRIX_PRESETS.drizzle, color: '0, 220, 255' }`. Each sets its own
+ * trail opacity, so the head stays the brightest glyph.
  */
 export const MATRIX_PRESETS: Record<MatrixPresetName, Partial<MatrixConfig>> = {
   /** Sparse, slow, with a short tail: a backdrop that barely moves */
-  subtle: {
+  drizzle: {
     columnDensity: 0.15,
     tickMs: 250,
     trailLength: 6,
@@ -62,15 +63,15 @@ export const MATRIX_PRESETS: Record<MatrixPresetName, Partial<MatrixConfig>> = {
     trailOpacityMax: 0.1,
   },
   /** Every column, fast and faint: a texture rather than a show */
-  dense: {
+  downpour: {
     columnDensity: 1,
     tickMs: 60,
     trailLength: 10,
     headOpacity: 0.2,
     trailOpacityMax: 0.1,
   },
-  /** Long, bright trails: the classic look */
-  dramatic: {
+  /** Long, bright trails at half the density: the boldest look */
+  storm: {
     columnDensity: 0.45,
     tickMs: 100,
     trailLength: 16,
@@ -80,7 +81,7 @@ export const MATRIX_PRESETS: Record<MatrixPresetName, Partial<MatrixConfig>> = {
 };
 
 /**
- * A quiet backdrop for each colour mode, for rain that sits behind text, for a
+ * Mist: a quiet backdrop for each colour mode, for rain that sits behind text, for a
  * caller that knows the active mode. Smaller, denser and much fainter than the
  * defaults. Dark mode takes a lime softened toward green; light mode a deeper
  * green, drawn stronger, because dark glyphs on a light page read much fainter

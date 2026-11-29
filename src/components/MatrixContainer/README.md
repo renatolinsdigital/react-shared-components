@@ -26,28 +26,32 @@ With no `config` it draws the defaults: bright green rain, half the columns, at 
 
 ### Presets
 
-`MATRIX_PRESETS` holds three looks. Spread one and change what you like:
+`MATRIX_PRESETS` holds three looks, each named for the rain it draws. Spread one and change what
+you like:
 
 ```tsx
 import { MATRIX_PRESETS, MatrixContainer } from 'rl-react-components';
 
-<MatrixContainer config={MATRIX_PRESETS.subtle}>...</MatrixContainer>
+<MatrixContainer config={MATRIX_PRESETS.drizzle}>...</MatrixContainer>
 
-const config = useMemo(() => ({ ...MATRIX_PRESETS.dramatic, color: '0, 220, 255' }), []);
+const config = useMemo(() => ({ ...MATRIX_PRESETS.storm, color: '0, 220, 255' }), []);
 <MatrixContainer config={config}>...</MatrixContainer>
 ```
 
-| Preset     | Look                                  | Values                                                                                      |
-| ---------- | ------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `subtle`   | Sparse, slow, minimal trail           | `columnDensity: 0.15, tickMs: 250, trailLength: 6, headOpacity: 0.35, trailOpacityMax: 0.1` |
-| `dense`    | Every column, fast and faint          | `columnDensity: 1, tickMs: 60, trailLength: 10, headOpacity: 0.2, trailOpacityMax: 0.1`     |
-| `dramatic` | Long, bright trails: the classic look | `columnDensity: 0.45, tickMs: 100, trailLength: 16, headOpacity: 0.9, trailOpacityMax: 0.8` |
+| Preset     | Look                                    | Values                                                                                      |
+| ---------- | --------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `drizzle`  | Sparse, slow, short tails               | `columnDensity: 0.15, tickMs: 250, trailLength: 6, headOpacity: 0.35, trailOpacityMax: 0.1` |
+| `downpour` | Every column, fast and faint            | `columnDensity: 1, tickMs: 60, trailLength: 10, headOpacity: 0.2, trailOpacityMax: 0.1`     |
+| `storm`    | Long, bright trails at half the density | `columnDensity: 0.45, tickMs: 100, trailLength: 16, headOpacity: 0.9, trailOpacityMax: 0.8` |
 
-They are the Subtle, Default and Dramatic presets of the standalone repo's README. `Default` is
-named `dense` here, since it is not the default config, and each preset also sets
-`trailOpacityMax`, so the head stays the brightest glyph.
+Two more looks have names in the demo: **Classic** is the defaults, no `config` at all, and
+**Mist** is `MATRIX_THEME_CONFIG` (below).
 
-### A backdrop that follows the colour mode
+The three come from the standalone repo's README, where they are Subtle, Default and Dramatic.
+Each here also sets `trailOpacityMax`, so the head stays the brightest glyph. Before 2.3.1 they
+were named `subtle`, `dense` and `dramatic`.
+
+### Mist: a backdrop that follows the colour mode
 
 Rain behind text has to stay quiet. `MATRIX_THEME_CONFIG` holds a quiet backdrop for each mode
 (`'dark'` or `'light'`): 14px glyphs in every column, very faint, in a softened lime on dark and a
@@ -165,7 +169,7 @@ component merge on every render.
   ```
 
 - Bright rain behind text costs contrast. Behind reading matter, use `MATRIX_THEME_CONFIG`, the
-  `subtle` preset or a low `canvasOpacity`.
+  `drizzle` preset or a low `canvasOpacity`.
 
 ## Colour modes
 

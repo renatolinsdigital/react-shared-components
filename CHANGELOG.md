@@ -6,6 +6,16 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Changed
+
+- `MATRIX_PRESETS` are named for the rain they draw, with the same values: `subtle` is now
+  `drizzle`, `dense` is `downpour` and `dramatic` is `storm`. `MatrixPresetName` follows. Where an
+  app spreads a preset, rename the key.
+- The demo's `MatrixContainer` section names every look it starts from: Classic (the defaults),
+  Drizzle, Downpour, Storm, and Mist (`MATRIX_THEME_CONFIG` for the mode). The mode's own colour
+  is Peridot, Rose quartz is now Spinel, and the colours fit on one line on a desktop-wide page,
+  each with its dot inside the pill.
+
 ## [2.3.0] - 2026-11-28
 
 ### Added

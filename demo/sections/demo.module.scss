@@ -393,19 +393,36 @@ $screen-height: 72px;
   backdrop-filter: blur(6px);
 }
 
-// A colour choice: the colour as a dot before its tag. MatrixContainerDemo sets --swatch.
+// The colour choices: one line on a desktop-wide panel, wrapping on a narrow one
+.swatchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+// A colour choice: a Tag with a dot of its colour inside, before the name. The dot is drawn over
+// the tag's left padding, which grows to make room. MatrixContainerDemo sets --swatch.
 .swatch {
+  position: relative;
   display: inline-flex;
-  align-items: center;
-  gap: $space-xs;
 
   &::before {
     content: '';
-    width: 10px;
-    height: 10px;
+    position: absolute;
+    top: 50%;
+    left: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--swatch);
-    box-shadow: 0 0 0 1px translucent($color-text, 0.25);
+    box-shadow: 0 0 0 1px translucent($color-text, 0.3);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  button {
+    padding-right: 10px;
+    padding-left: 21px;
   }
 }
 
