@@ -20,9 +20,14 @@ export type {
 export {
   default as MatrixContainer,
   MATRIX_CONFIG,
+  MATRIX_PRESETS,
   MATRIX_THEME_CONFIG,
 } from './components/MatrixContainer';
-export type { MatrixConfig, MatrixContainerProps } from './components/MatrixContainer';
+export type {
+  MatrixConfig,
+  MatrixContainerProps,
+  MatrixPresetName,
+} from './components/MatrixContainer';
 
 export { default as OrbitalDots, ORBITAL_DOTS_CONFIG } from './components/OrbitalDots';
 export type { OrbitalDotsConfig, OrbitalDotsProps } from './components/OrbitalDots';

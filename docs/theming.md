@@ -126,9 +126,11 @@ const dotsConfig = useMemo(
 <OrbitalDots config={dotsConfig}>...</OrbitalDots>
 ```
 
-`MATRIX_THEME_CONFIG` holds a preset per mode. The demo keeps the accent of each mode as
-`r,g,b` in [demo/theme.ts](../demo/theme.ts). After overriding `--color-accent`, pass the new
-colour to the canvases as well.
+`MATRIX_THEME_CONFIG` holds a quiet backdrop per mode: small, faint glyphs in a green that reads
+on that mode's background. The rain's own defaults are bright green at full strength, drawn for a
+dark page, so a page with a light mode should pass a colour. The demo keeps the accent of each
+mode as `r,g,b` in [demo/theme.ts](../demo/theme.ts). After overriding `--color-accent`, pass the
+new colour to the canvases as well.
 
 ## Fonts
 

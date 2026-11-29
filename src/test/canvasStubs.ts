@@ -49,6 +49,8 @@ export function stubCanvas({ prefersReducedMotion = false } = {}) {
   );
 
   return {
+    /** The 2D context: `font` and `fillStyle` keep what the last glyph was drawn with. */
+    context: context as typeof context & { font?: string; fillStyle?: string },
     /** Each call draws a frame: every frame starts by clearing the canvas. */
     clearRect: context.clearRect,
     requestFrame,

@@ -11,9 +11,10 @@ export interface MatrixContainerProps {
   /**
    * Partial config override, merged over MATRIX_CONFIG at mount and then kept
    * live: later changes apply to the running animation in place, without
-   * tearing down the canvas or the ResizeObserver. Pass a stable object
-   * (defined outside the component or via useMemo) so unrelated parent
-   * re-renders do not trigger redundant merges.
+   * tearing down the canvas or the ResizeObserver. A key dropped from it falls
+   * back to its default. Start from MATRIX_PRESETS or MATRIX_THEME_CONFIG, or
+   * write one. Pass a stable object (defined outside the component or via
+   * useMemo) so unrelated parent re-renders do not trigger redundant merges.
    */
   config?: Partial<MatrixConfig>;
   /**

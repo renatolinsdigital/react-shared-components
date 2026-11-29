@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { stubCanvas } from '../../test/canvasStubs';
 import MatrixContainer from './MatrixContainer';
+import { MATRIX_CONFIG, MATRIX_PRESETS } from './matrixConfig';
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -62,5 +63,34 @@ describe('MatrixContainer', () => {
     rerender(<MatrixContainer paused />);
 
     expect(canvas.cancelFrame).toHaveBeenCalled();
+  });
+
+  it('draws 20px glyphs by default', () => {
+    const canvas = stubCanvas();
+    render(<MatrixContainer paused />);
+
+    expect(canvas.context.font).toBe('20px monospace');
+  });
+
+  it('falls back to the default for a key dropped from config', () => {
+    const canvas = stubCanvas();
+    const { rerender } = render(<MatrixContainer paused config={{ fontSize: 30 }} />);
+    expect(canvas.context.font).toBe('30px monospace');
+
+    rerender(<MatrixContainer paused config={{}} />);
+
+    expect(canvas.context.font).toBe(`${MATRIX_CONFIG.fontSize}px monospace`);
+  });
+
+  it('repaints a still canvas in a new colour at once', () => {
+    const canvas = stubCanvas();
+    const { rerender } = render(
+      <MatrixContainer paused config={{ ...MATRIX_PRESETS.dense, color: '0, 220, 255' }} />,
+    );
+    expect(canvas.context.fillStyle).toMatch(/^rgba\(0, 220, 255,/);
+
+    rerender(<MatrixContainer paused config={{ ...MATRIX_PRESETS.dense, color: '255, 40, 40' }} />);
+
+    expect(canvas.context.fillStyle).toMatch(/^rgba\(255, 40, 40,/);
   });
 });

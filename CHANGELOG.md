@@ -6,6 +6,25 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Added
+
+- `MATRIX_PRESETS`, three ready-made looks for `MatrixContainer`: `subtle`, `dense` and
+  `dramatic`. Spread one into `config` and change what you like. Its `MatrixPresetName` type is
+  exported too.
+
+### Changed
+
+- `MatrixContainer` matches the standalone
+  [matrix-container](https://github.com/renatolinsdigital/matrix-container) repo. Its defaults
+  are now 20px glyphs in half the columns, 50 ms per row, bright green (`'0, 255, 0'`) at full
+  strength (`headOpacity: 1`, `trailOpacityMax: 0.8`), and the glyphs include the digits 0 to 9.
+  It keeps what the standalone one lacks: the canvas is hidden from screen readers, it holds
+  still for reduced motion, `paused`, and a key dropped from `config` falls back to its default.
+- `MATRIX_THEME_CONFIG` now holds the whole quiet backdrop for each mode (size, density, speed,
+  colour and opacity), the look `MatrixContainer` used to have by default. Rain set up with it
+  looks as before, apart from the digits. Rain with no `config` is now much brighter: pass
+  `MATRIX_THEME_CONFIG.dark` to keep the old look.
+
 ### Fixed
 
 - A toast's progress bar runs along its bottom edge, the full width of it. It sat above the edge,
