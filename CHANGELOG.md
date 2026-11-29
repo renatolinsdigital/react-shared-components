@@ -24,6 +24,9 @@ a fix is a patch.
   colour and opacity), the look `MatrixContainer` used to have by default. Rain set up with it
   looks as before, apart from the digits. Rain with no `config` is now much brighter: pass
   `MATRIX_THEME_CONFIG.dark` to keep the old look.
+- The demo's `MatrixContainer` section shows every option: the presets and each mode's backdrop,
+  eight colours, six glyph sets, a slider for every number and for `canvasOpacity`, a box to
+  resize that reports its size through the forwarded ref, and the code for what it shows.
 
 ### Fixed
 

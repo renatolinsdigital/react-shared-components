@@ -373,6 +373,42 @@ $screen-height: 72px;
   }
 }
 
+// MatrixContainerDemo: a stage the visitor can resize, and a card that keeps the text legible
+// over bright rain
+.matrixStage {
+  box-sizing: border-box;
+  min-width: 240px;
+  max-width: 100%;
+  min-height: 320px;
+  resize: both;
+}
+
+.matrixCard {
+  box-sizing: border-box;
+  max-width: 380px;
+  padding: $space-lg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: translucent($color-bg-card, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+// A colour choice: the colour as a dot before its tag. MatrixContainerDemo sets --swatch.
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+
+  &::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--swatch);
+    box-shadow: 0 0 0 1px translucent($color-text, 0.25);
+  }
+}
+
 .slider {
   display: flex;
   flex-direction: column;
