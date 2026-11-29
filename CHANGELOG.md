@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-11-28
+
 ### Added
 
 - `MATRIX_PRESETS`, three ready-made looks for `MatrixContainer`: `subtle`, `dense` and
