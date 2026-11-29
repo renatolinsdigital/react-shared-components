@@ -162,6 +162,12 @@ npm publish --dry-run               # runs the checks and the build, lists the f
 npm publish                         # asks for your two-factor code
 ```
 
+`npm publish` takes the name and version from `package.json` in the folder it runs in, packs that
+folder again, and uploads the result. It never reads the `.tgz` that `npm pack` wrote, or its
+filename: that file is only there to inspect, and npm named it from `package.json` in the first
+place. npm knows nothing of git either, which is why `git describe` checks the folder holds the
+tagged commit before the publish.
+
 On Windows, run them from PowerShell. [docs/publishing.md](docs/publishing.md) explains each step,
 the `.tgz` file, and what to do when something fails.
 
