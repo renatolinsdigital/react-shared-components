@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-11-28
+
 ### Added
 
 - `keepActiveInView` on `SideNav`. As `activeHref` changes, the menu scrolls the column that holds
@@ -20,6 +22,9 @@ a fix is a patch.
   with the release steps, moved to `.github/README.md`, which GitHub shows instead.
 
 ## [2.3.1] - 2026-11-28
+
+Unpublished from npm, since its README carried the maintainers' release steps. 2.4.0 holds the
+same changes. The `v2.3.1` tag stays on GitHub.
 
 ### Changed
 
