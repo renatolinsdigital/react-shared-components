@@ -6,6 +6,10 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-11-29
+
+The first 2.4 release on npm, with everything in 2.4.0.
+
 ### Changed
 
 - The repo's README, with the banner and the diagram, is back at the root, where GitHub shows it.
@@ -13,6 +17,8 @@ a fix is a patch.
   short guide for people using the library.
 
 ## [2.4.0] - 2026-11-28
+
+Tagged on GitHub but not published to npm: 2.4.1 holds the same changes.
 
 ### Added
 
@@ -29,7 +35,7 @@ a fix is a patch.
 
 ## [2.3.1] - 2026-11-28
 
-Unpublished from npm, since its README carried the maintainers' release steps. 2.4.0 holds the
+Unpublished from npm, since its README carried the maintainers' release steps. 2.4.1 holds the
 same changes. The `v2.3.1` tag stays on GitHub.
 
 ### Changed
