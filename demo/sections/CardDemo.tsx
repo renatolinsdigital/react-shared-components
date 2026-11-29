@@ -1,7 +1,6 @@
-import { Card, Tag } from 'rl-react-components';
+import { Card, Icon, Tag } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
-import Icon from '../components/Icon';
 import demo from './demo.module.scss';
 
 const CODE = `<Card

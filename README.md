@@ -99,7 +99,7 @@ export default function App() {
 
 ## Components
 
-- **Foundations:** [Text](src/components/Text/README.md)
+- **Foundations:** [Text](src/components/Text/README.md), [Icon](src/components/Icon/README.md)
 - **Layout:** [Container](src/components/Container/README.md),
   [Section](src/components/Section/README.md), [PageHero](src/components/PageHero/README.md),
   [PageTransition](src/components/PageTransition/README.md)

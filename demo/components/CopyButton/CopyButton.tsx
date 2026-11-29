@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import Icon from '../Icon';
+import { Icon } from 'rl-react-components';
 import styles from './CopyButton.module.scss';
 
 interface CopyButtonProps {

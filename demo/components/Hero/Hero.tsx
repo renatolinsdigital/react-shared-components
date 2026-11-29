@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import {
   Button,
+  Icon,
   MATRIX_THEME_CONFIG,
   MatrixContainer,
   OrbitalDots,
@@ -16,7 +17,6 @@ import { INSTALL_COMMAND, INSTALL_SPEC, REPO_URL, VERSION } from '../../site';
 import { ACCENT_RGB, useDemoTheme } from '../../theme';
 import type { Theme } from '../../theme';
 import CopyButton from '../CopyButton';
-import Icon from '../Icon';
 import styles from './Hero.module.scss';
 
 const BACKGROUND_DOTS: Partial<OrbitalDotsConfig> = {

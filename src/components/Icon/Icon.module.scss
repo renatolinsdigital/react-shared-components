@@ -1,0 +1,4 @@
+// An icon keeps its size in a flex row: beside long text it would otherwise shrink
+.icon {
+  flex-shrink: 0;
+}

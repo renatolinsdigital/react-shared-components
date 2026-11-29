@@ -1,10 +1,10 @@
 import type { ComponentType } from 'react';
+import type { IconName } from 'rl-react-components';
 import type { DemoHeading } from './components/DemoSection';
-import type { IconName } from './components/Icon';
 import ButtonDemo from './sections/ButtonDemo';
 import CardDemo from './sections/CardDemo';
 import ContainerDemo from './sections/ContainerDemo';
-import IconographyDemo from './sections/IconographyDemo';
+import IconDemo from './sections/IconDemo';
 import MarkdownDemo from './sections/MarkdownDemo';
 import MarkdownEditorDemo from './sections/MarkdownEditorDemo';
 import MatrixContainerDemo from './sections/MatrixContainerDemo';
@@ -25,8 +25,7 @@ import UseDragReorderDemo from './sections/UseDragReorderDemo';
 import UseRotatingMessageDemo from './sections/UseRotatingMessageDemo';
 
 export interface DemoEntry extends DemoHeading {
-  /** A guide shows a part of the design system, such as its icons, rather than one export. */
-  kind: 'component' | 'hook' | 'guide';
+  kind: 'component' | 'hook';
   /** One line for the overview card. */
   summary: string;
   Demo: ComponentType<DemoHeading>;
@@ -76,15 +75,6 @@ function hookDemo(hookName: string, summary: string, Demo: ComponentType<DemoHea
   };
 }
 
-function guideDemo(
-  title: string,
-  summary: string,
-  docPath: string,
-  Demo: ComponentType<DemoHeading>,
-): DemoEntry {
-  return { kind: 'guide', id: toAnchorId(title), title, docPath, docLabel: 'Guide', summary, Demo };
-}
-
 function group(
   title: string,
   description: string,
@@ -102,11 +92,10 @@ export const DEMO_GROUPS: DemoGroup[] = [
       'Text in the type roles, sizes, weights and tones of the system.',
       TextDemo,
     ),
-    guideDemo(
-      'Iconography',
-      'How icons are drawn, sized and coloured, and how they get a name.',
-      'docs/design-system.md#iconography',
-      IconographyDemo,
+    componentDemo(
+      'Icon',
+      'Line icons drawn to the system, in the colour of the text around them.',
+      IconDemo,
     ),
   ]),
   group('Layout', 'Page structure: width, vertical rhythm, intros and route fades.', 'layout', [
@@ -126,7 +115,7 @@ export const DEMO_GROUPS: DemoGroup[] = [
   group('Navigation', 'Menus of links, grouped and highlighted, that fit any column.', 'compass', [
     componentDemo('SideNav', 'A vertical menu of links in titled groups, with icons.', SideNavDemo),
   ]),
-  group('Forms', 'Fields tied to their labels, and buttons in four variants.', 'form', [
+  group('Forms', 'Fields tied to their labels, and buttons in four variants.', 'input', [
     componentDemo('Button', 'A pill button in four variants and three sizes.', ButtonDemo),
     componentDemo('TextInput', 'A labelled input with an error message.', TextInputDemo),
     componentDemo('TextArea', 'A labelled, vertically resizable text area.', TextAreaDemo),
@@ -174,7 +163,7 @@ export const DEMO_GROUPS: DemoGroup[] = [
       ),
     ],
   ),
-  group('Hooks', 'Behaviour without markup, for lists and rotating text.', 'hook', [
+  group('Hooks', 'Behaviour without markup, for lists and rotating text.', 'braces', [
     hookDemo(
       'useDragReorder',
       'Drag-and-drop reordering for a list, on HTML5 drag events.',

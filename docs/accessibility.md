@@ -46,6 +46,11 @@ screen reader hears.
 
 // A button's text is its name; an icon alone needs aria-label
 <Button type="button">Save</Button>
+<Button type="button" variant="ghost" aria-label="Copy the link">
+  <Icon name="copy" />
+</Button>
+
+// Icon hides itself from screen readers; an icon of the app's own needs aria-hidden
 <Button type="button" variant="ghost" aria-label="Close the menu">
   <CloseIcon aria-hidden="true" />
 </Button>

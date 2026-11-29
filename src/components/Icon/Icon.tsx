@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
+import styles from './Icon.module.scss';
 
-// Plain line icons for the demo page, drawn for it: no brand marks.
+// Plain line icons on a 24px grid, drawn to the rules in docs/design-system.md: no brand marks.
+// Each is named for what it draws, not for what an app uses it for.
 const PATHS = {
   sun: (
     <>
@@ -37,7 +39,7 @@ const PATHS = {
       <path d="m15.5 8.5-2 5-5 2 2-5Z" />
     </>
   ),
-  form: (
+  input: (
     <>
       <rect x="3" y="6" width="18" height="12" rx="2" />
       <path d="M7 10v4" />
@@ -67,7 +69,7 @@ const PATHS = {
       <path d="M19 16c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5Z" />
     </>
   ),
-  hook: (
+  braces: (
     <>
       <path d="M8 3H7a2 2 0 0 0-2 2v4a3 3 0 0 1-2 3 3 3 0 0 1 2 3v4a2 2 0 0 0 2 2h1" />
       <path d="M16 3h1a2 2 0 0 1 2 2v4a3 3 0 0 0 2 3 3 3 0 0 0-2 3v4a2 2 0 0 1-2 2h-1" />
@@ -76,22 +78,30 @@ const PATHS = {
   type: <path d="M5 7V4h14v3M12 4v16M9 20h6" />,
 } satisfies Record<string, ReactNode>;
 
+/** The name of an icon in the set, such as `'bell'`. */
 export type IconName = keyof typeof PATHS;
 
-/** Every icon in the set, in the order they are drawn above. */
+/** Every icon in the set, in a stable order: for a picker, or a page that shows them all. */
 export const ICON_NAMES = Object.keys(PATHS) as IconName[];
 
-interface IconProps {
+export interface IconProps {
+  /** Which icon to draw. */
   name: IconName;
+  /** Its width and height in pixels. Size it to the text beside it: 16 for a button's label. */
   size?: number;
   className?: string;
 }
 
-/** A decorative icon: hidden from assistive technology, so the control around it needs a name. */
+/**
+ * A line icon in the colour of the text around it. It only decorates: it is hidden from screen
+ * readers, so the words beside it, or the `aria-label` of the control around it, give the name.
+ */
 export default function Icon({ name, size = 18, className }: IconProps) {
+  const classes = [styles.icon, className].filter(Boolean).join(' ');
+
   return (
     <svg
-      className={className}
+      className={classes}
       width={size}
       height={size}
       viewBox="0 0 24 24"

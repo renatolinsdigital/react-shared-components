@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import type { MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { Container, SideNav, ToastProvider } from 'rl-react-components';
+import { Container, Icon, SideNav, ToastProvider } from 'rl-react-components';
 import type { SideNavProps } from 'rl-react-components';
 import BrandMark from './components/BrandMark';
 import Hero from './components/Hero';
-import Icon from './components/Icon';
 import Overview from './components/Overview';
 import SiteFooter from './components/SiteFooter';
 import { DEMO_GROUPS, OVERVIEW_ID, SECTION_IDS } from './demos';

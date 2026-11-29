@@ -11,8 +11,9 @@ The habits they share (`variant` and `size`, `as`, `className`, how names are gi
 | Component                                | What it does                                                    |
 | ---------------------------------------- | --------------------------------------------------------------- |
 | [Text](../src/components/Text/README.md) | Text in the type roles, sizes, weights and tones of the system. |
+| [Icon](../src/components/Icon/README.md) | Line icons in the colour of the text around them.               |
 
-How the system draws and places icons, which it leaves to the app, is under
+How the system draws, sizes and places icons, `Icon`'s and an app's own, is under
 [Iconography](design-system.md#iconography).
 
 ## Layout

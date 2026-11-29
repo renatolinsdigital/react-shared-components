@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
+import { Icon } from 'rl-react-components';
 import { repoFileUrl } from '../../site';
 import CodeBlock from '../CodeBlock';
-import Icon from '../Icon';
 import styles from './DemoSection.module.scss';
 
 /** What the page's registry gives each demo: where it sits and what it is called. */

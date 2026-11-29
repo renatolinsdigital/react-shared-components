@@ -65,7 +65,7 @@ override any of them in its own CSS.
 
 | Group          | Components and hooks                                 |
 | -------------- | ---------------------------------------------------- |
-| Text           | `Text`                                               |
+| Foundations    | `Text`, `Icon`                                       |
 | Layout         | `Container`, `Section`, `PageHero`, `PageTransition` |
 | Navigation     | `SideNav`                                            |
 | Forms          | `Button`, `TextInput`, `TextArea`, `Select`          |

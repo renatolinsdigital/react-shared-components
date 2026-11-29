@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
-import { SideNav } from 'rl-react-components';
+import { Icon, SideNav } from 'rl-react-components';
 import type { SideNavItem, SideNavProps } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
-import Icon from '../components/Icon';
 import demo from './demo.module.scss';
 
 const INTRODUCTION: SideNavItem = {

@@ -1,9 +1,8 @@
 import { useMemo } from 'react';
-import { Container, MATRIX_THEME_CONFIG, MatrixContainer } from 'rl-react-components';
+import { Container, Icon, MATRIX_THEME_CONFIG, MatrixContainer } from 'rl-react-components';
 import { AUTHOR, AUTHOR_URL, REPO_URL, VERSION, repoFileUrl } from '../../site';
 import { useDemoTheme } from '../../theme';
 import BrandMark from '../BrandMark';
-import Icon from '../Icon';
 import styles from './SiteFooter.module.scss';
 
 const LINKS = [

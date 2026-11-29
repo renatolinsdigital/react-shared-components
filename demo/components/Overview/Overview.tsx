@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
-import { Card, TagFilter } from 'rl-react-components';
+import { Card, Icon, TagFilter } from 'rl-react-components';
 import { COMPONENT_COUNT, DEMO_GROUPS, HOOK_COUNT, OVERVIEW_ID } from '../../demos';
-import Icon from '../Icon';
 import styles from './Overview.module.scss';
 
 const GROUP_TITLES = DEMO_GROUPS.map((demoGroup) => demoGroup.title);

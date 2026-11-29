@@ -6,6 +6,14 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Added
+
+- `Icon`, a set of 17 line icons drawn to the system's rules: a 24px grid, a 1.7 stroke in
+  `currentColor`, round ends, no fill. `<Icon name="bell" size={16} />` takes the colour of the
+  text around it, and is hidden from screen readers, since the words beside it give the name.
+  `ICON_NAMES` lists every name, and `IconName` is their type. They are the icons the demo page
+  drew for itself until now.
+
 ## [2.4.2] - 2026-11-29
 
 ### Changed

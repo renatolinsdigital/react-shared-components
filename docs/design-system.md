@@ -254,10 +254,11 @@ it looks.
 
 ## Iconography
 
-The library ships no icon set. An app picks its own, or draws one, and hands each icon to the
-components as a React element. That keeps the library neutral, and it lets every app's icons
-match its own brand. What the system sets is how icons are drawn, sized, coloured and named, so
-that any set fits beside the components.
+The library ships a small set of line icons, [`Icon`](../src/components/Icon/README.md), for
+common interface marks. No component picks an icon from it on its own: each takes its icon as a
+React element, so an app can pass an `Icon`, an icon of its own, or one from another set. What the
+system sets is how icons are drawn, sized, coloured and named, so that `Icon` and any other set
+drawn the same way sit side by side.
 
 ### How an icon is drawn
 
@@ -269,6 +270,9 @@ that any set fits beside the components.
 - **The colour of the text.** The stroke is `currentColor`, so an icon takes the colour of the
   words around it and follows them through the mode and every state: the current `SideNav` link
   turns its icon to the accent, and a link `Card`'s icon tile swaps its colours on hover.
+
+`Icon` draws every icon in its set this way. An icon of the app's own fits beside it when it
+starts from the same attributes:
 
 ```tsx
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7}
@@ -301,20 +305,21 @@ Set an icon and its words in an inline flex row, centred on each other, with a s
 
 ### Icons decorate; words name
 
-An icon never carries meaning alone. `Card` and `SideNav` hide the icons passed to their `icon`
-props from screen readers (`aria-hidden`) and take the name from words: a card's title, a link's
-label. `Button` renders its children as they are, so an icon inside one carries `aria-hidden`
-itself, and an icon-only `Button` needs a name of its own in `aria-label`. Colour alone
-says nothing either: a toast's variant colour and icon do not reach a screen reader, so its
-message has to say what happened.
+An icon never carries meaning alone. `Icon` is always hidden from screen readers
+(`aria-hidden`). `Card` and `SideNav` hide whatever icons are passed to their `icon` props too,
+and take the name from words: a card's title, a link's label. `Button` renders its children as
+they are, so an icon of the app's own inside one carries `aria-hidden` itself, and an icon-only
+`Button` needs a name of its own in `aria-label`. Colour alone says nothing either: a toast's
+variant colour and icon do not reach a screen reader, so its message has to say what happened.
 
 ### What the library draws itself
 
-Very little. `Card`'s link arrow is an SVG drawn to the rules above. The other marks are text
-characters, which take the colour and size of their text: the `×` of `Tag`'s remove button and of
-a toast's close button, the toast variants' `✓`, `✕`, `⚠` and `ℹ`, and the letters on
-`MarkdownEditor`'s toolbar (`B`, `I`, `H1`). The editor's link and image buttons are the
-exception: they use emoji (🔗 and 🖼), which keep their own colours whatever the mode.
+Besides the `Icon` set, very little. `Card`'s link arrow is an SVG drawn to the rules above. The
+other marks are text characters, which take the colour and size of their text: the `×` of
+`Tag`'s remove button and of a toast's close button, the toast variants' `✓`, `✕`, `⚠` and `ℹ`,
+and the letters on `MarkdownEditor`'s toolbar (`B`, `I`, `H1`). The editor's link and image
+buttons are the exception: they use emoji (🔗 and 🖼), which keep their own colours whatever the
+mode.
 
 ## Interaction states
 
@@ -381,7 +386,8 @@ Knowing where the system stops is part of using it well. The app decides:
 - the mode, the switch that changes it, and remembering the choice;
 - routing, passed in through `as`;
 - the pause control for long-running motion;
-- its icons, drawn to the rules under [Iconography](#iconography);
+- which icons go where, and any beyond the `Icon` set, drawn to the rules under
+  [Iconography](#iconography);
 - loading the three fonts.
 
 ## Extending the system
