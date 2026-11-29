@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-11-28
+
 ### Changed
 
 - `MATRIX_PRESETS` are named for the rain they draw, with the same values: `subtle` is now
