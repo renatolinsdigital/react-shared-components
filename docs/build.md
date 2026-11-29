@@ -26,8 +26,9 @@ Neither folder is committed: both are in `.gitignore`.
 2. **`tsc -p tsconfig.build.json`** writes the type declarations from `src/index.ts` into `dist/`.
 
 Only `dist/` ships (the `files` field in `package.json`), with the files npm always includes:
-`package.json`, `README.md` and `LICENSE`. The `docs/` folder and `.github/README.md` stay in the
-repo. npm runs the `prepare` script, which is `npm run build`, at two moments: on `npm publish`, so
+`package.json`, `README.md` and `LICENSE`. That `README.md` is `README.npm.md`, swapped in while
+npm packs (see [Publishing to npm](publishing.md#what-gets-published)). The `docs/` folder stays
+in the repo. npm runs the `prepare` script, which is `npm run build`, at two moments: on `npm publish`, so
 the package on npm holds a fresh build (see [Publishing to npm](publishing.md)), and on the app's
 machine when an app installs a tag from GitHub.
 

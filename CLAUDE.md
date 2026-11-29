@@ -3,14 +3,15 @@
 A React 19 component library and design system (TypeScript, SCSS modules) with a Vite demo page.
 It is published to npm as `rl-react-components` (the name `react-shared-components` there belongs
 to someone else), and that is the name apps and the demo import.
-There are two READMEs. `.github/README.md` is the one GitHub shows (it wins over the root one):
-the short map of the repo, each topic in a few lines, linking to its full explanation in `docs/`
+There are two READMEs. `README.md` is the one on GitHub: the short map of the repo, with the
+banner and the diagram, each topic in a few lines, linking to its full explanation in `docs/`
 (design system, getting started, components, theming, accessibility, demo, build, development,
-git). The root `README.md` ships in the package and is its page on npmjs.com: for the public, short
-and direct (install, usage, light mode, what is inside, links), with no diagrams, images, badges,
-versioning or release steps, and absolute links, since `docs/` does not ship. A change to how
-something works updates the page in `docs/` that explains it, and a README only when its summary
-or links change.
+git). `README.npm.md` is the package's page on npmjs.com: for the public, short and direct
+(install, usage, light mode, what is inside, links), with no diagrams, images, badges, versioning
+or release steps, and absolute links, since `docs/` does not ship. While npm packs,
+`scripts/npm-readme.mjs` (the `prepack` and `postpack` scripts) puts it in place of `README.md`.
+A change to how something works updates the page in `docs/` that explains it, and a README only
+when its summary or links change.
 
 ## Rules
 

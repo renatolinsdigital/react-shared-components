@@ -6,6 +6,12 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Changed
+
+- The repo's README, with the banner and the diagram, is back at the root, where GitHub shows it.
+  The package ships `README.npm.md` as its README instead, so the page on npmjs.com stays the
+  short guide for people using the library.
+
 ## [2.4.0] - 2026-11-28
 
 ### Added

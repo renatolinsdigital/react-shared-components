@@ -6,6 +6,9 @@ dist
 demo-dist
 *.tgz
 
+# the GitHub README, set aside while npm packs README.npm.md in its place
+.readme-github.md
+
 # secrets
 .env
 .env.*

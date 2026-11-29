@@ -41,9 +41,11 @@
     "type-check": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",
-    "format": "prettier --write \"{src,demo}/**/*.{ts,tsx,scss,json,md}\" \"docs/**/*.md\" \".github/*.md\" \"*.{ts,js,json,md}\"",
-    "format:check": "prettier --check \"{src,demo}/**/*.{ts,tsx,scss,json,md}\" \"docs/**/*.md\" \".github/*.md\" \"*.{ts,js,json,md}\"",
+    "format": "prettier --write \"{src,demo}/**/*.{ts,tsx,scss,json,md}\" \"docs/**/*.md\" \"*.{ts,js,json,md}\"",
+    "format:check": "prettier --check \"{src,demo}/**/*.{ts,tsx,scss,json,md}\" \"docs/**/*.md\" \"*.{ts,js,json,md}\"",
     "prepare": "npm run build",
+    "prepack": "node scripts/npm-readme.mjs in",
+    "postpack": "node scripts/npm-readme.mjs out",
     "prepublishOnly": "npm run lint && npm run type-check && npm test"
   },
   "publishConfig": {

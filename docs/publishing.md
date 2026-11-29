@@ -37,16 +37,26 @@ The name lives in `name` in `package.json`. The demo imports by it too, through 
 npm packs what `files` in `package.json` lists, `dist/`, plus the files it always includes:
 `package.json`, `README.md` and `LICENSE`. That README is the package's page on npmjs.com, so it
 is written for the public: how to install and use the library, with nothing about developing or
-releasing it. The map of the repo, with the release steps, is `.github/README.md`, which GitHub
-shows instead and which never ships.
+releasing it. It is not the repo's `README.md`, the map with the banner, the diagram and the
+release steps, which GitHub shows. It is `README.npm.md`, swapped in while npm packs:
 
-Three settings in `package.json` run on every publish:
+1. `prepack` runs `scripts/npm-readme.mjs in`: `README.md` is set aside as `.readme-github.md`,
+   and `README.npm.md` becomes `README.md`.
+2. npm builds `dist/` and packs the tarball, with the npm README in it.
+3. `postpack` runs `scripts/npm-readme.mjs out`, which puts both files back.
 
-| Setting          | What it does                                                                                                            |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `prepublishOnly` | Runs `lint`, `type-check` and `test` first. A failure stops the publish.                                                |
-| `prepare`        | Runs `npm run build`, so `dist/` is built fresh from the commit being published, never left over from an earlier build. |
-| `publishConfig`  | Sends the package to the public registry (`registry.npmjs.org`) as public, whatever registry the machine defaults to.   |
+The files are moved rather than copied because npm packs every root file whose name starts with
+README: with both in place, the tarball would hold both. A tag installed from GitHub runs only
+`prepare`, so it arrives with the repo's README instead, which is harmless.
+
+These settings in `package.json` run on every publish:
+
+| Setting               | What it does                                                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `prepublishOnly`      | Runs `lint`, `type-check` and `test` first. A failure stops the publish.                                                |
+| `prepack`, `postpack` | Swap the npm README in for packing, and back, as above.                                                                 |
+| `prepare`             | Runs `npm run build`, so `dist/` is built fresh from the commit being published, never left over from an earlier build. |
+| `publishConfig`       | Sends the package to the public registry (`registry.npmjs.org`) as public, whatever registry the machine defaults to.   |
 
 `dist/` is not in git. The package on npm is the only place an app gets it already built.
 
@@ -123,7 +133,8 @@ npm publish
 - The dry run prints the name, the version and every file. Check the version is the new one and
   the list holds `dist/index.js`, `dist/index.d.ts`, `dist/styles.css`, the `.d.ts` files under
   `dist/components/` and `dist/hooks/`, `LICENSE`, `README.md` and `package.json`, and nothing
-  else: no `src/`, no `demo/`, no tests.
+  else: no `src/`, no `demo/`, no tests. `README.md` should be about 3 kB, the npm one: the
+  repo's README is more than twice that.
 - `npm publish` asks for the two-factor code, or opens the browser to confirm. Pass the code
   directly with `npm publish --otp 123456` if you prefer.
 
@@ -172,6 +183,7 @@ Apps try it with `npm install rl-react-components@next`, or by its exact version
 | A published version is broken                                      | Do not unpublish it: apps may already have it in their lockfiles. Release the next patch, then mark the broken one: `npm deprecate rl-react-components@2.3.0 "Broken, use 2.3.1"`. Every install of it then shows that message. |
 | A version was published from the wrong commit                      | The same: release the next patch from the right commit, deprecate the wrong one, and say which version to skip in the changelog.                                                                                                |
 | A version holds something that should not be public                | Such as notes meant for the repo in its README. Within 72 hours, publish the next version first, then `npm unpublish rl-react-components@<version>`. Note it in the changelog. After 72 hours, deprecate it instead.            |
+| After a failed pack, `README.md` holds the npm text                | The pack stopped after `prepack`, so `postpack` never ran: `README.npm.md` is missing and `.readme-github.md` is there. Run `node scripts/npm-readme.mjs out` to put both back. The next pack also does that first.             |
 
 npm allows an unpublish only within 72 hours, and only while no other package depends on the
 version. Even then its number can never be used again, so deprecating and moving on is the usual

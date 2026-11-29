@@ -69,9 +69,9 @@ needs. Update `engines` in `package.json` to match: raising it is a major releas
 - Release when `## [Unreleased]` in `CHANGELOG.md` holds something apps should get: a fix someone
   is waiting for, or a finished feature. Several changes can wait there and ship together.
 - A change no app can notice never needs a release: the demo, the tests, tooling, and the docs
-  that stay in the repo (this file, `CLAUDE.md`, `docs/`, `.github/README.md`, the component
-  READMEs). The root `README.md` ships inside the package as its npm page, but a change to it
-  alone can still wait for the next release.
+  that stay in the repo (this file, `CLAUDE.md`, `docs/`, `README.md`, the component READMEs).
+  `README.npm.md` ships inside the package as its npm page, but a change to it alone can still
+  wait for the next release.
 - Release only from `master`, with nothing uncommitted.
 
 ## When to tag
@@ -129,7 +129,9 @@ Tags are annotated (`git tag -a`), so each one records who made it and when.
    ```
 
    The list should show the new version and hold `dist/` (`index.js`, `styles.css` and the
-   `.d.ts` files), `LICENSE`, `README.md` and `package.json`.
+   `.d.ts` files), `LICENSE`, `README.md` and `package.json`. That `README.md` is the npm one,
+   about 3 kB, swapped in from `README.npm.md` while npm packs (see
+   [docs/publishing.md](docs/publishing.md#what-gets-published)).
 
 6. **Commit, tag and push**, `master` first. The release commit holds only the version: any
    other change is committed before it, with a message of its own (see
