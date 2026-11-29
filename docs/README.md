@@ -1,6 +1,6 @@
 # Documentation
 
-The [README](../README.md) is the short map. These pages are the full explanations.
+The [README](../.github/README.md) is the short map. These pages are the full explanations.
 
 | Page                                  | What it covers                                                                                                                         |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |

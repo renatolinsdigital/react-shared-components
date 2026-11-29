@@ -13,6 +13,12 @@ a fix is a patch.
   menu that scrolls on its own: the menu finds it, and never scrolls the page. The demo page's
   sidebar uses it in place of code of its own.
 
+### Changed
+
+- The README in the package, which is its page on npmjs.com, is now a short guide for people
+  using the library: install, usage, light mode, what is inside, and links. The map of the repo,
+  with the release steps, moved to `.github/README.md`, which GitHub shows instead.
+
 ## [2.3.1] - 2026-11-28
 
 ### Changed

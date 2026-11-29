@@ -54,8 +54,10 @@ demo/
   sections/            one demo per component and hook
   components/          the page's own parts: Hero, Overview, DemoSection, CodeBlock and more
   public/              copied into the build as is (the favicon)
-docs/                  the guides the README links to
-print/                 the banner at the top of the README
+docs/                  the guides the GitHub README links to
+print/                 the banner at the top of the GitHub README
+.github/README.md      the README GitHub shows: the map of the repo
+README.md              the README that ships in the package: its page on npmjs.com
 vite.config.ts         the library, demo and test builds
 vercel.json            how Vercel builds and serves the demo
 ```
@@ -72,16 +74,20 @@ rewrite aliases.
 3. A test beside it, `Name.test.tsx`, finding elements by role and label.
 4. A demo in `demo/sections/<Name>Demo.tsx`, listed in `demo/demos.ts` with a one-line summary
    for its overview card.
-5. A row in [components.md](components.md), its name in the list in the README, and a line in
-   `CHANGELOG.md`.
+5. A row in [components.md](components.md), its name in the lists of both READMEs
+   (`.github/README.md` and the npm one, `README.md`), and a line in `CHANGELOG.md`.
 
 Before writing its styles, read [Extending the system](design-system.md#extending-the-system):
 the tokens to use, the shape to pick, the states to give it.
 
 ## Writing the docs
 
-- The README is the short map. The full explanations live in `docs/`, and each component's
-  details in its own README.
+- The GitHub README (`.github/README.md`, which GitHub shows ahead of the root one) is the short
+  map. The full explanations live in `docs/`, and each component's details in its own README.
+- The root `README.md` is the package's page on npmjs.com, written for people installing the
+  library: install, usage, light mode, what is inside, and links. No diagrams, images or badges,
+  nothing about versions or releasing, and links in full (`https://github.com/...`), since
+  `docs/` does not ship in the package.
 - A change to a component's props or behaviour updates its README in the same commit. A README
   never claims what the code does not do.
 - Nothing a person reads uses em dashes or en dashes: use a colon, a comma, brackets, or two

@@ -69,8 +69,9 @@ needs. Update `engines` in `package.json` to match: raising it is a major releas
 - Release when `## [Unreleased]` in `CHANGELOG.md` holds something apps should get: a fix someone
   is waiting for, or a finished feature. Several changes can wait there and ship together.
 - A change no app can notice never needs a release: the demo, the tests, tooling, and the docs
-  that stay in the repo (this file, `CLAUDE.md`, `docs/`, the component READMEs). `README.md`
-  ships inside the package, but a README-only change can still wait for the next release.
+  that stay in the repo (this file, `CLAUDE.md`, `docs/`, `.github/README.md`, the component
+  READMEs). The root `README.md` ships inside the package as its npm page, but a change to it
+  alone can still wait for the next release.
 - Release only from `master`, with nothing uncommitted.
 
 ## When to tag

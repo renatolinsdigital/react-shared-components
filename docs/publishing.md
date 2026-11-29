@@ -35,7 +35,10 @@ The name lives in `name` in `package.json`. The demo imports by it too, through 
 ## What gets published
 
 npm packs what `files` in `package.json` lists, `dist/`, plus the files it always includes:
-`package.json`, `README.md` and `LICENSE`. The README is the package's page on npmjs.com.
+`package.json`, `README.md` and `LICENSE`. That README is the package's page on npmjs.com, so it
+is written for the public: how to install and use the library, with nothing about developing or
+releasing it. The map of the repo, with the release steps, is `.github/README.md`, which GitHub
+shows instead and which never ships.
 
 Three settings in `package.json` run on every publish:
 
@@ -168,7 +171,10 @@ Apps try it with `npm install rl-react-components@next`, or by its exact version
 | A check in `prepublishOnly` fails                                  | Nothing was published. If the tag is not pushed yet, fix the commit and tag again. If it is, leave the tag alone, fix the problem on `master` and release the next patch.                                                       |
 | A published version is broken                                      | Do not unpublish it: apps may already have it in their lockfiles. Release the next patch, then mark the broken one: `npm deprecate rl-react-components@2.3.0 "Broken, use 2.3.1"`. Every install of it then shows that message. |
 | A version was published from the wrong commit                      | The same: release the next patch from the right commit, deprecate the wrong one, and say which version to skip in the changelog.                                                                                                |
+| A version holds something that should not be public                | Such as notes meant for the repo in its README. Within 72 hours, publish the next version first, then `npm unpublish rl-react-components@<version>`. Note it in the changelog. After 72 hours, deprecate it instead.            |
 
 npm allows an unpublish only within 72 hours, and only while no other package depends on the
 version. Even then its number can never be used again, so deprecating and moving on is the usual
-fix.
+fix. Unpublish only what should not be out at all, and publish its replacement first: when the
+version `latest` points at is unpublished, `latest` falls back to whatever is left, which can be
+an older release or a placeholder. Its git tag stays, since a pushed tag never moves.
