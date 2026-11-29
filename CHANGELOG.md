@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [2.4.2] - 2026-11-29
+
 ### Changed
 
 - The package's homepage, the link on its npmjs.com page, is the live demo at
