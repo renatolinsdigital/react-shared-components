@@ -130,6 +130,9 @@ npm publish
 
 - `git describe --exact-match --tags` fails unless the current commit is a tagged one. Published
   code must be the tagged code, so stop and check out the tag if it fails.
+- `npm ci` reinstalls `node_modules` exactly as the lockfile says, since the publish builds
+  `dist/` with whatever is installed. It can be skipped when `npm ls` prints no errors: then
+  `node_modules` already matches. Stop `npm run dev` first, or on Windows it can fail with `EPERM`.
 - The dry run prints the name, the version and every file. Check the version is the new one and
   the list holds `dist/index.js`, `dist/index.d.ts`, `dist/styles.css`, the `.d.ts` files under
   `dist/components/` and `dist/hooks/`, `LICENSE`, `README.md` and `package.json`, and nothing
