@@ -5,6 +5,55 @@ import { describe, expect, it, vi } from 'vitest';
 import SideNav from './SideNav';
 import type { SideNavProps } from './SideNav';
 
+function rect(top: number, height: number): DOMRect {
+  return {
+    top,
+    height,
+    bottom: top + height,
+    left: 0,
+    right: 200,
+    width: 200,
+    x: 0,
+    y: top,
+    toJSON: () => ({}),
+  };
+}
+
+/**
+ * jsdom lays nothing out, so this gives an element the sizes a browser would: a scroll area
+ * `height` tall at `top` in the viewport, over `contentHeight` of content scrolled by `scrollTop`.
+ * Returns the mock that stands in for its `scrollTo`.
+ */
+function layOutScrollArea(
+  element: HTMLElement,
+  { top = 100, height = 300, contentHeight = 1000, scrollTop = 0 } = {},
+) {
+  const scrollTo = vi.fn();
+  element.style.overflowY = 'auto';
+  Object.defineProperties(element, {
+    clientHeight: { configurable: true, value: height },
+    scrollHeight: { configurable: true, value: contentHeight },
+    scrollTop: { configurable: true, writable: true, value: scrollTop },
+    scrollTo: { configurable: true, value: scrollTo },
+  });
+  vi.spyOn(element, 'getBoundingClientRect').mockReturnValue(rect(top, height));
+  return scrollTo;
+}
+
+/** The menu inside a column, as a sticky sidebar holds it. */
+function InColumn(props: Partial<SideNavProps>) {
+  return (
+    <div>
+      <SideNav label="Components" items={ITEMS} {...props} />
+    </div>
+  );
+}
+
+/** The column around the menu, which the tests lay out as a scroll area. */
+function getColumn() {
+  return screen.getByRole('navigation', { name: 'Components' }).parentElement as HTMLElement;
+}
+
 const ITEMS: SideNavProps['items'] = [
   { label: 'Overview', href: '#overview' },
   {
@@ -113,5 +162,83 @@ describe('SideNav', () => {
     expect(link).toHaveAttribute('href', '/docs#button');
     expect(link).toHaveAttribute('data-router-link');
     expect(link).toHaveAttribute('aria-current', 'page');
+  });
+
+  describe('keepActiveInView', () => {
+    it('scrolls the column down until a current link below its view shows, with a margin', () => {
+      const { rerender } = render(<InColumn keepActiveInView />);
+      const scrollTo = layOutScrollArea(getColumn());
+      // 400px into the column's content, past the 300px in view
+      vi.spyOn(
+        screen.getByRole('link', { name: 'Button' }),
+        'getBoundingClientRect',
+      ).mockReturnValue(rect(500, 30));
+
+      rerender(<InColumn keepActiveInView activeHref="#button" />);
+
+      // The link's bottom (430) plus the 24px margin, at the bottom of the 300px view
+      expect(scrollTo).toHaveBeenCalledWith({ top: 154 });
+    });
+
+    it('scrolls the column up until a current link above its view shows, with a margin', () => {
+      const { rerender } = render(<InColumn keepActiveInView />);
+      const scrollTo = layOutScrollArea(getColumn(), { scrollTop: 400 });
+      // 200px into the column's content, above the part in view (400 to 700)
+      vi.spyOn(
+        screen.getByRole('link', { name: 'Overview' }),
+        'getBoundingClientRect',
+      ).mockReturnValue(rect(-100, 30));
+
+      rerender(<InColumn keepActiveInView activeHref="#overview" />);
+
+      expect(scrollTo).toHaveBeenCalledWith({ top: 176 });
+    });
+
+    it('leaves the column where it is while the current link shows', () => {
+      const { rerender } = render(<InColumn keepActiveInView />);
+      const scrollTo = layOutScrollArea(getColumn());
+      vi.spyOn(
+        screen.getByRole('link', { name: 'Container' }),
+        'getBoundingClientRect',
+      ).mockReturnValue(rect(150, 30));
+
+      rerender(<InColumn keepActiveInView activeHref="#container" />);
+
+      expect(scrollTo).not.toHaveBeenCalled();
+    });
+
+    it('scrolls nothing unless asked to', () => {
+      const { rerender } = render(<InColumn />);
+      const scrollTo = layOutScrollArea(getColumn());
+      vi.spyOn(
+        screen.getByRole('link', { name: 'Button' }),
+        'getBoundingClientRect',
+      ).mockReturnValue(rect(500, 30));
+
+      rerender(<InColumn activeHref="#button" />);
+
+      expect(scrollTo).not.toHaveBeenCalled();
+    });
+
+    it('never scrolls the page, even when nothing closer scrolls', () => {
+      const { body } = document;
+      const { rerender } = render(<InColumn keepActiveInView />);
+      const scrollPage = layOutScrollArea(body, { top: 0 });
+      vi.spyOn(
+        screen.getByRole('link', { name: 'Button' }),
+        'getBoundingClientRect',
+      ).mockReturnValue(rect(500, 30));
+
+      try {
+        rerender(<InColumn keepActiveInView activeHref="#button" />);
+        expect(scrollPage).not.toHaveBeenCalled();
+      } finally {
+        vi.mocked(body.getBoundingClientRect).mockRestore();
+        body.removeAttribute('style');
+        for (const property of ['clientHeight', 'scrollHeight', 'scrollTop', 'scrollTo']) {
+          Reflect.deleteProperty(body, property);
+        }
+      }
+    });
   });
 });

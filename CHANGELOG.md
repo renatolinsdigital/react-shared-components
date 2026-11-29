@@ -6,6 +6,13 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Added
+
+- `keepActiveInView` on `SideNav`. As `activeHref` changes, the menu scrolls the column that holds
+  it just enough to keep the current link in view. The column is the nearest element around the
+  menu that scrolls on its own: the menu finds it, and never scrolls the page. The demo page's
+  sidebar uses it in place of code of its own.
+
 ## [2.3.1] - 2026-11-28
 
 ### Changed

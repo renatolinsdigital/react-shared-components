@@ -144,7 +144,8 @@
 }
 
 // The column that holds the SideNav: sticky, scrolling on its own, and hidden on small screens,
-// where the overview cards take its place. The menu inside fills it.
+// where the overview cards take its place. The menu inside fills it, and with keepActiveInView
+// scrolls it to keep the current link in view.
 .sidebar {
   display: none;
 

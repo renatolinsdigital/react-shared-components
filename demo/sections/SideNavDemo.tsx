@@ -47,9 +47,10 @@ const CODE = `const items = [
   },
 ];
 
-// The menu fills its column: the column decides the width, the scrolling and the stickiness
+// The menu fills its column: the column decides the width, the scrolling and the stickiness.
+// keepActiveInView scrolls that column, never the page, to keep the current link shown.
 <div className="sidebar">
-  <SideNav label="Documentation" items={items} activeHref={pathname} />
+  <SideNav label="Documentation" items={items} activeHref={pathname} keepActiveInView />
 </div>`;
 
 export default function SideNavDemo(heading: DemoHeading) {
@@ -59,7 +60,7 @@ export default function SideNavDemo(heading: DemoHeading) {
   return (
     <DemoSection
       {...heading}
-      description="A vertical menu of links, loose or in titled groups, with an icon wherever one is given. It has no width, position or spacing of its own: it fills whatever holds it. The sidebar of this page is one."
+      description="A vertical menu of links, loose or in titled groups, with an icon wherever one is given. It has no width, position or spacing of its own: it fills whatever holds it. The sidebar of this page is one, and with keepActiveInView it scrolls to keep the current section's link in view."
       code={CODE}
     >
       <div className={demo.stack}>

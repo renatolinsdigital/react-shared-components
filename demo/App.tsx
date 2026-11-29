@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { Container, SideNav, ToastProvider } from 'rl-react-components';
@@ -73,26 +73,6 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
   const activeId = useActiveSection(SECTION_IDS);
-  const sidebarRef = useRef<HTMLDivElement>(null);
-
-  // Keeps the highlighted link inside the sidebar's own scroll area. It scrolls the sidebar alone:
-  // scrollIntoView would also stop the page's smooth scroll to the section. The link's place is
-  // measured from the sidebar's top, whatever the menu's markup between the two.
-  useEffect(() => {
-    const sidebar = sidebarRef.current;
-    const activeLink = sidebar?.querySelector<HTMLElement>('[aria-current]');
-    if (!sidebar || !activeLink) return;
-
-    const margin = 24;
-    const linkBounds = activeLink.getBoundingClientRect();
-    const linkTop = linkBounds.top - sidebar.getBoundingClientRect().top + sidebar.scrollTop;
-    const linkBottom = linkTop + linkBounds.height;
-    if (linkTop - margin < sidebar.scrollTop) {
-      sidebar.scrollTo({ top: linkTop - margin });
-    } else if (linkBottom + margin > sidebar.scrollTop + sidebar.clientHeight) {
-      sidebar.scrollTo({ top: linkBottom + margin - sidebar.clientHeight });
-    }
-  }, [activeId]);
 
   const toggleTheme = (event: MouseEvent<HTMLButtonElement>) =>
     switchTheme(nextTheme, setTheme, event.currentTarget);
@@ -134,12 +114,13 @@ export default function App() {
           <Hero />
 
           <div className={styles.layout}>
-            <div ref={sidebarRef} className={styles.sidebar}>
+            <div className={styles.sidebar}>
               <SideNav
                 label="Components and hooks"
                 items={NAV_ITEMS}
                 activeHref={activeId ? `#${activeId}` : null}
                 ariaCurrent="location"
+                keepActiveInView
               />
             </div>
 

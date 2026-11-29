@@ -30,8 +30,14 @@ const items: SideNavProps['items'] = [
   <SideNav label="Documentation" items={items} activeHref={pathname} />
 </aside>
 
-// Links to sections of one page
-<SideNav label="On this page" items={sections} activeHref={`#${activeId}`} ariaCurrent="location" />
+// Links to sections of one page, in a sidebar that scrolls on its own
+<SideNav
+  label="On this page"
+  items={sections}
+  activeHref={`#${activeId}`}
+  ariaCurrent="location"
+  keepActiveInView
+/>
 
 // Through a router's link component
 <SideNav label="Documentation" items={items} activeHref={pathname} as={RouterLink} />
@@ -39,15 +45,16 @@ const items: SideNavProps['items'] = [
 
 ## Props
 
-| Prop          | Type                              | Default  | Description                                             |
-| ------------- | --------------------------------- | -------- | ------------------------------------------------------- |
-| `label`       | `string`                          | required | Names the navigation landmark for screen readers.       |
-| `items`       | `(SideNavItem \| SideNavGroup)[]` | required | Links and groups of links, in order.                    |
-| `activeHref`  | `string \| null`                  | none     | The `href` of the link to highlight.                    |
-| `ariaCurrent` | `'page' \| 'location'`            | `'page'` | What the highlighted link's `aria-current` says.        |
-| `as`          | `ElementType`                     | `'a'`    | The link element or component, such as a router's link. |
-| `onItemClick` | `(item, event) => void`           | none     | Called when a link is clicked, before it navigates.     |
-| `className`   | `string`                          | none     | Added to the `<nav>` after the internal class.          |
+| Prop               | Type                              | Default  | Description                                                            |
+| ------------------ | --------------------------------- | -------- | ---------------------------------------------------------------------- |
+| `label`            | `string`                          | required | Names the navigation landmark for screen readers.                      |
+| `items`            | `(SideNavItem \| SideNavGroup)[]` | required | Links and groups of links, in order.                                   |
+| `activeHref`       | `string \| null`                  | none     | The `href` of the link to highlight.                                   |
+| `ariaCurrent`      | `'page' \| 'location'`            | `'page'` | What the highlighted link's `aria-current` says.                       |
+| `keepActiveInView` | `boolean`                         | `false`  | Scrolls the column around the menu to keep the highlighted link shown. |
+| `as`               | `ElementType`                     | `'a'`    | The link element or component, such as a router's link.                |
+| `onItemClick`      | `(item, event) => void`           | none     | Called when a link is clicked, before it navigates.                    |
+| `className`        | `string`                          | none     | Added to the `<nav>` after the internal class.                         |
 
 ### Items and groups
 
@@ -78,6 +85,20 @@ section in view. To highlight a parent for its child pages, such as `/docs/guide
 `ariaCurrent` picks the word: `'page'` for links to pages, `'location'` for links to sections of
 one page, as on the demo page.
 
+### Keeping it in view
+
+In a long menu, the current link can sit below the part of the sidebar on screen, such as when the
+reader scrolls far down a page of sections. With `keepActiveInView`, each time `activeHref`
+changes (and when the menu mounts), the menu scrolls the column that holds it just enough to show
+the current link, with 24px to spare above or below it.
+
+- The column is the nearest element around the menu that scrolls on its own: `overflow-y` set to
+  `auto` or `scroll`, with more content than fits. The menu finds it, so the app passes no ref.
+- It never scrolls the page. `scrollIntoView` would, and would cut short the smooth scroll to a
+  section that a click on a link starts. Without a column that scrolls on its own, such as on a
+  small screen where the sidebar is hidden, nothing moves.
+- It is off by default, since it moves the column while the reader may be scrolling it.
+
 ## Links and routers
 
 Each link renders an `<a>`. To navigate through a router instead of loading a new page, pass the
@@ -94,9 +115,8 @@ drawer that holds the menu, or call `event.preventDefault()` to handle the navig
 - For a sidebar that stays in place while the page scrolls, make the element around the menu
   sticky with a fixed height and `overflow-y: auto`, and give it the padding.
 - Long labels wrap inside the column rather than overflowing it.
-- The menu does not scroll its container to keep the current link in view, since it does not know
-  which element scrolls. The current link carries `aria-current`, so the app can find it with
-  `querySelector('[aria-current]')` and scroll its own container.
+- In such a column, `keepActiveInView` keeps the current link in view (see
+  [Keeping it in view](#keeping-it-in-view)).
 
 ## Accessibility
 

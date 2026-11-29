@@ -1,7 +1,10 @@
 'use client';
 
-import React, { useId } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import styles from './SideNav.module.scss';
+
+/** The space kept between the current link and the edge of the column that scrolls it. */
+const IN_VIEW_MARGIN = 24;
 
 export interface SideNavItem {
   /** The link's text. */
@@ -32,6 +35,11 @@ export interface SideNavProps {
    */
   ariaCurrent?: 'page' | 'location';
   /**
+   * Scrolls the nearest element around the menu that scrolls on its own, such as a sticky
+   * sidebar, so the current link stays in view as `activeHref` changes. It never scrolls the page.
+   */
+  keepActiveInView?: boolean;
+  /**
    * The link element or component. Default: 'a'. Pass a router's link component to navigate
    * without a page load: it receives `href`, `className`, `aria-current`, `onClick` and children.
    */
@@ -45,17 +53,61 @@ function isGroup(entry: SideNavItem | SideNavGroup): entry is SideNavGroup {
   return 'items' in entry;
 }
 
+/**
+ * The nearest element around `node` that scrolls on its own, or null when none does. The page
+ * itself does not count: scrolling it would cut short the reader's own scroll, such as the
+ * smooth scroll to a section that a menu link starts.
+ */
+function findScrollingColumn(node: HTMLElement): HTMLElement | null {
+  const { body, documentElement } = node.ownerDocument;
+  for (let element = node.parentElement; element; element = element.parentElement) {
+    if (element === body || element === documentElement) return null;
+    const { overflowY } = getComputedStyle(element);
+    const scrolls = overflowY === 'auto' || overflowY === 'scroll' || overflowY === 'overlay';
+    if (scrolls && element.scrollHeight > element.clientHeight) return element;
+  }
+  return null;
+}
+
+/** Scrolls `column` the least it takes to show `link`, with a margin above or below it. */
+function scrollIntoColumn(link: HTMLElement, column: HTMLElement) {
+  const linkBounds = link.getBoundingClientRect();
+  // Where the link sits in the column's content, measured from the top of its scroll area
+  const columnTop = column.getBoundingClientRect().top + column.clientTop;
+  const linkTop = linkBounds.top - columnTop + column.scrollTop;
+  const linkBottom = linkTop + linkBounds.height;
+
+  if (linkTop - IN_VIEW_MARGIN < column.scrollTop) {
+    column.scrollTo({ top: linkTop - IN_VIEW_MARGIN });
+  } else if (linkBottom + IN_VIEW_MARGIN > column.scrollTop + column.clientHeight) {
+    column.scrollTo({ top: linkBottom + IN_VIEW_MARGIN - column.clientHeight });
+  }
+}
+
 /** A vertical menu of links, loose or in titled groups, each with an optional icon. */
 export default function SideNav({
   label,
   items,
   activeHref,
   ariaCurrent = 'page',
+  keepActiveInView = false,
   as: Link = 'a',
   onItemClick,
   className,
 }: SideNavProps) {
   const idPrefix = useId();
+  const navRef = useRef<HTMLElement>(null);
+
+  // Scrolls the column alone, not with scrollIntoView: that would also scroll the page, and stop
+  // a smooth scroll the page is in the middle of.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!keepActiveInView || !nav) return;
+
+    const activeLink = nav.querySelector<HTMLElement>('[aria-current]');
+    const column = findScrollingColumn(nav);
+    if (activeLink && column) scrollIntoColumn(activeLink, column);
+  }, [activeHref, keepActiveInView]);
 
   const renderItem = (item: SideNavItem) => {
     const active = item.href === activeHref;
@@ -83,7 +135,11 @@ export default function SideNav({
   };
 
   return (
-    <nav className={[styles.sideNav, className].filter(Boolean).join(' ')} aria-label={label}>
+    <nav
+      ref={navRef}
+      className={[styles.sideNav, className].filter(Boolean).join(' ')}
+      aria-label={label}
+    >
       <ul className={styles.list}>
         {items.map((entry, index) => {
           if (!isGroup(entry)) return renderItem(entry);
