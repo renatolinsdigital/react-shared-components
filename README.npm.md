@@ -4,6 +4,8 @@ React 19 components and hooks built on one design system: layout, navigation, fo
 cards, Markdown, toasts and canvas effects. Dark and light modes, TypeScript types, and no text of
 their own: every word a visitor reads comes in as a prop, in any language.
 
+See every one working, in both modes, on the [demo page](https://react-shared-components.vercel.app).
+
 ## Install
 
 ```bash

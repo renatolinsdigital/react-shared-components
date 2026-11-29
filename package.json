@@ -87,7 +87,7 @@
   },
   "license": "MIT",
   "author": "Renato Lins",
-  "homepage": "https://github.com/renatolinsdigital/react-shared-components#readme",
+  "homepage": "https://react-shared-components.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/renatolinsdigital/react-shared-components.git"

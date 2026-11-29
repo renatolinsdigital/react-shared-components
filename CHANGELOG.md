@@ -6,6 +6,12 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Changed
+
+- The package's homepage, the link on its npmjs.com page, is the live demo at
+  https://react-shared-components.vercel.app instead of the GitHub README. The npm README links
+  to the demo too.
+
 ## [2.4.1] - 2026-11-29
 
 The first 2.4 release on npm, with everything in 2.4.0.

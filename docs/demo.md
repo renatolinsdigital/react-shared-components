@@ -2,7 +2,9 @@
 
 The `demo/` folder is a one-page site that shows every component and hook working, built from the
 library itself. It is the system's living reference: what a component looks like in both modes,
-and how to use it.
+and how to use it. It is deployed at
+[react-shared-components.vercel.app](https://react-shared-components.vercel.app), which is also
+the package's homepage on npm (`homepage` in `package.json`).
 
 ## Contents
 

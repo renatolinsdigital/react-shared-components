@@ -3,7 +3,8 @@
 A small design system for React 19: components and hooks for building a site and its admin
 screens, all drawn from one set of colour tokens, scales and rules. They know nothing about the
 app around them, have a dark and a light mode, take every visible word as a prop, and ship with
-TypeScript types.
+TypeScript types. See every one working, in both modes, on the
+[demo page](https://react-shared-components.vercel.app).
 
 [![npm](https://img.shields.io/npm/v/rl-react-components)](https://www.npmjs.com/package/rl-react-components)
 ![React 19](https://img.shields.io/badge/React-19-informational)
