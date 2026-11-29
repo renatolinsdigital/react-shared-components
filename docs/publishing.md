@@ -8,6 +8,7 @@ tag), and sends you here once the tag is pushed.
 
 - [The name](#the-name)
 - [What gets published](#what-gets-published)
+  - [The .tgz file](#the-tgz-file)
 - [Setting up, once](#setting-up-once)
 - [Publishing a release](#publishing-a-release)
 - [Checking it](#checking-it)
@@ -45,6 +46,36 @@ Three settings in `package.json` run on every publish:
 | `publishConfig`  | Sends the package to the public registry (`registry.npmjs.org`) as public, whatever registry the machine defaults to.   |
 
 `dist/` is not in git. The package on npm is the only place an app gets it already built.
+
+### The .tgz file
+
+A `.tgz` is a tarball: a folder packed into one file with `tar` and compressed with gzip, much like
+a `.zip`. It is the form an npm package travels in. `npm pack` makes one from this repo,
+`rl-react-components-<version>.tgz`, with every file inside a top folder named `package/`.
+
+npm does three things with it:
+
+- **`npm publish`** builds the same tarball and uploads it to the registry, with the details in
+  `package.json` (name, version, dependencies) as its listing. That file is the release on npm,
+  and it never changes afterwards.
+- **`npm install rl-react-components`** downloads the tarball, checks it against the hash the
+  registry gives (the lockfile records it as `integrity`), and unpacks its `package/` folder into
+  `node_modules/rl-react-components/`.
+- **`npm install ./rl-react-components-<version>.tgz`** does the same from a file on disk, with no
+  registry involved. That is how an app installs a packed copy kept in its own repo (see
+  [Getting started](getting-started.md#installing-a-packed-file)).
+
+So the tarball is exactly what an app gets. To look at it before publishing:
+
+```bash
+npm pack                                     # builds, then writes rl-react-components-<version>.tgz
+tar -tzf rl-react-components-<version>.tgz   # lists the files inside
+```
+
+`npm publish` packs its own tarball from the folder, so it needs no `.tgz` lying around. A tarball
+can be published directly (`npm publish rl-react-components-<version>.tgz`), but npm then runs
+none of the scripts, so the checks in `prepublishOnly` are skipped: publish from the folder. Git
+ignores `.tgz` files.
 
 ## Setting up, once
 
