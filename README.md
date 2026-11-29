@@ -10,7 +10,7 @@ TypeScript types.
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-informational)
 ![License: MIT](https://img.shields.io/badge/license-MIT-success)
 
-![Demo Print](./print/repo-banner.png)
+![Repository Banner](./banner/banner.png)
 
 - **One design system.** Shared tokens, shapes, type roles and interaction states, so screens
   built from the components match. [The design system](docs/design-system.md)
