@@ -17,4 +17,23 @@ describe('Select', () => {
     expect(select).toHaveDisplayValue('Select...');
     expect(screen.getByRole('option', { name: 'Admin' })).toBeInTheDocument();
   });
+
+  it("reads its hint with the field, after the caller's own description", () => {
+    render(
+      <>
+        <p id="note">Required</p>
+        <Select
+          label="Role"
+          placeholder="Select..."
+          options={[]}
+          hint="Admins can sign in"
+          aria-describedby="note"
+        />
+      </>,
+    );
+
+    expect(screen.getByLabelText('Role')).toHaveAccessibleDescription(
+      'Required Admins can sign in',
+    );
+  });
 });

@@ -14,6 +14,8 @@ a fix is a patch.
 - `--container-max-width`, the app's page width. A `Container` with no `size`, the one inside
   `PageHero` included, is that wide, and 1280px as before where the variable is not set. A
   `Container` with a `size` keeps its breakpoint's width.
+- `hint` on `TextInput`, `TextArea` and `Select`: a line under the field that screen readers
+  read with it. A description of the caller's own is kept and read first.
 
 ## [2.6.0] - 2026-11-30
 

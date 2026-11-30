@@ -42,6 +42,33 @@ describe('TextInput', () => {
     );
   });
 
+  it('reads its hint with the field, which stays valid', () => {
+    render(<TextInput label="Password" type="password" hint="At least 15 characters" />);
+
+    const input = screen.getByLabelText('Password');
+    expect(screen.getByText('At least 15 characters')).toBeVisible();
+    expect(input).toHaveAccessibleDescription('At least 15 characters');
+    expect(input).toBeValid();
+  });
+
+  it("reads the caller's description, then the hint, then the error", () => {
+    render(
+      <>
+        <p id="cover-note">Shown on the card</p>
+        <TextInput
+          label="Cover"
+          aria-describedby="cover-note"
+          hint="A link to a JPEG"
+          error="Please enter a valid URL"
+        />
+      </>,
+    );
+
+    expect(screen.getByRole('textbox', { name: 'Cover' })).toHaveAccessibleDescription(
+      'Shown on the card A link to a JPEG Please enter a valid URL',
+    );
+  });
+
   it('is valid and undescribed without an error', () => {
     render(<TextInput label="Cover" />);
 

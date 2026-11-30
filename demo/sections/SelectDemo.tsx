@@ -12,6 +12,7 @@ const SERVICE_OPTIONS = [
 
 const CODE = `<Select
   label="Service"
+  hint="You can change it later"
   placeholder="Select a service..."
   options={[
     { value: 'website', label: 'Website' },
@@ -35,6 +36,7 @@ export default function SelectDemo(heading: DemoHeading) {
       <div className={demo.stack}>
         <Select
           label="Service"
+          hint="You can change it later"
           placeholder="Select a service..."
           options={SERVICE_OPTIONS}
           value={service}

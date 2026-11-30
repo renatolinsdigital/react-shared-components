@@ -6,6 +6,8 @@ import demo from './demo.module.scss';
 
 const CODE = `<TextInput label="Name" placeholder="Ada Lovelace" />
 
+<TextInput label="Password" type="password" hint="At least 15 characters" />
+
 <TextInput
   label="Email"
   type="email"
@@ -25,11 +27,12 @@ export default function TextInputDemo(heading: DemoHeading) {
   return (
     <DemoSection
       {...heading}
-      description="A labelled input with an optional error line. The label is tied to the input, so screen readers announce it. Leave the email field to see the error."
+      description="A labelled input with an optional hint and error line. The label and both lines are tied to the input, so screen readers announce them. Leave the email field to see the error."
       code={CODE}
     >
       <div className={demo.grid}>
         <TextInput label="Name" placeholder="Ada Lovelace" />
+        <TextInput label="Password" type="password" hint="At least 15 characters" />
         <TextInput
           label="Email"
           type="email"

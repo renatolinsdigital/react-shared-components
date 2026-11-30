@@ -5,11 +5,22 @@ import styles from './TextArea.module.scss';
 
 export interface TextAreaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
+  /** A line under the text area that describes it. */
+  hint?: string;
 }
 
-export default function TextArea({ label, className, id, ...props }: TextAreaProps) {
+export default function TextArea({
+  label,
+  hint,
+  className,
+  id,
+  'aria-describedby': ariaDescribedBy,
+  ...props
+}: TextAreaProps) {
   const generatedId = useId();
   const textareaId = id ?? generatedId;
+  const hintId = `${textareaId}-hint`;
+  const describedBy = [ariaDescribedBy, hint && hintId].filter(Boolean).join(' ') || undefined;
 
   return (
     <div className={`${styles.wrapper} ${className || ''}`}>
@@ -18,7 +29,17 @@ export default function TextArea({ label, className, id, ...props }: TextAreaPro
           {label}
         </label>
       )}
-      <textarea id={textareaId} className={styles.textarea} {...props} />
+      <textarea
+        id={textareaId}
+        className={styles.textarea}
+        aria-describedby={describedBy}
+        {...props}
+      />
+      {hint && (
+        <span id={hintId} className={styles.hint}>
+          {hint}
+        </span>
+      )}
     </div>
   );
 }

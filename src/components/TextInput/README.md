@@ -1,6 +1,6 @@
 # TextInput
 
-A labelled `<input>` with an optional error message underneath.
+A labelled `<input>` with an optional hint and error message underneath.
 
 ## Usage
 
@@ -23,6 +23,7 @@ import { TextInput } from 'rl-react-components';
 | Prop        | Type     | Default   | Description                                                                          |
 | ----------- | -------- | --------- | ------------------------------------------------------------------------------------ |
 | `label`     | `string` | none      | Shown above the input and tied to it. Without it, pass `aria-label`.                 |
+| `hint`      | `string` | none      | A line under the input that describes it.                                            |
 | `error`     | `string` | none      | Turns the border red, shows the message below the input and marks the input invalid. |
 | `id`        | `string` | generated | Kept when given; otherwise one comes from `useId()`.                                 |
 | `className` | `string` | none      | Added to the wrapper, not the input.                                                 |
@@ -36,9 +37,9 @@ straight through to the input.
   label and a click on the label focuses the input.
 - With no visible label, name the input with `aria-label` (or `aria-labelledby`), which passes
   through: `<TextInput aria-label="Search posts" type="search" />`.
-- An `error` describes the input (`aria-describedby`) and sets `aria-invalid`, so a screen reader
-  reads the message with the field. A description the caller passes in `aria-describedby` is
-  kept, with the error after it.
+- A `hint` and an `error` describe the input (`aria-describedby`), so a screen reader reads them
+  with the field; an `error` also sets `aria-invalid`. A description the caller passes in
+  `aria-describedby` is kept: it is read first, then the hint, then the error.
 - The error is not announced the moment it appears. On a failed submit, move focus to the first
   field with an error, and it is read then.
 - On focus the border turns accent and a soft accent ring appears in place of the browser outline.

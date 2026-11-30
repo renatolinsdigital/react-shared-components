@@ -5,6 +5,8 @@ import styles from './Select.module.scss';
 
 export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   label?: string;
+  /** A line under the select that describes it. */
+  hint?: string;
   /** The text of the empty first option, such as "Select...". */
   placeholder: string;
   options: { value: string; label: string }[];
@@ -12,14 +14,18 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
 
 export default function Select({
   label,
+  hint,
   placeholder,
   options,
   className,
   id,
+  'aria-describedby': ariaDescribedBy,
   ...props
 }: SelectProps) {
   const generatedId = useId();
   const selectId = id ?? generatedId;
+  const hintId = `${selectId}-hint`;
+  const describedBy = [ariaDescribedBy, hint && hintId].filter(Boolean).join(' ') || undefined;
 
   return (
     <div className={`${styles.wrapper} ${className || ''}`}>
@@ -28,7 +34,7 @@ export default function Select({
           {label}
         </label>
       )}
-      <select id={selectId} className={styles.select} {...props}>
+      <select id={selectId} className={styles.select} aria-describedby={describedBy} {...props}>
         <option value="">{placeholder}</option>
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>
@@ -36,6 +42,11 @@ export default function Select({
           </option>
         ))}
       </select>
+      {hint && (
+        <span id={hintId} className={styles.hint}>
+          {hint}
+        </span>
+      )}
     </div>
   );
 }

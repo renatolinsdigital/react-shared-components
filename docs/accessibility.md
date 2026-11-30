@@ -78,6 +78,8 @@ Two places work differently from the rest:
 - `Checkbox` is a native checkbox, so it reports whether it is ticked on its own.
 - `SideNav` marks its current link with `aria-current`: `page` by default, or `location` for links
   to sections of one page.
+- A `hint` on `TextInput`, `TextArea` or `Select` describes the field (`aria-describedby`), so a
+  screen reader reads it with the field.
 - `TextInput`'s `error` describes the input (`aria-describedby`) and sets `aria-invalid`, so a
   screen reader reads it with the field. It is not announced when it appears: on a failed submit,
   move focus to the first field with an error.

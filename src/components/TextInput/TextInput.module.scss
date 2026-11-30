@@ -47,6 +47,12 @@
   }
 }
 
+.hint {
+  font-size: $font-size-xs;
+  line-height: $line-height-snug;
+  color: $color-text-secondary;
+}
+
 .errorMessage {
   font-size: $font-size-xs;
   color: $color-danger;

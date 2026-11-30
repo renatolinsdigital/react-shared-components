@@ -26,6 +26,7 @@ import { Select } from 'rl-react-components';
 | `placeholder` | `string`                             | required  | The text of the empty first option.                  |
 | `options`     | `{ value: string; label: string }[]` | required  | The choices, in order.                               |
 | `label`       | `string`                             | none      | Shown above the select and tied to it.               |
+| `hint`        | `string`                             | none      | A line under the select that describes it.           |
 | `id`          | `string`                             | generated | Kept when given; otherwise one comes from `useId()`. |
 | `className`   | `string`                             | none      | Added to the wrapper, not the select.                |
 
@@ -38,6 +39,7 @@ straight through.
   opens the select.
 - With no visible label, name the select with `aria-label` (or `aria-labelledby`), which passes
   through.
+- A `hint` describes the select (`aria-describedby`), after any description the caller passes.
 - It is a native `<select>`, so the keyboard and the phone's own picker work as usual.
 
 ## Notes

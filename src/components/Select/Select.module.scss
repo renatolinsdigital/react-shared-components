@@ -14,6 +14,12 @@
   letter-spacing: 0.05em;
 }
 
+.hint {
+  font-size: $font-size-xs;
+  line-height: $line-height-snug;
+  color: $color-text-secondary;
+}
+
 .select {
   box-sizing: border-box;
   margin: 0;

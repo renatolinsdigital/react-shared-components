@@ -6,6 +6,7 @@ import demo from './demo.module.scss';
 
 const CODE = `<TextArea
   label="Message"
+  hint="A few lines are enough"
   placeholder="Tell me about your project"
   rows={5}
   value={message}
@@ -24,6 +25,7 @@ export default function TextAreaDemo(heading: DemoHeading) {
       <div className={demo.stack}>
         <TextArea
           label="Message"
+          hint="A few lines are enough"
           placeholder="Tell me about your project"
           rows={5}
           value={message}
