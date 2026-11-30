@@ -97,7 +97,7 @@ The radius of a thing says what kind of thing it is:
 
 | Shape        | Means                                | Used by                                                                                          |
 | ------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| Pill         | Something you press or pick          | `Button`, `Tag`, `Switch`'s track                                                                |
+| Pill         | Something you press or pick          | `Button`, `Tag`, `SegmentedControl`'s options, `Switch`'s track                                  |
 | 8px corners  | A form field, or a message           | `TextInput`, `TextArea`, `Select`, `Checkbox`, `MarkdownEditor`, toasts, `Card`'s icon tile      |
 | 12px corners | A surface that holds content         | `Card`, `Accordion` items                                                                        |
 | 4px corners  | A small item inside something larger | `SideNav` links, `Checkbox`'s box, `IconButton`, `MarkdownEditor`'s toolbar buttons, inline code |
@@ -483,22 +483,22 @@ mode.
 
 A state looks the same on every component that has it, so a visitor learns it once.
 
-| State                       | Looks like                                                          | On                                                                         |
-| --------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Hover                       | The edge or the text moves toward the accent                        | Secondary button, clickable `Tag`, link `Card`                             |
-| Hover, quiet                | A faint wash of the text colour behind it                           | Ghost button, `SideNav` link                                               |
-| Hover on an icon button     | The icon turns to the accent, or to danger, over a faint tint of it | `IconButton`                                                               |
-| Hover on an option          | A stronger edge, and the text at full strength                      | Unticked `Checkbox`                                                        |
-| Focus on a field            | An accent border, and a 3px ring in `--color-accent-dim`            | `TextInput`, `TextArea`, `Select`, `MarkdownEditor`                        |
-| Focus on a link card        | A 2px accent outline, plus the hover look                           | `Card` with `href`                                                         |
-| Focus on a checkbox         | A 2px accent outline around the tile                                | `Checkbox`                                                                 |
-| Focus on an accordion title | A 2px accent outline inside the item                                | `Accordion`                                                                |
-| Focus on a tab              | A 2px accent outline inside the tab                                 | `Tabs`                                                                     |
-| Focus on a switch           | A 2px accent outline around the track                               | `Switch`                                                                   |
-| Focus on a button or tag    | The browser's own focus ring                                        | `Button`, `IconButton`, `Tag`, `TagFilter` chips                           |
-| Pressed, selected, current  | An accent fill, or an accent-dim fill with accent text              | Primary button, pressed `Tag`, ticked `Checkbox`, `SideNav`'s current link |
-| Error                       | A danger border, and a message in the danger colour under the field | `TextInput`                                                                |
-| Disabled                    | Dimmed (0.3 on `IconButton`, 0.5 elsewhere), with no hover look     | `Button`, `IconButton`, `Checkbox`, `Switch`                               |
+| State                          | Looks like                                                          | On                                                                         |
+| ------------------------------ | ------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Hover                          | The edge or the text moves toward the accent                        | Secondary button, clickable `Tag`, link `Card`                             |
+| Hover, quiet                   | A faint wash of the text colour behind it                           | Ghost button, `SideNav` link                                               |
+| Hover on an icon button        | The icon turns to the accent, or to danger, over a faint tint of it | `IconButton`                                                               |
+| Hover on an option             | A stronger edge, and the text at full strength                      | Unticked `Checkbox`                                                        |
+| Focus on a field               | An accent border, and a 3px ring in `--color-accent-dim`            | `TextInput`, `TextArea`, `Select`, `MarkdownEditor`                        |
+| Focus on a link card           | A 2px accent outline, plus the hover look                           | `Card` with `href`                                                         |
+| Focus on a checkbox            | A 2px accent outline around the tile                                | `Checkbox`                                                                 |
+| Focus on an accordion title    | A 2px accent outline inside the item                                | `Accordion`                                                                |
+| Focus on a tab                 | A 2px accent outline inside the tab                                 | `Tabs`                                                                     |
+| Focus on a switch or an option | A 2px accent outline around the track or the option                 | `Switch`, `SegmentedControl`                                               |
+| Focus on a button or tag       | The browser's own focus ring                                        | `Button`, `IconButton`, `Tag`, `TagFilter` chips                           |
+| Pressed, selected, current     | An accent fill, or an accent-dim fill with accent text              | Primary button, pressed `Tag`, ticked `Checkbox`, `SideNav`'s current link |
+| Error                          | A danger border, and a message in the danger colour under the field | `TextInput`                                                                |
+| Disabled                       | Dimmed (0.3 on `IconButton`, 0.5 elsewhere), with no hover look     | `Button`, `IconButton`, `Checkbox`, `Switch`, `SegmentedControl`           |
 
 ## How a component's API is shaped
 

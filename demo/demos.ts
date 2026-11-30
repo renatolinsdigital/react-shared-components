@@ -15,6 +15,7 @@ import OrbitalDotsDemo from './sections/OrbitalDotsDemo';
 import PageHeroDemo from './sections/PageHeroDemo';
 import PageTransitionDemo from './sections/PageTransitionDemo';
 import SectionDemo from './sections/SectionDemo';
+import SegmentedControlDemo from './sections/SegmentedControlDemo';
 import SelectDemo from './sections/SelectDemo';
 import ShimmerImageDemo from './sections/ShimmerImageDemo';
 import SideNavDemo from './sections/SideNavDemo';
@@ -130,6 +131,11 @@ export const DEMO_GROUPS: DemoGroup[] = [
     componentDemo('Select', 'A labelled native select, placeholder optional.', SelectDemo),
     componentDemo('Checkbox', 'A native checkbox drawn as a selectable tile.', CheckboxDemo),
     componentDemo('Switch', 'Turns one thing on or off, at once.', SwitchDemo),
+    componentDemo(
+      'SegmentedControl',
+      'Picks one of a few options, drawn as one control.',
+      SegmentedControlDemo,
+    ),
   ]),
   group('Tags', 'Pill labels, toggles and a filter row that keeps no state.', 'tag', [
     componentDemo('Tag', 'A pill label: plain, a toggle button, or removable.', TagDemo),

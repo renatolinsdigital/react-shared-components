@@ -1,0 +1,108 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+// A fieldset without the browser's border, spacing or minimum width
+.segmentedControl {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+// A rendered legend sits outside the fieldset's own layout, so the space below it is its margin
+.label {
+  box-sizing: border-box;
+  margin: 0 0 $space-sm;
+  padding: 0;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  text-transform: uppercase;
+  letter-spacing: $tracking-label;
+}
+
+.hiddenLabel {
+  @include visually-hidden;
+}
+
+// The options wrap to another row where they do not fit, so the corners are not a full pill
+.options {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  max-width: 100%;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  background: $color-bg-input;
+}
+
+.segment {
+  position: relative;
+  display: inline-flex;
+  margin: 0;
+}
+
+// The native radio stays in the page, unseen, over its segment
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.option {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  min-height: 28px;
+  padding: $space-xs $space-md;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-snug;
+  color: $color-text-secondary;
+  transition:
+    color $transition-base,
+    background-color $transition-base;
+}
+
+.input:hover:not(:checked):not(:disabled) + .option {
+  color: $color-text;
+}
+
+.input:checked + .option {
+  background: $color-accent;
+  color: $color-bg;
+}
+
+// The radio that has the focus is unseen, so the ring is drawn on its segment
+.input:focus-visible + .option {
+  outline: 2px solid $color-accent;
+  outline-offset: 2px;
+}
+
+.input:disabled + .option {
+  opacity: 0.5;
+}
+
+// Forced colours drop the accent fill, so the picked option takes the system's highlight
+@media (forced-colors: active) {
+  .input:checked + .option {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

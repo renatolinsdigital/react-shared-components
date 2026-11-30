@@ -89,17 +89,17 @@ override any of them in its own CSS.
 
 ## What is inside
 
-| Group          | Components and hooks                                                            |
-| -------------- | ------------------------------------------------------------------------------- |
-| Foundations    | `Text`, `Icon`                                                                  |
-| Layout         | `Container`, `Section`, `PageHero`, `PageTransition`                            |
-| Navigation     | `SideNav`, `Tabs`                                                               |
-| Forms          | `Button`, `IconButton`, `TextInput`, `TextArea`, `Select`, `Checkbox`, `Switch` |
-| Tags           | `Tag`, `TagFilter`, `TagGroup`                                                  |
-| Content        | `Card`, `Accordion`, `Markdown`, `MarkdownEditor`, `ShimmerImage`               |
-| Feedback       | `ToastProvider`, `useToast`                                                     |
-| Canvas effects | `MatrixContainer`, `OrbitalDots`                                                |
-| Hooks          | `useDragReorder`, `useRotatingMessage`                                          |
+| Group          | Components and hooks                                                                                |
+| -------------- | --------------------------------------------------------------------------------------------------- |
+| Foundations    | `Text`, `Icon`                                                                                      |
+| Layout         | `Container`, `Section`, `PageHero`, `PageTransition`                                                |
+| Navigation     | `SideNav`, `Tabs`                                                                                   |
+| Forms          | `Button`, `IconButton`, `TextInput`, `TextArea`, `Select`, `Checkbox`, `Switch`, `SegmentedControl` |
+| Tags           | `Tag`, `TagFilter`, `TagGroup`                                                                      |
+| Content        | `Card`, `Accordion`, `Markdown`, `MarkdownEditor`, `ShimmerImage`                                   |
+| Feedback       | `ToastProvider`, `useToast`                                                                         |
+| Canvas effects | `MatrixContainer`, `OrbitalDots`                                                                    |
+| Hooks          | `useDragReorder`, `useRotatingMessage`                                                              |
 
 ## Documentation
 

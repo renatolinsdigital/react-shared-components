@@ -34,15 +34,16 @@ How the system draws, sizes and places icons, `Icon`'s and an app's own, is unde
 
 ## Forms
 
-| Component                                            | What it does                                    |
-| ---------------------------------------------------- | ----------------------------------------------- |
-| [Button](../src/components/Button/README.md)         | A pill button, or a link that looks like one.   |
-| [IconButton](../src/components/IconButton/README.md) | A button that shows only an icon, with a name.  |
-| [TextInput](../src/components/TextInput/README.md)   | A labelled input with an error message.         |
-| [TextArea](../src/components/TextArea/README.md)     | A labelled, vertically resizable text area.     |
-| [Select](../src/components/Select/README.md)         | A labelled native select, placeholder optional. |
-| [Checkbox](../src/components/Checkbox/README.md)     | A native checkbox drawn as a selectable tile.   |
-| [Switch](../src/components/Switch/README.md)         | Turns one thing on or off, at once.             |
+| Component                                                        | What it does                                      |
+| ---------------------------------------------------------------- | ------------------------------------------------- |
+| [Button](../src/components/Button/README.md)                     | A pill button, or a link that looks like one.     |
+| [IconButton](../src/components/IconButton/README.md)             | A button that shows only an icon, with a name.    |
+| [TextInput](../src/components/TextInput/README.md)               | A labelled input with an error message.           |
+| [TextArea](../src/components/TextArea/README.md)                 | A labelled, vertically resizable text area.       |
+| [Select](../src/components/Select/README.md)                     | A labelled native select, placeholder optional.   |
+| [Checkbox](../src/components/Checkbox/README.md)                 | A native checkbox drawn as a selectable tile.     |
+| [Switch](../src/components/Switch/README.md)                     | Turns one thing on or off, at once.               |
+| [SegmentedControl](../src/components/SegmentedControl/README.md) | Picks one of a few options, drawn as one control. |
 
 ## Tags
 

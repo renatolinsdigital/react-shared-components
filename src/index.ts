@@ -53,6 +53,9 @@ export type { PageTransitionProps } from './components/PageTransition';
 export { default as Section } from './components/Section';
 export type { SectionProps } from './components/Section';
 
+export { default as SegmentedControl } from './components/SegmentedControl';
+export type { SegmentedControlOption, SegmentedControlProps } from './components/SegmentedControl';
+
 export { default as Select } from './components/Select';
 export type { SelectProps } from './components/Select';
 

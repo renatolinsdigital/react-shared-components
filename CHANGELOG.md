@@ -12,6 +12,9 @@ a fix is a patch.
   the arrows, Home and End move along it. The app can keep the selection with `activeId`.
 - `Switch`, which turns one thing on or off at once: a native checkbox with the `switch` role,
   so its value goes with a form. `hideLabel` keeps its name for screen readers only.
+- `SegmentedControl`, which picks exactly one of a few options, drawn as the parts of one
+  control. It holds native radio buttons, and an option's `lang` has screen readers say it in
+  its own language.
 
 ### Changed
 
