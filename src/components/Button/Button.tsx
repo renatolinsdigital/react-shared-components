@@ -19,6 +19,14 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   as?: React.ElementType;
 }
 
+// React silences the handlers of a disabled button by itself, but not those of a link, so a
+// disabled link is given none, and no tab stop
+function withoutInteraction(props: object) {
+  return Object.fromEntries(
+    Object.entries(props).filter(([name]) => !/^on[A-Z]/.test(name) && name !== 'tabIndex'),
+  );
+}
+
 export default function Button({
   variant = 'primary',
   size = 'medium',
@@ -58,9 +66,8 @@ export default function Button({
   return (
     <Root
       className={classes}
-      {...props}
+      {...(isDisabledLink ? withoutInteraction(props) : { ...props, onClick })}
       {...rootProps}
-      onClick={isDisabledLink ? undefined : onClick}
     >
       <span className={styles.content}>{children}</span>
     </Root>

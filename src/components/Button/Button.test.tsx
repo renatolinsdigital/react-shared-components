@@ -92,6 +92,31 @@ describe('Button', () => {
     expect(handleClick).not.toHaveBeenCalled();
   });
 
+  it("runs none of the caller's handlers as a disabled link, and takes no tab stop", async () => {
+    const user = userEvent.setup();
+    const handlers = {
+      onClickCapture: vi.fn(),
+      onDoubleClick: vi.fn(),
+      onMouseDown: vi.fn(),
+      onPointerDown: vi.fn(),
+      onKeyDown: vi.fn(),
+    };
+    render(
+      <Button href="/contact" disabled tabIndex={0} aria-label="Contact" {...handlers}>
+        Contact
+      </Button>,
+    );
+    const link = screen.getByRole('link', { name: 'Contact' });
+
+    await user.tab();
+    expect(link).not.toHaveFocus();
+    await user.dblClick(link);
+    await user.keyboard('{Enter}');
+
+    expect(link).not.toHaveAttribute('tabindex');
+    Object.values(handlers).forEach((handler) => expect(handler).not.toHaveBeenCalled());
+  });
+
   it('stays a disabled button without href', () => {
     render(<Button disabled>Save</Button>);
 

@@ -53,7 +53,8 @@ function AppLink({ href, ...props }: React.ComponentProps<'a'>) {
 
 Every other `<button>` attribute (`type`, `onClick`, `disabled`, `aria-*`) passes straight
 through. A link gets no `type`. A `disabled` link renders as an `<a>` with no `href` and
-`aria-disabled`: it cannot be followed, focused or clicked.
+`aria-disabled`: it cannot be followed, focused or clicked, and none of the event handlers or
+the `tabIndex` it is given apply.
 
 ### Variants
 
