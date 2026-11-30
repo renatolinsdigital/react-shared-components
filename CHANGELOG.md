@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-11-30
+
 ### Added
 
 - `Select` no longer needs a `placeholder`. Without one it has no empty option, for a field that
