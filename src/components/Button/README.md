@@ -90,4 +90,6 @@ the `tabIndex` it is given apply.
   form needs `type="button"`.
 - The children sit in an inner `<span>` above a hover overlay, so the overlay never covers the
   label.
-- There is no disabled style yet: `disabled` works, but the button looks the same.
+- A disabled button, a disabled link included, is dimmed to half its opacity, shows a
+  not-allowed cursor, and has no hover or press look. Dimmed text can fall under the contrast of
+  AA, which WCAG allows for a control that is not available, so say why where it matters.

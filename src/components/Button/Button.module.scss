@@ -1,6 +1,14 @@
 @use 'theme' as *;
 @use 'mixins' as *;
 
+// Keeps a hover or press look off a disabled button or link. Inside :where() it adds no weight,
+// so an app's own hover rule outweighs these as before
+@mixin when-enabled {
+  &:where(:not(:disabled):not([aria-disabled='true'])) {
+    @content;
+  }
+}
+
 .button {
   box-sizing: border-box;
   margin: 0;
@@ -31,12 +39,18 @@
     opacity: 0;
   }
 
-  &:hover::before {
-    opacity: 1;
+  &:hover {
+    @include when-enabled {
+      &::before {
+        opacity: 1;
+      }
+    }
   }
 
   &:active {
-    transform: scale(0.97);
+    @include when-enabled {
+      transform: scale(0.97);
+    }
   }
 }
 
@@ -57,7 +71,9 @@
   }
 
   &:hover {
-    box-shadow: 0 0 30px translucent($color-accent, 0.3);
+    @include when-enabled {
+      box-shadow: 0 0 30px translucent($color-accent, 0.3);
+    }
   }
 }
 
@@ -67,8 +83,10 @@
   border: 1px solid $color-border;
 
   &:hover {
-    border-color: $color-accent;
-    color: $color-accent;
+    @include when-enabled {
+      border-color: $color-accent;
+      color: $color-accent;
+    }
   }
 }
 
@@ -78,8 +96,10 @@
   padding: $space-sm $space-md;
 
   &:hover {
-    color: $color-text;
-    background: translucent($color-text, 0.05);
+    @include when-enabled {
+      color: $color-text;
+      background: translucent($color-text, 0.05);
+    }
   }
 }
 
@@ -89,8 +109,10 @@
   border: 1px solid translucent($color-danger, 0.3);
 
   &:hover {
-    background: translucent($color-danger, 0.1);
-    border-color: $color-danger;
+    @include when-enabled {
+      background: translucent($color-danger, 0.1);
+      border-color: $color-danger;
+    }
   }
 }
 
@@ -120,6 +142,9 @@
   text-decoration: none;
 }
 
-.link[aria-disabled='true'] {
-  cursor: default;
+// Dimmed in its resting look: it reads as not available, for now or at all
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

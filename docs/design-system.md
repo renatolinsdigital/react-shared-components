@@ -496,6 +496,7 @@ A state looks the same on every component that has it, so a visitor learns it on
 | Focus on a button or tag    | The browser's own focus ring                                        | `Button`, `IconButton`, `Tag`, `TagFilter` chips                           |
 | Pressed, selected, current  | An accent fill, or an accent-dim fill with accent text              | Primary button, pressed `Tag`, ticked `Checkbox`, `SideNav`'s current link |
 | Error                       | A danger border, and a message in the danger colour under the field | `TextInput`                                                                |
+| Disabled                    | Dimmed (0.3 on `IconButton`, 0.5 elsewhere), with no hover look     | `Button`, `IconButton`, `Checkbox`                                         |
 
 ## How a component's API is shaped
 

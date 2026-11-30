@@ -20,7 +20,7 @@ export default function ButtonDemo(heading: DemoHeading) {
   return (
     <DemoSection
       {...heading}
-      description="A native button in four variants and three sizes. With href it is a link that looks the same, so an action that goes somewhere is one control. Every other button attribute (type, onClick, aria-*) passes straight through."
+      description="A native button in four variants and three sizes. With href it is a link that looks the same, so an action that goes somewhere is one control. Disabled, it is dimmed and has no hover look. Every other button attribute (type, onClick, aria-*) passes straight through."
       code={CODE}
     >
       <div className={demo.stack}>
@@ -48,6 +48,23 @@ export default function ButtonDemo(heading: DemoHeading) {
         <Button type="button" fullWidth>
           Send message
         </Button>
+        <div>
+          <p className={demo.caption}>Disabled</p>
+          <div className={demo.row}>
+            <Button type="button" disabled>
+              Saving…
+            </Button>
+            <Button type="button" variant="secondary" disabled>
+              Preview
+            </Button>
+            <Button type="button" variant="ghost" disabled>
+              Cancel
+            </Button>
+            <Button type="button" variant="danger" disabled>
+              Delete
+            </Button>
+          </div>
+        </div>
         <div>
           <p className={demo.caption}>As a link, beside a button of the same size</p>
           <div className={demo.row}>

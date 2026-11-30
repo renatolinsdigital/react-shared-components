@@ -6,6 +6,11 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Changed
+
+- A disabled `Button`, a disabled link included, is dimmed, shows a not-allowed cursor, and
+  has no hover or press look. Before, it looked like any other button.
+
 ## [2.9.0] - 2026-11-30
 
 ### Added

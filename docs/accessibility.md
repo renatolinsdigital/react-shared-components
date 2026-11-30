@@ -79,6 +79,8 @@ Two places work differently from the rest:
 
 - Clickable `Tag`s, and the tags of `TagFilter` and `TagGroup`, report `aria-pressed`.
 - `Checkbox` is a native checkbox, so it reports whether it is ticked on its own.
+- A disabled `Button` is dimmed. Dimmed text can fall under the contrast of AA, which WCAG
+  allows for a control that is not available, so say why where it matters.
 - `Accordion` items are native `<details>`, so each title reports whether it is expanded.
 - `SideNav` marks its current link with `aria-current`: `page` by default, or `location` for links
   to sections of one page.
