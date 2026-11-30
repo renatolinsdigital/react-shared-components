@@ -130,7 +130,7 @@ Tags are annotated (`git tag -a`), so each one records who made it and when.
 
    The list should show the new version and hold `dist/` (`index.js`, `styles.css` and the
    `.d.ts` files), `LICENSE`, `README.md` and `package.json`. That `README.md` is the npm one,
-   about 3 kB, swapped in from `README.npm.md` while npm packs (see
+   about 4 kB, swapped in from `README.npm.md` while npm packs (see
    [docs/publishing.md](docs/publishing.md#what-gets-published)).
 
 6. **Commit, tag and push**, `master` first. The release commit holds only the version: any

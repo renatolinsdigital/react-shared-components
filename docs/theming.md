@@ -134,27 +134,15 @@ new colour to the canvases as well.
 
 ## Fonts
 
-The components name three fonts, and fall back to system fonts without them. The app loads them,
-in these weights:
+The theme suggests three fonts: Inter for body text and controls, Space Grotesk for titles, and
+JetBrains Mono for labels, code and numbers. The library ships none of them. An app that wants
+them loads them and sets Inter on its `<body>`, and without them the components fall back to
+other fonts.
 
-| Font           | For                      | Weights    |
-| -------------- | ------------------------ | ---------- |
-| Inter          | Body text and controls   | 400 to 700 |
-| Space Grotesk  | Titles and display text  | 400 to 700 |
-| JetBrains Mono | Labels, code and numbers | 400, 500   |
-
-For example, from Google Fonts:
-
-```html
-<link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-/>
-```
-
-Buttons, fields and `Text`'s body and label text take the page's font, so set Inter on the app's
-`<body>` for them to match the rest. Why each font has the job it has is in
-[The design system](design-system.md#typography).
+The design system's [Typography](design-system.md#typography) section holds the rest: the theme's
+definitions, [how to use the same fonts](design-system.md#using-the-same-fonts),
+[other fonts](design-system.md#using-other-fonts), and how to match the components' hierarchy in
+the [app's own text](design-system.md#setting-text-in-the-app).
 
 ## What cannot be overridden
 

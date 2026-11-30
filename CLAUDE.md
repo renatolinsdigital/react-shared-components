@@ -7,8 +7,8 @@ There are two READMEs. `README.md` is the one on GitHub: the short map of the re
 banner and the diagram, each topic in a few lines, linking to its full explanation in `docs/`
 (design system, getting started, components, theming, accessibility, demo, build, development,
 git). `README.npm.md` is the package's page on npmjs.com: for the public, short and direct
-(install, usage, light mode, what is inside, links), with no diagrams, images, badges, versioning
-or release steps, and absolute links, since `docs/` does not ship. While npm packs,
+(install, usage, fonts, light mode, what is inside, links), with no diagrams, images, badges,
+versioning or release steps, and absolute links, since `docs/` does not ship. While npm packs,
 `scripts/npm-readme.mjs` (the `prepack` and `postpack` scripts) puts it in place of `README.md`.
 A change to how something works updates the page in `docs/` that explains it, and a README only
 when its summary or links change.

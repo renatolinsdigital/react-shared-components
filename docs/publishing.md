@@ -136,7 +136,7 @@ npm publish
 - The dry run prints the name, the version and every file. Check the version is the new one and
   the list holds `dist/index.js`, `dist/index.d.ts`, `dist/styles.css`, the `.d.ts` files under
   `dist/components/` and `dist/hooks/`, `LICENSE`, `README.md` and `package.json`, and nothing
-  else: no `src/`, no `demo/`, no tests. `README.md` should be about 3 kB, the npm one: the
+  else: no `src/`, no `demo/`, no tests. `README.md` should be about 4 kB, the npm one: the
   repo's README is about 6.5 kB.
 - `npm publish` asks for the two-factor code, or opens the browser to confirm. Pass the code
   directly with `npm publish --otp 123456` if you prefer.

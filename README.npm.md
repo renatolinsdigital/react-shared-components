@@ -49,6 +49,32 @@ export default function App() {
 
 The components need no CSS reset: each sets the box model, margins and fonts it relies on.
 
+## Fonts
+
+The package ships no fonts. The design system suggests the three of the demo page: Inter for text
+and controls, Space Grotesk for titles, JetBrains Mono for labels and code. To use them, load them
+in the page's `<head>`:
+
+```html
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+/>
+```
+
+Then set Inter on the page, since buttons, fields and tags take the page's font:
+
+```css
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+}
+```
+
+[Using the same fonts](https://github.com/renatolinsdigital/react-shared-components/blob/master/docs/design-system.md#using-the-same-fonts)
+also shows how to host them with the app, use other fonts, and give the app's own text the same
+hierarchy.
+
 ## Light mode
 
 Dark is the default. Put `data-theme="light"` on `<html>` to switch the page, or on any element to
@@ -81,6 +107,8 @@ override any of them in its own CSS.
   what each one does, with a link to its props and examples.
 - [Getting started](https://github.com/renatolinsdigital/react-shared-components/blob/master/docs/getting-started.md):
   routers, server rendering and upgrading.
+- [The design system](https://github.com/renatolinsdigital/react-shared-components/blob/master/docs/design-system.md):
+  the ideas behind the components, typography and icons.
 - [Theming](https://github.com/renatolinsdigital/react-shared-components/blob/master/docs/theming.md):
   the colour tokens and how to override them.
 - [Accessibility](https://github.com/renatolinsdigital/react-shared-components/blob/master/docs/accessibility.md):

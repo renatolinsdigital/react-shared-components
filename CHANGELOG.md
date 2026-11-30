@@ -6,6 +6,13 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Changed
+
+- The docs present Inter, Space Grotesk and JetBrains Mono, defined in the theme, as the design
+  system's suggested fonts. [The design system](docs/design-system.md#typography) says how to load
+  them or use others, and how to give the app's own text the components' hierarchy. The npm
+  README now says that the package ships no fonts, and how to get the demo's.
+
 ## [2.5.0] - 2026-11-29
 
 Also the first npm release with the change in 2.4.2.

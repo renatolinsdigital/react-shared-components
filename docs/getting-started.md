@@ -10,6 +10,7 @@ routing and server rendering.
   - [Installing a packed file](#installing-a-packed-file)
 - [Requirements](#requirements)
 - [The stylesheet](#the-stylesheet)
+- [Fonts](#fonts)
 - [Quick start](#quick-start)
 - [Routing](#routing)
 - [Server rendering](#server-rendering)
@@ -84,6 +85,15 @@ Nothing renders right without it. The app's own CSS goes after it, so the app ca
 colour token or adjust a component through `className`: see [Theming](theming.md).
 
 The components need no CSS reset, and work alongside one.
+
+## Fonts
+
+The stylesheet names fonts but ships none. The theme suggests Inter, Space Grotesk and JetBrains
+Mono, the fonts of the demo page: the easy start for a page whose type matches the components. An
+app takes them in two steps, loading them and setting Inter on `<body>`, both shown in
+[Using the same fonts](design-system.md#using-the-same-fonts). The same section of the design
+system covers [other fonts](design-system.md#using-other-fonts) and the
+[type hierarchy](design-system.md#setting-text-in-the-app) for the app's own text.
 
 ## Quick start
 
@@ -201,6 +211,7 @@ That installs the newest `2.x` release at install time, and the lockfile pins it
 ## Next steps
 
 - [Components](components.md): what each component does, with a link to its README.
-- [Theming](theming.md): the dark and light modes, the tokens, the fonts.
+- [Theming](theming.md): the dark and light modes and the colour tokens.
 - [Accessibility](accessibility.md): the names, states and keyboard behaviour the app supplies.
-- [The design system](design-system.md): the ideas that keep the components consistent.
+- [The design system](design-system.md): the ideas that keep the components consistent, typography
+  and icons included.

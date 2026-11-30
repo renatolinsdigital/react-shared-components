@@ -62,8 +62,8 @@ Body text has a line height of 1.6, display text 1.2, labels and eyebrows 1.4. M
 the line height around it, so it can sit inside a paragraph.
 
 `body` and `label` take the font around them, as the buttons and fields do: set Inter on the app's
-`<body>`. The fonts and the weights to load are in
-[Theming](../../../docs/theming.md#fonts).
+`<body>`. The fonts the theme suggests, and how to load them, are in
+[Using the same fonts](../../../docs/design-system.md#using-the-same-fonts).
 
 ## Sizes
 

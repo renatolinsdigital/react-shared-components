@@ -2,9 +2,9 @@
 
 React Shared Components is a small design system, not a loose set of components. The components
 are the visible part of a smaller set of decisions: one colour palette in two modes, scales for
-space, type, shape and motion, three typefaces with fixed jobs, and rules about who owns layout,
-words and brand. Every component draws on the same decisions, so screens built from them match
-without the app having to make those decisions again.
+space, type, shape and motion, three suggested typefaces with fixed jobs, and rules about who owns
+layout, words and brand. Every component draws on the same decisions, so screens built from them
+match without the app having to make those decisions again.
 
 This page explains those decisions and the reasons for them. For the tokens themselves and how to
 override them, see [Theming](theming.md).
@@ -23,12 +23,12 @@ override them, see [Theming](theming.md).
 
 ## What the system is made of
 
-| Layer      | What it holds                                                                  | Where it lives                                 |
-| ---------- | ------------------------------------------------------------------------------ | ---------------------------------------------- |
-| Tokens     | Two colour palettes; scales for space, type, radii, motion and breakpoints     | [\_theme.scss](../src/styles/_theme.scss)      |
-| Helpers    | `translucent()`, `palette()` and `respond-to()`, which apply the tokens        | [\_mixins.scss](../src/styles/_mixins.scss)    |
-| Components | The components and hooks, each with its styles, a test and a README            | [src/components](../src/components)            |
-| Reference  | The demo page: every component live, in both modes, with no CSS reset under it | [demo/](../demo), described in [Demo](demo.md) |
+| Layer      | What it holds                                                                             | Where it lives                                 |
+| ---------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Tokens     | Two colour palettes; font families; scales for space, type, radii, motion and breakpoints | [\_theme.scss](../src/styles/_theme.scss)      |
+| Helpers    | `translucent()`, `palette()` and `respond-to()`, which apply the tokens                   | [\_mixins.scss](../src/styles/_mixins.scss)    |
+| Components | The components and hooks, each with its styles, a test and a README                       | [src/components](../src/components)            |
+| Reference  | The demo page: every component live, in both modes, with no CSS reset under it            | [demo/](../demo), described in [Demo](demo.md) |
 
 The colour tokens reach the browser as CSS custom properties, so an app can change them. The
 other scales are compiled into `styles.css` as plain values: they are the system's constants.
@@ -107,10 +107,10 @@ accent, so an edge that changes colour says "this responds".
 
 ### 5. Type with roles
 
-Three typefaces, each with one job: Inter for reading and for controls, Space Grotesk for titles,
-JetBrains Mono for labels that classify and for code. Labels share one voice: small, uppercase
-and spaced out. Field labels, buttons, tags, eyebrows and group titles all speak it, which is a
-large part of why the components look like one family. The whole of it is under
+The theme suggests three typefaces, each with one job: Inter for reading and for controls, Space
+Grotesk for titles, JetBrains Mono for labels that classify and for code. Labels share one voice:
+small, uppercase and spaced out. Field labels, buttons, tags, eyebrows and group titles all speak
+it, which is a large part of why the components look like one family. The whole of it is under
 [Typography](#typography).
 
 ### 6. Icons that follow the text
@@ -166,27 +166,107 @@ brings its own brand: its logo and name in its own markup, its own accent throug
 ## Typography
 
 Most of an interface is words, so most of its consistency is typographic. The system's type
-rests on three families with fixed jobs, one scale of sizes, four weights, three line heights and
-two letter spacings for capitals. The components set their own text from these, and
+rests on three suggested families with fixed jobs, one scale of sizes, four weights, three line
+heights and two letter spacings for capitals. The components set their own text from these, and
 [`Text`](../src/components/Text/README.md) applies them to the app's own markup, so a paragraph
 the app writes matches a card's description.
 
 ### Three families, three jobs
 
-| Family         | Job                                 | In the components                                                        | Weights to load |
-| -------------- | ----------------------------------- | ------------------------------------------------------------------------ | --------------- |
-| Inter          | Reading, and controls               | Buttons, fields, card descriptions, nav links                            | 400 to 700      |
-| Space Grotesk  | Titles and display text             | Card titles, the `PageHero` heading, `MarkdownEditor`'s preview headings | 400 to 700      |
-| JetBrains Mono | Labels that classify, code, numbers | Card eyebrows, `SideNav`'s group titles, the `PageHero` eyebrow          | 400 and 500     |
+The families are a suggestion. The library ships no font files and loads nothing, so the app
+decides what to load. They are what the [demo page](https://react-shared-components.vercel.app)
+uses, and taking them is the easy start: each family comes with its job, and the sizes and weights
+for each level of text are [set out below](#setting-text-in-the-app).
+
+| Family         | Theme token     | Job                                 | In the components                                                        | Weights to load |
+| -------------- | --------------- | ----------------------------------- | ------------------------------------------------------------------------ | --------------- |
+| Inter          | `$font-sans`    | Reading, and controls               | Buttons, fields, card descriptions, nav links                            | 400 to 700      |
+| Space Grotesk  | `$font-display` | Titles and display text             | Card titles, the `PageHero` heading, `MarkdownEditor`'s preview headings | 400 to 700      |
+| JetBrains Mono | `$font-mono`    | Labels that classify, code, numbers | Card eyebrows, `SideNav`'s group titles, the `PageHero` eyebrow          | 400 and 500     |
 
 Inter is quiet and very legible at small sizes, which is what reading text and controls need.
 Space Grotesk has more character, so it is kept for the few words a visitor should notice first.
 JetBrains Mono gives every letter the same width, which marks text as data rather than prose: a
-category, a version, a count.
+category, a version, a count. Keep mono text at 400 or 500: with no heavier weight loaded, the
+browser would thicken the letters itself, and badly.
 
-Buttons and fields take the font of the page rather than naming Inter, so an app that sets Inter
-on its `<body>` gets the same face everywhere. Keep mono text at 400 or 500: with no heavier
-weight loaded, the browser would thicken the letters itself, and badly.
+The definitions come from the theme, [\_theme.scss](../src/styles/_theme.scss), each family with
+its fallbacks:
+
+```scss
+$font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-display: 'Space Grotesk', sans-serif;
+$font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+```
+
+These lists are compiled into `styles.css`. Where a family is not loaded, the next in its list
+shows, and the components work all the same.
+
+### Using the same fonts
+
+Two steps give an app the demo's fonts.
+
+**1. Load them.** From Google Fonts, in the page's `<head>`:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+/>
+```
+
+Or host them with the app, such as from the [Fontsource](https://fontsource.org) packages:
+
+```bash
+npm install @fontsource/inter @fontsource/space-grotesk @fontsource/jetbrains-mono
+```
+
+```ts
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+```
+
+Each family has to arrive under the name the theme uses. A package or a font loader that renames
+it does not reach the components: the variable `@fontsource-variable/inter`, for one, calls its
+family `Inter Variable`.
+
+**2. Set Inter on the page.** Space Grotesk and JetBrains Mono need nothing more, since the
+components name them where they use them. Inter does: `Card` and `SideNav` name it, but buttons,
+fields, tags and `Text`'s body and label text take the font of the page.
+
+```css
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+}
+```
+
+The line height is the system's for reading text. The demo also sets
+`-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale`, which thin the
+text on macOS and change nothing elsewhere.
+
+### Using other fonts
+
+An app does not have to take the suggestion: the components work with any fonts, or none.
+
+- A font set on `<body>` reaches the buttons, fields, tags, `Text`'s body and label text, and any
+  other text that names no family.
+- `Card` and `SideNav` name Inter, so they do not follow the page's font. Where Inter is not
+  loaded, they show a fallback: the system's font or a plain sans-serif.
+- Titles, eyebrows, mono text and the `MarkdownEditor`'s source name Space Grotesk or JetBrains
+  Mono, and show a fallback where those are not loaded.
+- No CSS variable holds a font, so changing a family that a component names takes a rule of the
+  app's own ([Theming](theming.md#what-cannot-be-overridden)).
 
 ### The scale
 
@@ -235,14 +315,32 @@ values of their own: buttons 0.02em, tags 0.06em, and `SideNav`'s group titles 0
 
 ### Setting text in the app
 
-`Text` keeps the element and the look apart: `as` says what the text is, and the props say how
-it looks.
+`Text` is the simplest way to take the theme's fonts: its variants carry the families, so the app
+writes no font name, and its body and label text follow the page's font. It also keeps the element
+and the look apart: `as` says what the text is, and the props say how it looks.
 
 ```tsx
-<Text as="h1" variant="display" size="3xl">Projects</Text>
-<Text size="md" tone="secondary">Twelve case studies, newest first.</Text>
 <Text variant="eyebrow" tone="accent">Case study</Text>
+<Text as="h1" variant="display" size="2xl">Projects</Text>
+<Text size="md" tone="secondary">Twelve case studies, newest first.</Text>
 ```
+
+These props give each level of the hierarchy, in step with the components:
+
+| Level                   | `Text` props                                 | In the library                                     |
+| ----------------------- | -------------------------------------------- | -------------------------------------------------- |
+| Page heading            | `as="h1" variant="display" size="2xl"`       | Sized as an `h1` in `MarkdownEditor`'s preview     |
+| Section heading         | `as="h2" variant="display" size="xl"`        | Sized as an `h2` in the preview                    |
+| Small heading           | `as="h3" variant="display" size="lg"`        | Sized as an `h3` in the preview                    |
+| Card-sized title        | `as="h3" variant="display" size="md"`        | The size and weight of a `Card`'s title            |
+| Lead paragraph          | `size="md" tone="secondary"`                 |                                                    |
+| Body text               | none                                         |                                                    |
+| Supporting text         | `size="sm" tone="secondary"`                 | The size and colour of a `Card`'s description      |
+| Label                   | `as="span" variant="label" tone="secondary"` | The look of a field's label                        |
+| Eyebrow, above a title  | `variant="eyebrow" tone="accent"`            | In the voice of `Card`'s and `PageHero`'s eyebrows |
+| Code, versions, numbers | `as="code" variant="mono"`                   |                                                    |
+
+`PageHero` draws its own heading, larger than any of these and in bold, for the top of a page.
 
 - Pick a heading's level for the page outline and its size for the design. The two often differ.
 - Keep one large display size per screen: it says where to start reading.
@@ -251,6 +349,64 @@ it looks.
 - `tone="muted"` falls below the AA contrast for body text in dark mode and on the light page
   background. Keep it for hints a visitor can do without ([Theming](theming.md#contrast) has the
   numbers).
+
+### The same fonts in the app's own CSS
+
+Markup that does not go through `Text` takes the fonts from the app's CSS. The package ships the
+built stylesheet and not the theme's Sass, and no CSS variable holds a font, so the app repeats
+the theme's lists, best once, in variables of its own:
+
+```css
+:root {
+  /* The app's own names: the library declares no font variables */
+  --app-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --app-font-display: 'Space Grotesk', sans-serif;
+  --app-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+body {
+  font-family: var(--app-font-sans);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--app-font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--app-font-mono);
+}
+```
+
+- The components' own titles keep their family, size and weight, since a class wins over an
+  element selector.
+- So does `Text`, whose look comes from its props whatever element it renders: a
+  `<Text as="h2">` still needs `variant="display"` and a `size`.
+- [`Markdown`](../src/components/Markdown/README.md) has no styles of its own, so rules like these
+  are what give its headings and code the theme's families. `MarkdownEditor`'s preview styles its
+  own.
 
 ## Iconography
 
@@ -388,7 +544,8 @@ Knowing where the system stops is part of using it well. The app decides:
 - the pause control for long-running motion;
 - which icons go where, and any beyond the `Icon` set, drawn to the rules under
   [Iconography](#iconography);
-- loading the three fonts.
+- the fonts: loading the three the theme suggests, or others
+  ([Using the same fonts](#using-the-same-fonts)).
 
 ## Extending the system
 
