@@ -62,6 +62,9 @@ export type { ShimmerImageProps } from './components/ShimmerImage';
 export { default as SideNav } from './components/SideNav';
 export type { SideNavGroup, SideNavItem, SideNavProps } from './components/SideNav';
 
+export { default as Tabs } from './components/Tabs';
+export type { TabItem, TabsProps } from './components/Tabs';
+
 export { default as Tag } from './components/Tag';
 export type { TagProps } from './components/Tag';
 

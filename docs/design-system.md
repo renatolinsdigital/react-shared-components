@@ -493,6 +493,7 @@ A state looks the same on every component that has it, so a visitor learns it on
 | Focus on a link card        | A 2px accent outline, plus the hover look                           | `Card` with `href`                                                         |
 | Focus on a checkbox         | A 2px accent outline around the tile                                | `Checkbox`                                                                 |
 | Focus on an accordion title | A 2px accent outline inside the item                                | `Accordion`                                                                |
+| Focus on a tab              | A 2px accent outline inside the tab                                 | `Tabs`                                                                     |
 | Focus on a button or tag    | The browser's own focus ring                                        | `Button`, `IconButton`, `Tag`, `TagFilter` chips                           |
 | Pressed, selected, current  | An accent fill, or an accent-dim fill with accent text              | Primary button, pressed `Tag`, ticked `Checkbox`, `SideNav`'s current link |
 | Error                       | A danger border, and a message in the danger colour under the field | `TextInput`                                                                |

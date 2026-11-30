@@ -18,6 +18,7 @@ import SectionDemo from './sections/SectionDemo';
 import SelectDemo from './sections/SelectDemo';
 import ShimmerImageDemo from './sections/ShimmerImageDemo';
 import SideNavDemo from './sections/SideNavDemo';
+import TabsDemo from './sections/TabsDemo';
 import TagDemo from './sections/TagDemo';
 import TagFilterDemo from './sections/TagFilterDemo';
 import TagGroupDemo from './sections/TagGroupDemo';
@@ -116,8 +117,9 @@ export const DEMO_GROUPS: DemoGroup[] = [
       PageTransitionDemo,
     ),
   ]),
-  group('Navigation', 'Menus of links, grouped and highlighted, that fit any column.', 'compass', [
+  group('Navigation', 'Menus of links that fit any column, and tabs within a screen.', 'compass', [
     componentDemo('SideNav', 'A vertical menu of links in titled groups, with icons.', SideNavDemo),
+    componentDemo('Tabs', "A row of tabs with the selected one's panel under it.", TabsDemo),
   ]),
   group('Forms', 'Fields tied to their labels, and buttons in four variants.', 'input', [
     componentDemo('Button', 'A pill button in four variants and three sizes.', ButtonDemo),

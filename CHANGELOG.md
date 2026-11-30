@@ -6,6 +6,11 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Added
+
+- `Tabs`, a row of tabs with the selected one's panel under it. Tab reaches the row once, and
+  the arrows, Home and End move along it. The app can keep the selection with `activeId`.
+
 ### Changed
 
 - A disabled `Button`, a disabled link included, is dimmed, shows a not-allowed cursor, and
