@@ -29,6 +29,7 @@ screen reader hears.
 | --------------------------------- | ----------------------------------------------------------- | ----------------------------------------- |
 | `TextInput`, `TextArea`, `Select` | `label`, tied to the field with `htmlFor`                   | No: without a visible label, `aria-label` |
 | `Checkbox`                        | `label`, which wraps the input                              | Yes                                       |
+| `TagGroup`                        | `label`, the legend of its fieldset                         | Yes                                       |
 | `MarkdownEditor` text area        | `label`                                                     | Yes                                       |
 | `MarkdownEditor` toolbar buttons  | `labels.actions`, one name per button                       | Yes, every one                            |
 | `Tag` remove button (`×`)         | `removeLabel`                                               | Yes, whenever `onRemove` is set           |
@@ -74,7 +75,7 @@ Two places work differently from the rest:
 
 ## States, errors and announcements
 
-- Clickable `Tag`s and `TagFilter` chips report `aria-pressed`.
+- Clickable `Tag`s, and the tags of `TagFilter` and `TagGroup`, report `aria-pressed`.
 - `Checkbox` is a native checkbox, so it reports whether it is ticked on its own.
 - `SideNav` marks its current link with `aria-current`: `page` by default, or `location` for links
   to sections of one page.

@@ -1,0 +1,28 @@
+@use 'theme' as *;
+
+// A fieldset without the browser's border, spacing or minimum width
+.tagGroup {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+// A rendered legend sits outside the fieldset's own layout, so the space below it is its margin
+.label {
+  box-sizing: border-box;
+  margin: 0 0 $space-sm;
+  padding: 0;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  text-transform: uppercase;
+  letter-spacing: $tracking-label;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}

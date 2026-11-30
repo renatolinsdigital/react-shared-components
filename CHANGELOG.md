@@ -12,6 +12,8 @@ a fix is a patch.
   always has a value. With one it works as before.
 - `compact` on `TextInput` and `Select`: less padding, for a field in a row of controls. The
   text keeps its size.
+- `TagGroup`, a labelled row of toggle tags to pick several of a set, or with
+  `selection="single"` one at most. It takes `{ value, label }` options, as `Select` does.
 
 ## [2.7.0] - 2026-11-30
 

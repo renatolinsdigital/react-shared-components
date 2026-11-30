@@ -95,7 +95,7 @@ override any of them in its own CSS.
 | Layout         | `Container`, `Section`, `PageHero`, `PageTransition`    |
 | Navigation     | `SideNav`                                               |
 | Forms          | `Button`, `TextInput`, `TextArea`, `Select`, `Checkbox` |
-| Tags           | `Tag`, `TagFilter`                                      |
+| Tags           | `Tag`, `TagFilter`, `TagGroup`                          |
 | Content        | `Card`, `Markdown`, `MarkdownEditor`, `ShimmerImage`    |
 | Feedback       | `ToastProvider`, `useToast`                             |
 | Canvas effects | `MatrixContainer`, `OrbitalDots`                        |

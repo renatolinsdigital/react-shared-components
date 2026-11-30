@@ -18,6 +18,7 @@ import ShimmerImageDemo from './sections/ShimmerImageDemo';
 import SideNavDemo from './sections/SideNavDemo';
 import TagDemo from './sections/TagDemo';
 import TagFilterDemo from './sections/TagFilterDemo';
+import TagGroupDemo from './sections/TagGroupDemo';
 import TextAreaDemo from './sections/TextAreaDemo';
 import TextDemo from './sections/TextDemo';
 import TextInputDemo from './sections/TextInputDemo';
@@ -130,6 +131,7 @@ export const DEMO_GROUPS: DemoGroup[] = [
       'A row of tags that filters a list, with an "All" chip.',
       TagFilterDemo,
     ),
+    componentDemo('TagGroup', 'Labelled toggle tags, to pick several or one.', TagGroupDemo),
   ]),
   group('Content', 'Cards, Markdown in and out, and images that arrive gracefully.', 'document', [
     componentDemo('Card', 'A titled surface; with href, a link that lifts and glows.', CardDemo),
