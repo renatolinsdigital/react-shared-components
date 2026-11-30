@@ -123,7 +123,7 @@ export const DEMO_GROUPS: DemoGroup[] = [
     componentDemo('IconButton', 'A button that shows only an icon, with a name.', IconButtonDemo),
     componentDemo('TextInput', 'A labelled input with an error message.', TextInputDemo),
     componentDemo('TextArea', 'A labelled, vertically resizable text area.', TextAreaDemo),
-    componentDemo('Select', 'A labelled native select with a placeholder option.', SelectDemo),
+    componentDemo('Select', 'A labelled native select, placeholder optional.', SelectDemo),
     componentDemo('Checkbox', 'A native checkbox drawn as a selectable tile.', CheckboxDemo),
   ]),
   group('Tags', 'Pill labels, toggles and a filter row that keeps no state.', 'tag', [
