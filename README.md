@@ -113,7 +113,8 @@ export default function App() {
   [SegmentedControl](src/components/SegmentedControl/README.md),
   [Slider](src/components/Slider/README.md)
 - **Tags:** [Tag](src/components/Tag/README.md), [TagFilter](src/components/TagFilter/README.md),
-  [TagGroup](src/components/TagGroup/README.md)
+  [TagGroup](src/components/TagGroup/README.md),
+  [LevelChip](src/components/LevelChip/README.md)
 - **Content:** [Card](src/components/Card/README.md),
   [Accordion](src/components/Accordion/README.md), [Markdown](src/components/Markdown/README.md),
   [MarkdownEditor](src/components/MarkdownEditor/README.md),

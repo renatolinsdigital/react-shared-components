@@ -30,6 +30,13 @@
   color: $color-text-muted;
 }
 
+// A list that only groups what it holds, such as chips in a row
+.plainList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 // A group of controls, without the browser's border; its legend takes `.caption`
 .fieldset {
   min-width: 0;

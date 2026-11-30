@@ -17,6 +17,8 @@ a fix is a patch.
   its own language.
 - `Slider`, which picks a number from a range and shows it, in the app's words with
   `formatValue`, with optional `marks` under the track and a `hint`.
+- `LevelChip`, a small chip with a name and its level in dots, such as a skill and how well it
+  is known. `levelLabel` is what screen readers read.
 
 ### Changed
 

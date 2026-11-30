@@ -1,0 +1,94 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+$dot-size: 5px;
+
+.levelChip {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+  margin: 0;
+  padding: $space-sm $space-md;
+  overflow: hidden;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-bg-card;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  line-height: $line-height-snug;
+  white-space: nowrap;
+  color: $color-text;
+  transition:
+    transform $transition-slow,
+    border-color $transition-base,
+    box-shadow $transition-slow;
+
+  // An accent wash across the chip, shown under the pointer
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, translucent($color-accent, 0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity $transition-base;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: translucent($color-accent, 0.4);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+.label {
+  position: relative;
+}
+
+.dots {
+  position: relative;
+  display: inline-flex;
+  gap: 3px;
+}
+
+.dot,
+.filledDot {
+  box-sizing: border-box;
+  width: $dot-size;
+  height: $dot-size;
+  border-radius: 50%;
+}
+
+.dot {
+  background: $color-border-hover;
+}
+
+.filledDot {
+  background: $color-accent;
+}
+
+// Forced colours drop backgrounds, so an empty dot is a ring and a filled one is solid
+@media (forced-colors: active) {
+  .dot {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .filledDot {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .levelChip:hover {
+    transform: none;
+  }
+}

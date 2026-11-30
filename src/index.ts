@@ -19,6 +19,9 @@ export type { IconName, IconProps } from './components/Icon';
 export { default as IconButton } from './components/IconButton';
 export type { IconButtonProps } from './components/IconButton';
 
+export { default as LevelChip } from './components/LevelChip';
+export type { LevelChipProps } from './components/LevelChip';
+
 export { default as Markdown } from './components/Markdown';
 export type { MarkdownProps } from './components/Markdown';
 

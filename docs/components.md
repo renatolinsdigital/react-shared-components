@@ -53,6 +53,7 @@ How the system draws, sizes and places icons, `Icon`'s and an app's own, is unde
 | [Tag](../src/components/Tag/README.md)             | A pill label: plain, a toggle button, or removable.    |
 | [TagFilter](../src/components/TagFilter/README.md) | A row of tags that filters a list, with an "All" chip. |
 | [TagGroup](../src/components/TagGroup/README.md)   | Labelled toggle tags, to pick several or one.          |
+| [LevelChip](../src/components/LevelChip/README.md) | A name with its level in dots, such as a skill.        |
 
 ## Content
 

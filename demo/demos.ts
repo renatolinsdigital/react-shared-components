@@ -8,6 +8,7 @@ import CheckboxDemo from './sections/CheckboxDemo';
 import ContainerDemo from './sections/ContainerDemo';
 import IconButtonDemo from './sections/IconButtonDemo';
 import IconDemo from './sections/IconDemo';
+import LevelChipDemo from './sections/LevelChipDemo';
 import MarkdownDemo from './sections/MarkdownDemo';
 import MarkdownEditorDemo from './sections/MarkdownEditorDemo';
 import MatrixContainerDemo from './sections/MatrixContainerDemo';
@@ -139,7 +140,7 @@ export const DEMO_GROUPS: DemoGroup[] = [
     ),
     componentDemo('Slider', 'Picks a number from a range, showing its value.', SliderDemo),
   ]),
-  group('Tags', 'Pill labels, toggles and a filter row that keeps no state.', 'tag', [
+  group('Tags', 'Pill labels, toggles, a filter row and chips that show a level.', 'tag', [
     componentDemo('Tag', 'A pill label: plain, a toggle button, or removable.', TagDemo),
     componentDemo(
       'TagFilter',
@@ -147,6 +148,7 @@ export const DEMO_GROUPS: DemoGroup[] = [
       TagFilterDemo,
     ),
     componentDemo('TagGroup', 'Labelled toggle tags, to pick several or one.', TagGroupDemo),
+    componentDemo('LevelChip', 'A name with its level in dots.', LevelChipDemo),
   ]),
   group('Content', 'Cards, Markdown in and out, and images that arrive gracefully.', 'document', [
     componentDemo('Card', 'A titled surface; with href, a link that lifts and glows.', CardDemo),

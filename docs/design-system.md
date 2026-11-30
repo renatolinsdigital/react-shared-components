@@ -95,12 +95,12 @@ main one.
 
 The radius of a thing says what kind of thing it is:
 
-| Shape        | Means                                | Used by                                                                                          |
-| ------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| Pill         | Something you press or pick          | `Button`, `Tag`, `SegmentedControl`'s options, `Switch`'s track                                  |
-| 8px corners  | A form field, or a message           | `TextInput`, `TextArea`, `Select`, `Checkbox`, `MarkdownEditor`, toasts, `Card`'s icon tile      |
-| 12px corners | A surface that holds content         | `Card`, `Accordion` items                                                                        |
-| 4px corners  | A small item inside something larger | `SideNav` links, `Checkbox`'s box, `IconButton`, `MarkdownEditor`'s toolbar buttons, inline code |
+| Shape        | Means                                | Used by                                                                                                       |
+| ------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Pill         | Something you press or pick          | `Button`, `Tag`, `SegmentedControl`'s options, `Switch`'s track                                               |
+| 8px corners  | A form field, or a message           | `TextInput`, `TextArea`, `Select`, `Checkbox`, `MarkdownEditor`, toasts, `Card`'s icon tile                   |
+| 12px corners | A surface that holds content         | `Card`, `Accordion` items                                                                                     |
+| 4px corners  | A small item inside something larger | `SideNav` links, `Checkbox`'s box, `IconButton`, `LevelChip`, `MarkdownEditor`'s toolbar buttons, inline code |
 
 Edges are 1px lines in `--color-border`. On hover they move toward `--color-border-hover` or the
 accent, so an edge that changes colour says "this responds".
@@ -140,7 +140,9 @@ There is one set of breakpoints. Media queries use it from the smallest screen u
 Motion uses three durations: 150ms for colour on small targets, 250ms for borders, colours and
 fades, and 400ms for movement, on a curve that starts fast and settles gently. Movement is small
 and has a reason: a link card lifts 3px to say it is a link, a button presses in to 97% to
-confirm the press, a toast slides in a short way from the side to say it is new.
+confirm the press, a toast slides in a short way from the side to say it is new. `LevelChip` is
+the exception: under the pointer it lifts 2px as an accent edge appears, though nothing happens
+on a press.
 
 Everything that moves has a still version for visitors who prefer reduced motion: cards do not
 lift, toasts only fade, the canvases draw one frame and stop. Motion that runs on its own, the
