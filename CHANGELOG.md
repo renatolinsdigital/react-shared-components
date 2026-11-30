@@ -21,6 +21,11 @@ a fix is a patch.
   required: it names the button for screen readers and is the tooltip. A `danger` variant turns
   red on hover, and it never submits a form unless given `type="submit"`.
 
+### Fixed
+
+- A `ShimmerImage` of an SVG with no size of its own stayed hidden under the shimmer when the
+  file had arrived before the page's scripts ran.
+
 ## [2.7.0] - 2026-11-30
 
 ### Added

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ShimmerImage from './ShimmerImage';
 import styles from './ShimmerImage.module.scss';
@@ -79,16 +79,22 @@ describe('ShimmerImage fallback', () => {
     expect(await screen.findByText('No picture')).toBeInTheDocument();
   });
 
-  it('leaves a complete picture without a size of its own, such as an SVG, in place', async () => {
-    vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true);
-    HTMLImageElement.prototype.decode = () => Promise.resolve();
+  it.each([
+    ['with a fallback', placeholder],
+    ['without one', undefined],
+  ])(
+    'reveals a complete picture without a size of its own, such as an SVG, %s',
+    async (_, fallback) => {
+      vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true);
+      HTMLImageElement.prototype.decode = () => Promise.resolve();
 
-    render(<ShimmerImage src="/a.svg" alt="A logo" fallback={placeholder} />);
-    await Promise.resolve();
+      render(<ShimmerImage src="/a.svg" alt="A logo" fallback={fallback} />);
 
-    expect(screen.getByRole('img', { name: 'A logo' })).toBeInTheDocument();
-    expect(screen.queryByText('No picture')).not.toBeInTheDocument();
-  });
+      const picture = screen.getByRole('img', { name: 'A logo' });
+      await waitFor(() => expect(frameOf(picture)).toHaveClass(styles.loaded));
+      expect(screen.queryByText('No picture')).not.toBeInTheDocument();
+    },
+  );
 
   it('is not used without the prop: a broken image stays where it is', () => {
     render(<ShimmerImage src="/a.jpg" alt="A cover" />);

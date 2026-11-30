@@ -41,9 +41,17 @@ export default function ShimmerImage({
   // would then shimmer forever. The ref sees it already complete.
   const settleIfAlreadyComplete = (image: HTMLImageElement | null) => {
     if (!image?.complete) return;
-    if (image.naturalWidth > 0) setLoadedSrc(src);
-    // No width can also be an SVG without a size of its own, so decode() says which it is
-    else if (fallback !== undefined) image.decode?.().catch(() => setFailedSrc(src));
+    if (image.naturalWidth > 0) {
+      setLoadedSrc(src);
+      return;
+    }
+    // No width is a broken file or an SVG without a size of its own: decode() says which
+    image.decode?.().then(
+      () => setLoadedSrc(src),
+      () => {
+        if (fallback !== undefined) setFailedSrc(src);
+      },
+    );
   };
 
   if (fallback !== undefined && (!src || failedSrc === src)) return <>{fallback}</>;
