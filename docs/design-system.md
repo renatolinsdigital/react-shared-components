@@ -131,7 +131,8 @@ the side padding. `Section` gives a band of the page its vertical rhythm: 4rem a
 at all, and fills whatever holds it.
 
 There is one set of breakpoints. Media queries use it from the smallest screen up
-(`respond-to(md)` applies from 768px), and `Container`'s sizes are named after it, so a
+(`respond-to(md)` applies from 768px). A `Container` with no size takes the app's page width,
+`--container-max-width`, and `Container`'s sizes are named after the breakpoints, so a
 `Container size="lg"` stops growing exactly where the `lg` styles begin.
 
 ### 8. Motion that explains, and stops when asked

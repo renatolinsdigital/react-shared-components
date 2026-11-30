@@ -32,7 +32,8 @@ All props are required.
 ## Layout
 
 - It renders a [`Section`](../Section/README.md) without padding, holding a
-  [`Container`](../Container/README.md).
+  [`Container`](../Container/README.md) with no `size`, so it follows the app's
+  [`--container-max-width`](../Container/README.md#the-page-width).
 - The top padding is the navbar height (72px) plus 2rem, or 3rem from 768px up, so the title
   clears a fixed navbar.
 - On phones the parts stack: eyebrow, count, title, subtitle, line. From 768px the count moves to

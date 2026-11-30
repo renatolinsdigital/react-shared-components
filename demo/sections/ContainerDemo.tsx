@@ -37,12 +37,15 @@ const DEFAULT_SIZE: ContainerSize = 'xl';
 /** The width of the screen each container is drawn in, before it is scaled to fit the panel. */
 const SCREEN_WIDTH = 1920;
 
-const CODE = `<Container>Up to 1280px wide: xl, the default</Container>
+const CODE = `<Container>The page width: 1280px, or the app's --container-max-width</Container>
 <Container size="sm">Up to 640px wide</Container>
 <Container size="md">Up to 768px wide</Container>
 <Container size="lg">Up to 1024px wide</Container>
 <Container size="xxl">Up to 1600px wide</Container>
-<Container as="article" size="md">Renders an <article></Container>`;
+<Container as="article" size="md">Renders an <article></Container>
+
+/* In the app's CSS: widens every Container with no size, PageHero's too */
+:root { --container-max-width: 1400px; }`;
 
 export default function ContainerDemo(heading: DemoHeading) {
   const listRef = useRef<HTMLUListElement>(null);
@@ -64,8 +67,9 @@ export default function ContainerDemo(heading: DemoHeading) {
       {...heading}
       description={
         <>
-          Centres content and caps its width at one of five breakpoints. <code>size</code> picks the
-          breakpoint, <code>xl</code> by default; <code>as</code> picks the element.
+          Centres content and caps its width. <code>size</code> picks one of five breakpoints; with
+          none it is the app's page width, <code>--container-max-width</code>, which is the{' '}
+          <code>xl</code> width until the app sets it. <code>as</code> picks the element.
         </>
       }
       code={CODE}
@@ -80,7 +84,7 @@ export default function ContainerDemo(heading: DemoHeading) {
             <div className={demo.sizeHeader}>
               <code className={demo.propKey}>{size}</code>
               <span className={demo.sizeName}>{name}</span>
-              {size === DEFAULT_SIZE && <Tag label="default" />}
+              {size === DEFAULT_SIZE && <Tag label="unset page width" />}
               <span className={demo.sizeWidth}>{width}px</span>
             </div>
             <p className={demo.sizeDescription}>{description}</p>

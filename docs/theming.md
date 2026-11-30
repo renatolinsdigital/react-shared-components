@@ -146,7 +146,9 @@ the [app's own text](design-system.md#setting-text-in-the-app).
 
 ## What cannot be overridden
 
-Only the colours are custom properties. Spacing, font sizes, weights, line heights, letter
+Apart from the colours, one value is a custom property: `--container-max-width`, the app's page
+width, which a [`Container`](../src/components/Container/README.md#the-page-width) with no
+`size` follows. Spacing, font sizes, weights, line heights, letter
 spacing, radii, durations and breakpoints are Sass values, compiled into `styles.css` as plain
 numbers: they are the system's constants, and a
 CSS variable cannot change them. To adjust one component, pass a `className`; its rules join the

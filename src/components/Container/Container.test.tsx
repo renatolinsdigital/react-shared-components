@@ -4,10 +4,12 @@ import Container from './Container';
 import styles from './Container.module.scss';
 
 describe('Container', () => {
-  it('caps its width at the xl breakpoint by default', () => {
+  it("takes the page's width when it is given no size", () => {
     render(<Container as="article">Post</Container>);
 
-    expect(screen.getByRole('article')).toHaveClass(styles.container, styles.xl);
+    const container = screen.getByRole('article');
+    expect(container).toHaveClass(styles.container, styles.pageWidth);
+    expect(container).not.toHaveClass(styles.xl);
   });
 
   it('caps its width at the breakpoint that size names', () => {
@@ -30,7 +32,7 @@ describe('Container', () => {
     );
 
     expect(screen.getByRole('article').className).toBe(
-      `${styles.container} ${styles.xl} page-body`,
+      `${styles.container} ${styles.pageWidth} page-body`,
     );
   });
 });

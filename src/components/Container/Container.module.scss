@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use 'theme' as *;
 
 .container {
@@ -7,7 +8,14 @@
   padding: 0 $space-xl;
 }
 
-// One class per breakpoint, named after it: `.md` caps the container at 768px
+// With no size, a container is as wide as the app's pages: `--container-max-width`, set on
+// `:root` or on any element above, and the `xl` breakpoint without it
+.pageWidth {
+  max-width: var(--container-max-width, #{map.get($breakpoints, xl)});
+}
+
+// One class per breakpoint, named after it: `.md` caps the container at 768px. A size is a
+// fixed choice, so the app's page width does not reach it
 @each $size, $width in $breakpoints {
   .#{$size} {
     max-width: $width;
