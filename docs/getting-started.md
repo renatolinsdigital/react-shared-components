@@ -36,7 +36,7 @@ someone else. The repo on GitHub keeps its name. Import from `rl-react-component
 A release can also come straight from its git tag:
 
 ```bash
-npm install github:renatolinsdigital/react-shared-components#v2.9.0
+npm install github:renatolinsdigital/react-shared-components#v3.0.0
 ```
 
 npm downloads the repo at that tag and builds it during the install, so the first install takes
@@ -49,13 +49,13 @@ An app that should not reach a registry when it installs can keep the packed rel
 repo. Download it from npm:
 
 ```bash
-npm pack rl-react-components@2.9.0   # writes rl-react-components-2.9.0.tgz
+npm pack rl-react-components@3.0.0   # writes rl-react-components-3.0.0.tgz
 ```
 
 Copy the `.tgz` into the app, in a folder such as `vendor/`, commit it, and install it from there:
 
 ```bash
-npm install ./vendor/rl-react-components-2.9.0.tgz
+npm install ./vendor/rl-react-components-3.0.0.tgz
 ```
 
 Install the packed file, not the source archive from the
@@ -206,10 +206,10 @@ npm install react-shared-components@npm:rl-react-components
 An app that installs from GitHub can follow a range instead of one tag, with `#semver:`:
 
 ```bash
-npm install "github:renatolinsdigital/react-shared-components#semver:^2.0.0"
+npm install "github:renatolinsdigital/react-shared-components#semver:^3.0.0"
 ```
 
-That installs the newest `2.x` release at install time, and the lockfile pins it as usual.
+That installs the newest `3.x` release at install time, and the lockfile pins it as usual.
 
 ## Next steps
 

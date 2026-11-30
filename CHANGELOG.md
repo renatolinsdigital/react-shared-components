@@ -6,6 +6,11 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-11-30
+
+Code written for 2.x works as it is: nothing was removed or renamed, and no prop changed. The one
+change in how existing screens look is that a disabled `Button` now looks disabled.
+
 ### Added
 
 - `Tabs`, a row of tabs with the selected one's panel under it. Tab reaches the row once, and
