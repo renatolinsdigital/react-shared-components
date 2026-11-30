@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-11-30
+
 ### Changed
 
 - The docs present Inter, Space Grotesk and JetBrains Mono, defined in the theme, as the design
