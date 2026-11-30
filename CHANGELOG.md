@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-11-30
+
 ### Added
 
 - `Checkbox`, a native checkbox drawn as a tile: a small box and its label in a bordered card
