@@ -108,7 +108,8 @@ export default function App() {
 - **Forms:** [Button](src/components/Button/README.md),
   [IconButton](src/components/IconButton/README.md),
   [TextInput](src/components/TextInput/README.md), [TextArea](src/components/TextArea/README.md),
-  [Select](src/components/Select/README.md), [Checkbox](src/components/Checkbox/README.md)
+  [Select](src/components/Select/README.md), [Checkbox](src/components/Checkbox/README.md),
+  [Switch](src/components/Switch/README.md)
 - **Tags:** [Tag](src/components/Tag/README.md), [TagFilter](src/components/TagFilter/README.md),
   [TagGroup](src/components/TagGroup/README.md)
 - **Content:** [Card](src/components/Card/README.md),

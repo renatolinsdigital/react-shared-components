@@ -1,0 +1,105 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+$track-width: 44px;
+$track-height: 24px;
+$thumb-size: 16px;
+$thumb-inset: 3px;
+// The thumb's room inside the track's 1px border
+$thumb-travel: $track-width - 2px - $thumb-size - 2 * $thumb-inset;
+
+.switch {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+  margin: 0;
+}
+
+// The native input stays in the page, unseen, over the switch and its label: a click, a touch
+// and a screen reader's touch exploration all land on it, and the track draws its state
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.track {
+  box-sizing: border-box;
+  position: relative;
+  flex-shrink: 0;
+  width: $track-width;
+  height: $track-height;
+  border: 1px solid $color-text-muted;
+  border-radius: $radius-full;
+  background: $color-bg-input;
+  transition:
+    background-color $transition-base,
+    border-color $transition-base;
+
+  // The thumb is all border, which forced colours keep where they drop backgrounds
+  &::after {
+    content: '';
+    box-sizing: border-box;
+    position: absolute;
+    top: $thumb-inset;
+    left: $thumb-inset;
+    width: $thumb-size;
+    height: $thumb-size;
+    border: calc(#{$thumb-size} / 2) solid $color-text-secondary;
+    border-radius: 50%;
+    transition:
+      transform $transition-base,
+      border-color $transition-base;
+  }
+}
+
+.label {
+  font-size: $font-size-sm;
+  line-height: $line-height-snug;
+  color: $color-text;
+}
+
+.hiddenLabel {
+  @include visually-hidden;
+}
+
+.input:hover:not(:checked):not(:disabled) + .track {
+  border-color: $color-text-secondary;
+}
+
+.input:checked + .track {
+  border-color: $color-accent;
+  background: $color-accent;
+
+  &::after {
+    border-color: $color-bg;
+    transform: translateX($thumb-travel);
+  }
+}
+
+// The input that has the focus is unseen, so the ring is drawn on the track
+.input:focus-visible + .track {
+  outline: 2px solid $color-accent;
+  outline-offset: 2px;
+}
+
+.input:disabled + .track,
+.input:disabled ~ .label {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track::after {
+    transition: none;
+  }
+}

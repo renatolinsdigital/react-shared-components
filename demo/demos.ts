@@ -18,6 +18,7 @@ import SectionDemo from './sections/SectionDemo';
 import SelectDemo from './sections/SelectDemo';
 import ShimmerImageDemo from './sections/ShimmerImageDemo';
 import SideNavDemo from './sections/SideNavDemo';
+import SwitchDemo from './sections/SwitchDemo';
 import TabsDemo from './sections/TabsDemo';
 import TagDemo from './sections/TagDemo';
 import TagFilterDemo from './sections/TagFilterDemo';
@@ -121,13 +122,14 @@ export const DEMO_GROUPS: DemoGroup[] = [
     componentDemo('SideNav', 'A vertical menu of links in titled groups, with icons.', SideNavDemo),
     componentDemo('Tabs', "A row of tabs with the selected one's panel under it.", TabsDemo),
   ]),
-  group('Forms', 'Fields tied to their labels, and buttons in four variants.', 'input', [
+  group('Forms', 'Fields tied to their labels, switches and buttons.', 'input', [
     componentDemo('Button', 'A pill button in four variants and three sizes.', ButtonDemo),
     componentDemo('IconButton', 'A button that shows only an icon, with a name.', IconButtonDemo),
     componentDemo('TextInput', 'A labelled input with an error message.', TextInputDemo),
     componentDemo('TextArea', 'A labelled, vertically resizable text area.', TextAreaDemo),
     componentDemo('Select', 'A labelled native select, placeholder optional.', SelectDemo),
     componentDemo('Checkbox', 'A native checkbox drawn as a selectable tile.', CheckboxDemo),
+    componentDemo('Switch', 'Turns one thing on or off, at once.', SwitchDemo),
   ]),
   group('Tags', 'Pill labels, toggles and a filter row that keeps no state.', 'tag', [
     componentDemo('Tag', 'A pill label: plain, a toggle button, or removable.', TagDemo),

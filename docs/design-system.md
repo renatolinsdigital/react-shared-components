@@ -97,7 +97,7 @@ The radius of a thing says what kind of thing it is:
 
 | Shape        | Means                                | Used by                                                                                          |
 | ------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| Pill         | Something you press or pick          | `Button`, `Tag`                                                                                  |
+| Pill         | Something you press or pick          | `Button`, `Tag`, `Switch`'s track                                                                |
 | 8px corners  | A form field, or a message           | `TextInput`, `TextArea`, `Select`, `Checkbox`, `MarkdownEditor`, toasts, `Card`'s icon tile      |
 | 12px corners | A surface that holds content         | `Card`, `Accordion` items                                                                        |
 | 4px corners  | A small item inside something larger | `SideNav` links, `Checkbox`'s box, `IconButton`, `MarkdownEditor`'s toolbar buttons, inline code |
@@ -494,10 +494,11 @@ A state looks the same on every component that has it, so a visitor learns it on
 | Focus on a checkbox         | A 2px accent outline around the tile                                | `Checkbox`                                                                 |
 | Focus on an accordion title | A 2px accent outline inside the item                                | `Accordion`                                                                |
 | Focus on a tab              | A 2px accent outline inside the tab                                 | `Tabs`                                                                     |
+| Focus on a switch           | A 2px accent outline around the track                               | `Switch`                                                                   |
 | Focus on a button or tag    | The browser's own focus ring                                        | `Button`, `IconButton`, `Tag`, `TagFilter` chips                           |
 | Pressed, selected, current  | An accent fill, or an accent-dim fill with accent text              | Primary button, pressed `Tag`, ticked `Checkbox`, `SideNav`'s current link |
 | Error                       | A danger border, and a message in the danger colour under the field | `TextInput`                                                                |
-| Disabled                    | Dimmed (0.3 on `IconButton`, 0.5 elsewhere), with no hover look     | `Button`, `IconButton`, `Checkbox`                                         |
+| Disabled                    | Dimmed (0.3 on `IconButton`, 0.5 elsewhere), with no hover look     | `Button`, `IconButton`, `Checkbox`, `Switch`                               |
 
 ## How a component's API is shaped
 
@@ -508,9 +509,9 @@ The props follow the same habits from one component to the next:
 - **`variant` for a look, `size` for a scale.** `Button` has four variants and three sizes;
   `Section` has two variants. `Container`'s sizes are named after the breakpoints they cap at,
   and `Text`'s after the steps of the type scale.
-- **Native elements stay native.** `Button`, `TextInput`, `TextArea`, `Select` and `Checkbox`
-  take every attribute of the element they render and pass it through. `Checkbox` fixes one,
-  `type`.
+- **Native elements stay native.** `Button`, `TextInput`, `TextArea`, `Select`, `Checkbox` and
+  `Switch` take the attributes of the element they render and pass them through. `Checkbox` fixes
+  `type`, and `Switch` fixes `type` and `role`.
 - **`as` swaps what renders.** A router's link component in `Button`, `Card` and `SideNav`, so
   they navigate without a page load; a semantic element in `Container`, `Text` and the canvases.
 - **`className` is added, never replacing.** It joins the component's own class, for the app's

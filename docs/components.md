@@ -42,6 +42,7 @@ How the system draws, sizes and places icons, `Icon`'s and an app's own, is unde
 | [TextArea](../src/components/TextArea/README.md)     | A labelled, vertically resizable text area.     |
 | [Select](../src/components/Select/README.md)         | A labelled native select, placeholder optional. |
 | [Checkbox](../src/components/Checkbox/README.md)     | A native checkbox drawn as a selectable tile.   |
+| [Switch](../src/components/Switch/README.md)         | Turns one thing on or off, at once.             |
 
 ## Tags
 

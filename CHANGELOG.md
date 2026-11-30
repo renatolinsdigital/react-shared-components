@@ -10,6 +10,8 @@ a fix is a patch.
 
 - `Tabs`, a row of tabs with the selected one's panel under it. Tab reaches the row once, and
   the arrows, Home and End move along it. The app can keep the selection with `activeId`.
+- `Switch`, which turns one thing on or off at once: a native checkbox with the `switch` role,
+  so its value goes with a form. `hideLabel` keeps its name for screen readers only.
 
 ### Changed
 

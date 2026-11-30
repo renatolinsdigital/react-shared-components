@@ -29,6 +29,7 @@ screen reader hears.
 | --------------------------------- | ----------------------------------------------------------- | ----------------------------------------- |
 | `TextInput`, `TextArea`, `Select` | `label`, tied to the field with `htmlFor`                   | No: without a visible label, `aria-label` |
 | `Checkbox`                        | `label`, which wraps the input                              | Yes                                       |
+| `Switch`                          | `label`, which wraps the input; `hideLabel` hides it        | Yes                                       |
 | `Tabs` row                        | `label`, which names the `tablist`; each tab by its `label` | Yes                                       |
 | `TagGroup`                        | `label`, the legend of its fieldset                         | Yes                                       |
 | `MarkdownEditor` text area        | `label`                                                     | Yes                                       |
@@ -79,7 +80,8 @@ Two places work differently from the rest:
 ## States, errors and announcements
 
 - Clickable `Tag`s, and the tags of `TagFilter` and `TagGroup`, report `aria-pressed`.
-- `Checkbox` is a native checkbox, so it reports whether it is ticked on its own.
+- `Checkbox` is a native checkbox, so it reports whether it is ticked on its own. `Switch` is one
+  with the `switch` role, reported as on or off.
 - `Tabs` reports the selected tab with `aria-selected`, and ties each tab to its panel.
 - A disabled `Button` is dimmed. Dimmed text can fall under the contrast of AA, which WCAG
   allows for a control that is not available, so say why where it matters.
@@ -102,6 +104,7 @@ Two places work differently from the rest:
   Space, for buttons). The library's buttons say `type="button"`, so none of them submits a form.
 - An `Accordion` title takes focus with Tab, and Enter or Space opens and closes it.
 - `Tabs` is one stop for Tab. The left and right arrows, Home and End move along the row.
+- `Switch` turns with Space.
 - In `MarkdownEditor`, Tab indents. Shift+Tab moves focus back, and Escape, then Tab, moves it
   on. `labels.tabHint` tells screen reader users how.
 - `useDragReorder`'s dragging needs a mouse. `moveItem` reorders from buttons, for the keyboard
@@ -121,10 +124,11 @@ Two places work differently from the rest:
 ## Motion
 
 - For visitors who prefer reduced motion (`prefers-reduced-motion: reduce`): toasts fade without
-  sliding, cards do not lift, `Accordion` items open at once, `ShimmerImage` has no sweep or blur, the line under the `PageHero`
-  title is drawn at once, `SideNav`'s accent bar appears without growing, and the canvases hold
-  still. `MatrixContainer` and `OrbitalDots` draw one frame and stop, and follow the setting if it
-  changes while the page is open. `PageTransition` keeps its fade, since nothing moves.
+  sliding, cards do not lift, `Accordion` items open at once, `ShimmerImage` has no sweep or
+  blur, the `Switch` thumb moves at once, the line under the `PageHero` title is drawn at once,
+  `SideNav`'s accent bar appears without growing, and the canvases hold still. `MatrixContainer`
+  and `OrbitalDots` draw one frame and stop, and follow the setting if it changes while the page
+  is open. `PageTransition` keeps its fade, since nothing moves.
 - Motion that runs on its own for more than five seconds should come with a way to pause it
   (WCAG 2.2.2). The pause control is the app's; the switch is `paused` on `MatrixContainer` and
   `OrbitalDots`, and the third argument of `useRotatingMessage`:
