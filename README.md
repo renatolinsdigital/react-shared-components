@@ -139,39 +139,6 @@ Each name links to the component's README, with every prop and an example.
 Releases follow `MAJOR.MINOR.PATCH`, each one a git tag and a version on npm, with its notes in
 [CHANGELOG.md](CHANGELOG.md). [RELEASING.md](RELEASING.md) explains how a release is made.
 
-### Publishing a new version
-
-For maintainers. Ideally the version is already bumped, committed and tagged by now (steps 1 to 6
-of [RELEASING.md](RELEASING.md)). If it is, skip to the second block. `X.Y.Z` is the new version.
-
-```bash
-# 1. Bump and tag, if not done yet
-npm version X.Y.Z --no-git-tag-version   # sets the version in package.json and the lockfile
-# move the CHANGELOG.md entries under "## [X.Y.Z] - <date>", then:
-git add package.json package-lock.json CHANGELOG.md docs/getting-started.md
-git commit -m "chore(release): X.Y.Z"
-git tag -a vX.Y.Z -m "X.Y.Z"
-git push origin master
-git push origin vX.Y.Z
-
-# 2. Build and publish, from the tagged commit
-npm login                           # once per machine
-git describe --exact-match --tags   # must print vX.Y.Z
-npm ci                              # clean install from the lockfile
-npm pack                            # builds dist/ and writes rl-react-components-X.Y.Z.tgz to inspect
-npm publish --dry-run               # runs the checks and the build, lists the files, publishes nothing
-npm publish                         # asks for your two-factor code
-```
-
-`npm publish` takes the name and version from `package.json` in the folder it runs in, packs that
-folder again, and uploads the result. It never reads the `.tgz` that `npm pack` wrote, or its
-filename: that file is only there to inspect, and npm named it from `package.json` in the first
-place. npm knows nothing of git either, which is why `git describe` checks the folder holds the
-tagged commit before the publish.
-
-On Windows, run them from PowerShell. [docs/publishing.md](docs/publishing.md) explains each step,
-the `.tgz` file, and what to do when something fails.
-
 ## License
 
 [MIT](LICENSE). The license file ships inside the installed package.
