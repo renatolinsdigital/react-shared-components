@@ -13,7 +13,10 @@ const PHOTOS = [
 const CODE = `// The parent must be positioned and sized: the image fills it.
 <div style={{ position: 'relative', aspectRatio: '4 / 3' }}>
   <ShimmerImage src={coverUrl} alt="Code on a laptop screen" />
-</div>`;
+</div>
+
+// Shown instead when src is empty or its file cannot be loaded
+<ShimmerImage src={coverUrl} alt="A cover" fallback={<div className="tile">No picture</div>} />`;
 
 export default function ShimmerImageDemo(heading: DemoHeading) {
   // A new query string makes each photo a fresh request, so the shimmer shows again
@@ -35,6 +38,13 @@ export default function ShimmerImageDemo(heading: DemoHeading) {
               />
             </div>
           ))}
+          <div className={demo.imageFrame}>
+            <ShimmerImage
+              src="data:image/png;base64,not-a-picture"
+              alt="A broken picture"
+              fallback={<div className={demo.imageFallback}>No picture</div>}
+            />
+          </div>
         </div>
         <div>
           <Button

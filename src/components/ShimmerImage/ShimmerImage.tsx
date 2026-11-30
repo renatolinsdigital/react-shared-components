@@ -10,23 +10,43 @@ export interface ShimmerImageProps extends Omit<
   src: string;
   /** Describes the picture. Pass an empty string for a decorative one. */
   alt: string;
+  /**
+   * Shown in place of the image when `src` is empty or its file cannot be loaded, such as a
+   * placeholder tile. Without it a broken image keeps shimmering.
+   */
+  fallback?: React.ReactNode;
 }
 
 /**
  * An `<img>` that fills its positioned parent, shows a shimmer while the file loads and fades the
  * picture in once it has decoded. `className` lands on the `<img>`.
  */
-export default function ShimmerImage({ src, alt, className, ...imageProps }: ShimmerImageProps) {
+export default function ShimmerImage({
+  src,
+  alt,
+  fallback,
+  className,
+  onError,
+  ...imageProps
+}: ShimmerImageProps) {
   // Tracks which src loaded, not just whether one did, so a new src on a mounted component
   // shimmers again instead of popping in.
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const isLoaded = loadedSrc === src;
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  // A failure belongs to the src that failed: any other one, even one seen before, is tried
+  if (failedSrc !== null && failedSrc !== src) setFailedSrc(null);
 
-  // A cached image can finish loading before hydration attaches onLoad, and would then shimmer
-  // forever. The ref sees it already complete and reveals it.
-  const revealIfAlreadyLoaded = (image: HTMLImageElement | null) => {
-    if (image?.complete && image.naturalWidth > 0) setLoadedSrc(src);
+  // An image can finish, loaded or broken, before hydration attaches onLoad and onError, and
+  // would then shimmer forever. The ref sees it already complete.
+  const settleIfAlreadyComplete = (image: HTMLImageElement | null) => {
+    if (!image?.complete) return;
+    if (image.naturalWidth > 0) setLoadedSrc(src);
+    // No width can also be an SVG without a size of its own, so decode() says which it is
+    else if (fallback !== undefined) image.decode?.().catch(() => setFailedSrc(src));
   };
+
+  if (fallback !== undefined && (!src || failedSrc === src)) return <>{fallback}</>;
 
   return (
     <div className={`${styles.frame} ${isLoaded ? styles.loaded : ''}`}>
@@ -34,11 +54,15 @@ export default function ShimmerImage({ src, alt, className, ...imageProps }: Shi
       <div className={styles.reveal}>
         <img
           {...imageProps}
-          ref={revealIfAlreadyLoaded}
+          ref={settleIfAlreadyComplete}
           src={src}
           alt={alt}
           className={[styles.image, className].filter(Boolean).join(' ')}
           onLoad={() => setLoadedSrc(src)}
+          onError={(event) => {
+            setFailedSrc(src);
+            onError?.(event);
+          }}
         />
       </div>
     </div>

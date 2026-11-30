@@ -24,14 +24,15 @@ import { ShimmerImage } from 'rl-react-components';
 
 ## Props
 
-| Prop        | Type     | Default  | Description                                                   |
-| ----------- | -------- | -------- | ------------------------------------------------------------- |
-| `src`       | `string` | required | The image URL.                                                |
-| `alt`       | `string` | required | Describes the picture. Pass `""` for a decorative one.        |
-| `className` | `string` | none     | Lands on the `<img>` itself, for hover zooms or GSAP targets. |
+| Prop        | Type        | Default  | Description                                                   |
+| ----------- | ----------- | -------- | ------------------------------------------------------------- |
+| `src`       | `string`    | required | The image URL.                                                |
+| `alt`       | `string`    | required | Describes the picture. Pass `""` for a decorative one.        |
+| `fallback`  | `ReactNode` | none     | Shown instead when `src` is empty or fails to load.           |
+| `className` | `string`    | none     | Lands on the `<img>` itself, for hover zooms or GSAP targets. |
 
 Every other `<img>` attribute (`srcSet`, `sizes`, `loading`, `decoding`) passes straight through,
-except `onLoad`, which the component uses.
+except `onLoad`, which the component uses. `onError` is called as it would be on an `<img>`.
 
 ## Behaviour
 
@@ -45,11 +46,30 @@ except `onLoad`, which the component uses.
   an image that is already complete, so it never shimmers forever after server rendering.
 - Visitors who ask for reduced motion get no shimmer sweep and no blur, only the fade.
 
+## When there is no picture
+
+Pass `fallback` and it takes the place of the whole component when `src` is empty, or its file
+cannot be loaded. Style it to fill the same parent:
+
+```tsx
+<ShimmerImage
+  src={project.coverUrl}
+  alt={project.coverAlt}
+  fallback={<div className={styles.placeholder}>{project.name[0]}</div>}
+/>
+```
+
+- A new `src` is tried again, even one that failed earlier.
+- An image that broke before hydration attached `onError` is caught too.
+- Without `fallback`, a broken image keeps shimmering, as before.
+
 ## Accessibility
 
 - `alt` is required. Describe the picture, or pass `""` for a decorative one, which screen
   readers skip.
 - The shimmer layers are empty boxes with nothing to read.
+- The `fallback` replaces the `<img>`, `alt` and all. When the missing picture carried
+  information, give the fallback the same words, such as with `role="img"` and `aria-label`.
 
 ## Responsive images
 

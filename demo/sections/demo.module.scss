@@ -356,6 +356,17 @@ $screen-height: 72px;
   border-radius: $radius-md;
 }
 
+// What ShimmerImageDemo shows in place of a picture that cannot load
+.imageFallback {
+  @include flex-center;
+  position: absolute;
+  inset: 0;
+  border: 1px dashed $color-border-hover;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
 // ── Canvas effects ──
 
 .effectBox {

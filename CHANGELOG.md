@@ -14,6 +14,9 @@ a fix is a patch.
   text keeps its size.
 - `TagGroup`, a labelled row of toggle tags to pick several of a set, or with
   `selection="single"` one at most. It takes `{ value, label }` options, as `Select` does.
+- `fallback` on `ShimmerImage`: shown in place of the image when `src` is empty or its file
+  cannot be loaded, including one that broke before the page's scripts ran. Without it nothing
+  changes.
 
 ## [2.7.0] - 2026-11-30
 
