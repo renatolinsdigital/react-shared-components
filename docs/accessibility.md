@@ -37,6 +37,7 @@ screen reader hears.
 | Toast close button (`×`)          | `ToastProvider`'s `dismissLabel`                            | Yes                                       |
 | `Button`                          | Its text, or `aria-label` when it holds only an icon        | No: see below                             |
 | `Card` with `href`                | Its `title`; the description becomes its description        | Yes                                       |
+| `Accordion` item                  | Its `title`, the text of the `<summary>`                    | Yes                                       |
 | `ShimmerImage`                    | `alt`, or `""` for a decorative picture                     | Yes                                       |
 | `TagFilter` row                   | `groupLabel`, which makes the row a named group             | No                                        |
 | `SideNav`                         | `label`, which names its navigation landmark                | Yes                                       |
@@ -78,6 +79,7 @@ Two places work differently from the rest:
 
 - Clickable `Tag`s, and the tags of `TagFilter` and `TagGroup`, report `aria-pressed`.
 - `Checkbox` is a native checkbox, so it reports whether it is ticked on its own.
+- `Accordion` items are native `<details>`, so each title reports whether it is expanded.
 - `SideNav` marks its current link with `aria-current`: `page` by default, or `location` for links
   to sections of one page.
 - A `hint` on `TextInput`, `TextArea` or `Select` describes the field (`aria-describedby`), so a
@@ -94,6 +96,7 @@ Two places work differently from the rest:
 
 - Everything clickable is a `<button>` or a link, so it takes focus and answers to Enter (and
   Space, for buttons). The library's buttons say `type="button"`, so none of them submits a form.
+- An `Accordion` title takes focus with Tab, and Enter or Space opens and closes it.
 - In `MarkdownEditor`, Tab indents. Shift+Tab moves focus back, and Escape, then Tab, moves it
   on. `labels.tabHint` tells screen reader users how.
 - `useDragReorder`'s dragging needs a mouse. `moveItem` reorders from buttons, for the keyboard
@@ -113,7 +116,7 @@ Two places work differently from the rest:
 ## Motion
 
 - For visitors who prefer reduced motion (`prefers-reduced-motion: reduce`): toasts fade without
-  sliding, cards do not lift, `ShimmerImage` has no sweep or blur, the line under the `PageHero`
+  sliding, cards do not lift, `Accordion` items open at once, `ShimmerImage` has no sweep or blur, the line under the `PageHero`
   title is drawn at once, `SideNav`'s accent bar appears without growing, and the canvases hold
   still. `MatrixContainer` and `OrbitalDots` draw one frame and stop, and follow the setting if it
   changes while the page is open. `PageTransition` keeps its fade, since nothing moves.

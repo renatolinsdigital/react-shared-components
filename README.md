@@ -110,7 +110,8 @@ export default function App() {
   [Select](src/components/Select/README.md), [Checkbox](src/components/Checkbox/README.md)
 - **Tags:** [Tag](src/components/Tag/README.md), [TagFilter](src/components/TagFilter/README.md),
   [TagGroup](src/components/TagGroup/README.md)
-- **Content:** [Card](src/components/Card/README.md), [Markdown](src/components/Markdown/README.md),
+- **Content:** [Card](src/components/Card/README.md),
+  [Accordion](src/components/Accordion/README.md), [Markdown](src/components/Markdown/README.md),
   [MarkdownEditor](src/components/MarkdownEditor/README.md),
   [ShimmerImage](src/components/ShimmerImage/README.md)
 - **Feedback:** [Toast](src/components/Toast/README.md) (`ToastProvider` and `useToast`)

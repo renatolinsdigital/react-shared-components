@@ -1,3 +1,6 @@
+export { default as Accordion } from './components/Accordion';
+export type { AccordionItem, AccordionProps } from './components/Accordion';
+
 export { default as Button } from './components/Button';
 export type { ButtonProps } from './components/Button';
 

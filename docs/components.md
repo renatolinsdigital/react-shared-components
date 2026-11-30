@@ -55,6 +55,7 @@ How the system draws, sizes and places icons, `Icon`'s and an app's own, is unde
 | Component                                                    | What it does                                                   |
 | ------------------------------------------------------------ | -------------------------------------------------------------- |
 | [Card](../src/components/Card/README.md)                     | A titled surface; with `href`, a link that lifts and glows.    |
+| [Accordion](../src/components/Accordion/README.md)           | Titles that open and close their content.                      |
 | [Markdown](../src/components/Markdown/README.md)             | Renders Markdown safely, with GitHub tables and strikethrough. |
 | [MarkdownEditor](../src/components/MarkdownEditor/README.md) | A Markdown text area with a toolbar and a live preview.        |
 | [ShimmerImage](../src/components/ShimmerImage/README.md)     | An image that shimmers while loading, then fades in.           |

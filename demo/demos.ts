@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import type { IconName } from 'rl-react-components';
 import type { DemoHeading } from './components/DemoSection';
+import AccordionDemo from './sections/AccordionDemo';
 import ButtonDemo from './sections/ButtonDemo';
 import CardDemo from './sections/CardDemo';
 import CheckboxDemo from './sections/CheckboxDemo';
@@ -137,6 +138,7 @@ export const DEMO_GROUPS: DemoGroup[] = [
   ]),
   group('Content', 'Cards, Markdown in and out, and images that arrive gracefully.', 'document', [
     componentDemo('Card', 'A titled surface; with href, a link that lifts and glows.', CardDemo),
+    componentDemo('Accordion', 'Titles that open and close their content.', AccordionDemo),
     componentDemo('Markdown', 'Renders Markdown safely, with GitHub tables.', MarkdownDemo),
     componentDemo(
       'MarkdownEditor',

@@ -6,6 +6,14 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Added
+
+- `Accordion`, titles that open and close their content, on the browser's own `<details>`: it
+  works from the keyboard and before the page's scripts load. Several items can be open, or with
+  `singleOpen` one at a time; `defaultOpen` picks the ones open at first, and `headingLevel`
+  puts the titles in the page outline. The height animates where the browser supports it, and
+  not for visitors who ask for reduced motion.
+
 ## [2.8.0] - 2026-11-30
 
 ### Added

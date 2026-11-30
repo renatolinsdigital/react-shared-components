@@ -96,7 +96,7 @@ override any of them in its own CSS.
 | Navigation     | `SideNav`                                                             |
 | Forms          | `Button`, `IconButton`, `TextInput`, `TextArea`, `Select`, `Checkbox` |
 | Tags           | `Tag`, `TagFilter`, `TagGroup`                                        |
-| Content        | `Card`, `Markdown`, `MarkdownEditor`, `ShimmerImage`                  |
+| Content        | `Card`, `Accordion`, `Markdown`, `MarkdownEditor`, `ShimmerImage`     |
 | Feedback       | `ToastProvider`, `useToast`                                           |
 | Canvas effects | `MatrixContainer`, `OrbitalDots`                                      |
 | Hooks          | `useDragReorder`, `useRotatingMessage`                                |
