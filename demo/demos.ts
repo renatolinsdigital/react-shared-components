@@ -19,6 +19,7 @@ import SegmentedControlDemo from './sections/SegmentedControlDemo';
 import SelectDemo from './sections/SelectDemo';
 import ShimmerImageDemo from './sections/ShimmerImageDemo';
 import SideNavDemo from './sections/SideNavDemo';
+import SliderDemo from './sections/SliderDemo';
 import SwitchDemo from './sections/SwitchDemo';
 import TabsDemo from './sections/TabsDemo';
 import TagDemo from './sections/TagDemo';
@@ -123,7 +124,7 @@ export const DEMO_GROUPS: DemoGroup[] = [
     componentDemo('SideNav', 'A vertical menu of links in titled groups, with icons.', SideNavDemo),
     componentDemo('Tabs', "A row of tabs with the selected one's panel under it.", TabsDemo),
   ]),
-  group('Forms', 'Fields tied to their labels, switches and buttons.', 'input', [
+  group('Forms', 'Fields tied to their labels, switches, sliders and buttons.', 'input', [
     componentDemo('Button', 'A pill button in four variants and three sizes.', ButtonDemo),
     componentDemo('IconButton', 'A button that shows only an icon, with a name.', IconButtonDemo),
     componentDemo('TextInput', 'A labelled input with an error message.', TextInputDemo),
@@ -136,6 +137,7 @@ export const DEMO_GROUPS: DemoGroup[] = [
       'Picks one of a few options, drawn as one control.',
       SegmentedControlDemo,
     ),
+    componentDemo('Slider', 'Picks a number from a range, showing its value.', SliderDemo),
   ]),
   group('Tags', 'Pill labels, toggles and a filter row that keeps no state.', 'tag', [
     componentDemo('Tag', 'A pill label: plain, a toggle button, or removable.', TagDemo),

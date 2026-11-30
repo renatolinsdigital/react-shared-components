@@ -6,6 +6,7 @@ import {
   MATRIX_PRESETS,
   MATRIX_THEME_CONFIG,
   MatrixContainer,
+  Slider,
   Tag,
 } from 'rl-react-components';
 import type { MatrixConfig } from 'rl-react-components';
@@ -99,33 +100,6 @@ function snippetFor({ numbers, color, glyphText, canvasOpacity, paused }: Snippe
   return `${declaration}<MatrixContainer ${props.join(' ')}>
   <h4>Content sits above the rain</h4>
 </MatrixContainer>`;
-}
-
-interface SliderProps {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  onChange: (value: number) => void;
-  valueText?: string;
-}
-
-function Slider({ label, value, min, max, step, onChange, valueText }: SliderProps) {
-  return (
-    <label className={demo.slider}>
-      {label}
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        aria-valuetext={valueText}
-        onChange={(event) => onChange(Number(event.target.value))}
-      />
-    </label>
-  );
 }
 
 export default function MatrixContainerDemo(heading: DemoHeading) {
@@ -283,61 +257,69 @@ export default function MatrixContainerDemo(heading: DemoHeading) {
 
         <div className={demo.grid}>
           <Slider
-            label={`Column density: ${round(numbers.columnDensity)}`}
+            label="Column density"
+            formatValue={round}
             value={numbers.columnDensity}
             min={0.05}
             max={1}
             step={0.05}
-            onChange={setNumber('columnDensity')}
+            onChange={(event) => setNumber('columnDensity')(Number(event.target.value))}
           />
           <Slider
-            label={`Speed: ${numbers.tickMs} ms per row`}
+            label="Speed"
             value={TICK_MS_FASTEST + TICK_MS_SLOWEST - numbers.tickMs}
             min={TICK_MS_FASTEST}
             max={TICK_MS_SLOWEST}
             step={10}
-            valueText={`${numbers.tickMs} milliseconds per row`}
-            onChange={(value) => setNumber('tickMs')(TICK_MS_FASTEST + TICK_MS_SLOWEST - value)}
+            formatValue={(value) => `${TICK_MS_FASTEST + TICK_MS_SLOWEST - value} ms per row`}
+            onChange={(event) =>
+              setNumber('tickMs')(TICK_MS_FASTEST + TICK_MS_SLOWEST - Number(event.target.value))
+            }
           />
           <Slider
-            label={`Font size: ${numbers.fontSize}px`}
+            label="Font size"
+            formatValue={(size) => `${size}px`}
             value={numbers.fontSize}
             min={10}
             max={32}
             step={1}
-            onChange={setNumber('fontSize')}
+            onChange={(event) => setNumber('fontSize')(Number(event.target.value))}
           />
           <Slider
-            label={`Trail length: ${numbers.trailLength} rows`}
+            label="Trail length"
+            formatValue={(rows) => `${rows} rows`}
             value={numbers.trailLength}
             min={2}
             max={30}
             step={1}
-            onChange={setNumber('trailLength')}
+            onChange={(event) => setNumber('trailLength')(Number(event.target.value))}
           />
           <Slider
-            label={`Head opacity: ${round(numbers.headOpacity)}`}
+            label="Head opacity"
+            formatValue={round}
             value={numbers.headOpacity}
             min={0}
             max={1}
             step={0.05}
-            onChange={setNumber('headOpacity')}
+            onChange={(event) => setNumber('headOpacity')(Number(event.target.value))}
           />
           <Slider
-            label={`Trail opacity: ${round(numbers.trailOpacityMax)}`}
+            label="Trail opacity"
+            formatValue={round}
             value={numbers.trailOpacityMax}
             min={0}
             max={1}
             step={0.05}
-            onChange={setNumber('trailOpacityMax')}
+            onChange={(event) => setNumber('trailOpacityMax')(Number(event.target.value))}
           />
           <Slider
-            label={`Canvas opacity: ${round(canvasOpacity)}`}
+            label="Canvas opacity"
+            formatValue={round}
             value={canvasOpacity}
             min={0}
             max={1}
             step={0.05}
-            onChange={setCanvasOpacity}
+            onChange={(event) => setCanvasOpacity(Number(event.target.value))}
           />
         </div>
 

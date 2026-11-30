@@ -31,6 +31,7 @@ screen reader hears.
 | `Checkbox`                        | `label`, which wraps the input                              | Yes                                       |
 | `Switch`                          | `label`, which wraps the input; `hideLabel` hides it        | Yes                                       |
 | `SegmentedControl`                | `label`, the legend of its fieldset; `hideLabel` hides it   | Yes                                       |
+| `Slider`                          | `label`, tied to the input; `hideLabel` hides it            | Yes                                       |
 | `Tabs` row                        | `label`, which names the `tablist`; each tab by its `label` | Yes                                       |
 | `TagGroup`                        | `label`, the legend of its fieldset                         | Yes                                       |
 | `MarkdownEditor` text area        | `label`                                                     | Yes                                       |
@@ -85,6 +86,7 @@ Two places work differently from the rest:
   with the `switch` role, reported as on or off.
 - `SegmentedControl` holds native radio buttons, so the picked option is reported on its own.
 - `Tabs` reports the selected tab with `aria-selected`, and ties each tab to its panel.
+- `Slider` is a native range input. With `formatValue`, its text is the value read out.
 - A disabled `Button` is dimmed. Dimmed text can fall under the contrast of AA, which WCAG
   allows for a control that is not available, so say why where it matters.
 - `Accordion` items are native `<details>`, so each title reports whether it is expanded.
@@ -107,7 +109,7 @@ Two places work differently from the rest:
 - An `Accordion` title takes focus with Tab, and Enter or Space opens and closes it.
 - `Tabs` and `SegmentedControl` are one stop for Tab each. In `Tabs` the left and right arrows,
   Home and End move along the row; in `SegmentedControl` the arrows pick, as with any radios.
-- `Switch` turns with Space.
+- `Switch` turns with Space. `Slider` moves with the arrows, Home, End, Page Up and Page Down.
 - In `MarkdownEditor`, Tab indents. Shift+Tab moves focus back, and Escape, then Tab, moves it
   on. `labels.tabHint` tells screen reader users how.
 - `useDragReorder`'s dragging needs a mouse. `moveItem` reorders from buttons, for the keyboard
@@ -128,10 +130,11 @@ Two places work differently from the rest:
 
 - For visitors who prefer reduced motion (`prefers-reduced-motion: reduce`): toasts fade without
   sliding, cards do not lift, `Accordion` items open at once, `ShimmerImage` has no sweep or
-  blur, the `Switch` thumb moves at once, the line under the `PageHero` title is drawn at once,
-  `SideNav`'s accent bar appears without growing, and the canvases hold still. `MatrixContainer`
-  and `OrbitalDots` draw one frame and stop, and follow the setting if it changes while the page
-  is open. `PageTransition` keeps its fade, since nothing moves.
+  blur, the `Switch` thumb moves at once and the `Slider` thumb grows at once, the line under the
+  `PageHero` title is drawn at once, `SideNav`'s accent bar appears without growing, and the
+  canvases hold still. `MatrixContainer` and `OrbitalDots` draw one frame and stop, and follow
+  the setting if it changes while the page is open. `PageTransition` keeps its fade, since
+  nothing moves.
 - Motion that runs on its own for more than five seconds should come with a way to pause it
   (WCAG 2.2.2). The pause control is the app's; the switch is `paused` on `MatrixContainer` and
   `OrbitalDots`, and the third argument of `useRotatingMessage`:

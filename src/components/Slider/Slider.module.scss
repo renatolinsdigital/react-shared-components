@@ -1,0 +1,193 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+$thumb-size: 18px;
+$track-height: 4px;
+// At least 24px tall, the smallest target WCAG 2.2 asks for
+$input-height: 24px;
+
+.slider {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  min-width: 0;
+  margin: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  text-transform: uppercase;
+  letter-spacing: $tracking-label;
+}
+
+.hiddenLabel {
+  @include visually-hidden;
+}
+
+// At the end of the header, with or without a visible label
+.value {
+  margin-left: auto;
+  min-width: 28px;
+  padding: 2px $space-sm;
+  border-radius: $radius-sm;
+  background: $color-accent;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: $color-bg;
+}
+
+// The native range, redrawn. WebKit and Firefox name its parts differently, and a rule that
+// mixes both names is dropped by each, so every part is styled twice
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  height: $input-height;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+
+  // WebKit has no part for the filled side, so the track's own background draws it. Its edge
+  // stays under the thumb, whose middle travels the track less the thumb's own width
+  &::-webkit-slider-runnable-track {
+    height: $track-height;
+    border-radius: $radius-full;
+    background: linear-gradient(
+      to right,
+      $color-accent calc(var(--slider-share, 0) * 100%),
+      $color-border-hover calc(var(--slider-share, 0) * 100%)
+    );
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    width: $thumb-size;
+    height: $thumb-size;
+    margin-top: calc((#{$track-height} - #{$thumb-size}) / 2);
+    border: 0;
+    border-radius: 50%;
+    background: $color-accent;
+    transition: transform $transition-fast;
+  }
+
+  &::-moz-range-track {
+    height: $track-height;
+    border-radius: $radius-full;
+    background: $color-border-hover;
+  }
+
+  &::-moz-range-progress {
+    height: $track-height;
+    border-radius: $radius-full;
+    background: $color-accent;
+  }
+
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: $thumb-size;
+    height: $thumb-size;
+    border: 0;
+    border-radius: 50%;
+    background: $color-accent;
+    transition: transform $transition-fast;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  // The ring is drawn on the thumb, the part that moves
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.input:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.input:hover:not(:disabled)::-moz-range-thumb {
+  transform: scale(1.15);
+}
+
+.input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid $color-accent;
+  outline-offset: 2px;
+}
+
+.input:focus-visible::-moz-range-thumb {
+  outline: 2px solid $color-accent;
+  outline-offset: 2px;
+}
+
+.marks {
+  position: relative;
+  height: 1.4em;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  line-height: $line-height-snug;
+  color: $color-text-secondary;
+}
+
+// Centred where the thumb's middle sits at the mark's value
+.mark {
+  position: absolute;
+  top: 0;
+  left: calc(#{$thumb-size} / 2 + (100% - #{$thumb-size}) * var(--mark-share, 0));
+  transform: translateX(-50%);
+}
+
+.hint {
+  font-size: $font-size-xs;
+  line-height: $line-height-snug;
+  color: $color-text-secondary;
+}
+
+// Forced colours drop the track's and the thumb's backgrounds, so they take system colours
+@media (forced-colors: active) {
+  .input::-webkit-slider-runnable-track {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .input::-webkit-slider-thumb {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .input::-moz-range-track {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .input::-moz-range-thumb {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input::-webkit-slider-thumb {
+    transition: none;
+  }
+
+  .input::-moz-range-thumb {
+    transition: none;
+  }
+}

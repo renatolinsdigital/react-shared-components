@@ -44,6 +44,7 @@ How the system draws, sizes and places icons, `Icon`'s and an app's own, is unde
 | [Checkbox](../src/components/Checkbox/README.md)                 | A native checkbox drawn as a selectable tile.     |
 | [Switch](../src/components/Switch/README.md)                     | Turns one thing on or off, at once.               |
 | [SegmentedControl](../src/components/SegmentedControl/README.md) | Picks one of a few options, drawn as one control. |
+| [Slider](../src/components/Slider/README.md)                     | Picks a number from a range, showing its value.   |
 
 ## Tags
 

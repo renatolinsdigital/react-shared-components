@@ -65,6 +65,9 @@ export type { ShimmerImageProps } from './components/ShimmerImage';
 export { default as SideNav } from './components/SideNav';
 export type { SideNavGroup, SideNavItem, SideNavProps } from './components/SideNav';
 
+export { default as Slider } from './components/Slider';
+export type { SliderProps } from './components/Slider';
+
 export { default as Switch } from './components/Switch';
 export type { SwitchProps } from './components/Switch';
 

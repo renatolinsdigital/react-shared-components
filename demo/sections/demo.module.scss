@@ -449,19 +449,6 @@ $screen-height: 72px;
   }
 }
 
-.slider {
-  display: flex;
-  flex-direction: column;
-  gap: $space-xs;
-  font-family: $font-mono;
-  font-size: $font-size-xs;
-  color: $color-text-secondary;
-
-  input {
-    accent-color: $color-accent;
-  }
-}
-
 // ── Hooks ──
 
 .statusPill {

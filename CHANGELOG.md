@@ -15,6 +15,8 @@ a fix is a patch.
 - `SegmentedControl`, which picks exactly one of a few options, drawn as the parts of one
   control. It holds native radio buttons, and an option's `lang` has screen readers say it in
   its own language.
+- `Slider`, which picks a number from a range and shows it, in the app's words with
+  `formatValue`, with optional `marks` under the track and a `hint`.
 
 ### Changed
 

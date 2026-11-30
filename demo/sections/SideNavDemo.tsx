@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
-import { Icon, SideNav } from 'rl-react-components';
+import { Icon, SideNav, Slider } from 'rl-react-components';
 import type { SideNavItem, SideNavProps } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
@@ -63,17 +63,15 @@ export default function SideNavDemo(heading: DemoHeading) {
       code={CODE}
     >
       <div className={demo.stack}>
-        <label className={demo.slider}>
-          Column width: {columnWidth}px
-          <input
-            type="range"
-            min={160}
-            max={320}
-            step={8}
-            value={columnWidth}
-            onChange={(event) => setColumnWidth(Number(event.target.value))}
-          />
-        </label>
+        <Slider
+          label="Column width"
+          min={160}
+          max={320}
+          step={8}
+          value={columnWidth}
+          formatValue={(width) => `${width}px`}
+          onChange={(event) => setColumnWidth(Number(event.target.value))}
+        />
         <div
           className={demo.navDemo}
           style={{ '--nav-column-width': `${columnWidth}px` } as CSSProperties}
