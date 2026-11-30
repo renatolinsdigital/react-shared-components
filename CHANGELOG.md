@@ -6,6 +6,12 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Added
+
+- `href`, `target`, `rel` and `as` on `Button`. With `href` it is one link that looks like a
+  button, so an app no longer nests a button inside a link; `as` renders it through a router's
+  link component. A disabled link cannot be followed, focused or clicked.
+
 ## [2.6.0] - 2026-11-30
 
 ### Added

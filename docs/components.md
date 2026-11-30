@@ -35,7 +35,7 @@ How the system draws, sizes and places icons, `Icon`'s and an app's own, is unde
 
 | Component                                          | What it does                                        |
 | -------------------------------------------------- | --------------------------------------------------- |
-| [Button](../src/components/Button/README.md)       | A pill button in four variants and three sizes.     |
+| [Button](../src/components/Button/README.md)       | A pill button, or a link that looks like one.       |
 | [TextInput](../src/components/TextInput/README.md) | A labelled input with an error message.             |
 | [TextArea](../src/components/TextArea/README.md)   | A labelled, vertically resizable text area.         |
 | [Select](../src/components/Select/README.md)       | A labelled native select with a placeholder option. |

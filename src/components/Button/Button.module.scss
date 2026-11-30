@@ -107,3 +107,19 @@
 .fullWidth {
   width: 100%;
 }
+
+// A link wears the button's look: a button's own line height and centred text, not the page's
+.link {
+  line-height: normal;
+  text-align: center;
+}
+
+// Repeated on hover, so it outweighs a page's `a:hover` underline
+.link,
+.link:hover {
+  text-decoration: none;
+}
+
+.link[aria-disabled='true'] {
+  cursor: default;
+}

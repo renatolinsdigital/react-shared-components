@@ -138,10 +138,11 @@ import type { ButtonProps } from 'rl-react-components';
 
 ## Routing
 
-The library has no router. The components that render links, `Card` and `SideNav`, take an `as`
-prop: pass the router's link component, and they navigate without a page load.
+The library has no router. The components that render links, `Button`, `Card` and `SideNav`,
+take an `as` prop: pass the router's link component, and they navigate without a page load.
 
 ```tsx
+<Button href="/contact" as={RouterLink}>Start a project</Button>
 <Card title="Projects" href="/projects" as={RouterLink} />
 <SideNav label="Documentation" items={items} activeHref={pathname} as={RouterLink} />
 ```

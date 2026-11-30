@@ -505,8 +505,8 @@ The props follow the same habits from one component to the next:
 - **Native elements stay native.** `Button`, `TextInput`, `TextArea`, `Select` and `Checkbox`
   take every attribute of the element they render and pass it through. `Checkbox` fixes one,
   `type`.
-- **`as` swaps what renders.** A router's link component in `Card` and `SideNav`, so they
-  navigate without a page load; a semantic element in `Container`, `Text` and the canvases.
+- **`as` swaps what renders.** A router's link component in `Button`, `Card` and `SideNav`, so
+  they navigate without a page load; a semantic element in `Container`, `Text` and the canvases.
 - **`className` is added, never replacing.** It joins the component's own class, for the app's
   adjustments.
 - **Names follow one pattern.** `label` is a control's visible name. A name for one part ends in

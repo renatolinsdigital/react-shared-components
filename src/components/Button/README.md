@@ -1,7 +1,7 @@
 # Button
 
-A native `<button>` in four variants and three sizes: a pill with uppercase text, drawn from the
-theme tokens.
+A native `<button>`, or with `href` a link, in four variants and three sizes: a pill with
+uppercase text, drawn from the theme tokens.
 
 ## Usage
 
@@ -15,6 +15,28 @@ import { Button } from 'rl-react-components';
 <Button type="submit" fullWidth size="large">Send message</Button>
 ```
 
+## As a link
+
+An action that goes to another place is a link, even when it looks like a button. Pass `href`
+and the component renders one `<a>`. Never put a `Button` inside a link: that nests one control
+in another, which is invalid HTML and two Tab stops for one action.
+
+```tsx
+<Button href="/contact">Start a project</Button>
+<Button href={resumeUrl} target="_blank" variant="secondary">Download PDF</Button>
+```
+
+With a router, pass its link component as `as`: it receives `href`, the classes and the rest. A
+link component that takes another prop for the address needs a small wrapper:
+
+```tsx
+function AppLink({ href, ...props }: React.ComponentProps<'a'>) {
+  return <RouterLink to={href} {...props} />;
+}
+
+<Button as={AppLink} href="/contact">Start a project</Button>;
+```
+
 ## Props
 
 | Prop        | Type                                              | Default     | Description                                  |
@@ -24,8 +46,14 @@ import { Button } from 'rl-react-components';
 | `fullWidth` | `boolean`                                         | `false`     | Stretches the button to its container.       |
 | `children`  | `ReactNode`                                       | required    | The label. Icons sit beside text with a gap. |
 | `className` | `string`                                          | none        | Added after the internal classes.            |
+| `href`      | `string`                                          | none        | Makes it a link to this address.             |
+| `target`    | `string`                                          | none        | The link's `target`. Only with `href`.       |
+| `rel`       | `string`                                          | none        | The link's `rel`. Only with `href`.          |
+| `as`        | `ElementType`                                     | see above   | What renders, such as a router's link.       |
 
-Every other `<button>` attribute (`type`, `onClick`, `disabled`, `aria-*`) passes straight through.
+Every other `<button>` attribute (`type`, `onClick`, `disabled`, `aria-*`) passes straight
+through. A link gets no `type`. A `disabled` link renders as an `<a>` with no `href` and
+`aria-disabled`: it cannot be followed, focused or clicked.
 
 ### Variants
 
@@ -39,7 +67,8 @@ Every other `<button>` attribute (`type`, `onClick`, `disabled`, `aria-*`) passe
 ## Accessibility
 
 - It is a native `<button>`: it takes focus, answers to Enter and Space, and keeps the browser's
-  focus ring.
+  focus ring. With `href` it is a native link: announced as a link, and followed with Enter.
+- A link that opens a new tab (`target="_blank"`) should say so in its text or its name.
 - Its accessible name is its text. A button that holds only an icon has no text to read, so give
   it `aria-label`:
 

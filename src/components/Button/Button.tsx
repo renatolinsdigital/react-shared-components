@@ -8,6 +8,15 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   size?: 'small' | 'medium' | 'large';
   fullWidth?: boolean;
   children: React.ReactNode;
+  /** Makes it a link that looks like a button, for an action that goes to another place. */
+  href?: string;
+  target?: string;
+  rel?: string;
+  /**
+   * The element or component to render. Default: 'a' with `href`, else 'button'. Pass a router's
+   * link component with `href` to navigate without a page load: it receives `href` and the rest.
+   */
+  as?: React.ElementType;
 }
 
 export default function Button({
@@ -16,21 +25,44 @@ export default function Button({
   fullWidth = false,
   children,
   className,
+  href,
+  target,
+  rel,
+  as,
+  type,
+  disabled,
+  onClick,
   ...props
 }: ButtonProps) {
+  const isLink = href !== undefined;
   const classes = [
     styles.button,
     styles[variant],
     size !== 'medium' && styles[size],
     fullWidth && styles.fullWidth,
+    isLink && styles.link,
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
+  // A disabled link goes nowhere: with no href it cannot be followed, focused or clicked
+  const isDisabledLink = isLink && Boolean(disabled);
+  const Root = isDisabledLink ? 'a' : (as ?? (isLink ? 'a' : 'button'));
+
+  let rootProps: React.AllHTMLAttributes<HTMLElement>;
+  if (isDisabledLink) rootProps = { role: 'link', 'aria-disabled': true };
+  else if (isLink) rootProps = { href, target, rel };
+  else rootProps = { type, disabled };
+
   return (
-    <button className={classes} {...props}>
+    <Root
+      className={classes}
+      {...props}
+      {...rootProps}
+      onClick={isDisabledLink ? undefined : onClick}
+    >
       <span className={styles.content}>{children}</span>
-    </button>
+    </Root>
   );
 }
