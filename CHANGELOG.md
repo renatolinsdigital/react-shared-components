@@ -6,6 +6,13 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Added
+
+- `Checkbox`, a native checkbox drawn as a tile: a small box and its label in a bordered card
+  that takes the accent when ticked. It takes a `label` and every `<input>` attribute but `type`,
+  so it works controlled or on its own, and its value goes with the form. Keyboard focus shows as
+  an outline around the tile.
+
 ## [2.5.1] - 2026-11-30
 
 ### Changed

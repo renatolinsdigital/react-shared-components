@@ -95,12 +95,12 @@ main one.
 
 The radius of a thing says what kind of thing it is:
 
-| Shape        | Means                                 | Used by                                                                         |
-| ------------ | ------------------------------------- | ------------------------------------------------------------------------------- |
-| Pill         | Something you press or pick           | `Button`, `Tag`                                                                 |
-| 8px corners  | Something you type into, or a message | `TextInput`, `TextArea`, `Select`, `MarkdownEditor`, toasts, `Card`'s icon tile |
-| 12px corners | A surface that holds content          | `Card`                                                                          |
-| 4px corners  | A small item inside something larger  | `SideNav` links, `MarkdownEditor`'s toolbar buttons, inline code                |
+| Shape        | Means                                | Used by                                                                                     |
+| ------------ | ------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Pill         | Something you press or pick          | `Button`, `Tag`                                                                             |
+| 8px corners  | A form field, or a message           | `TextInput`, `TextArea`, `Select`, `Checkbox`, `MarkdownEditor`, toasts, `Card`'s icon tile |
+| 12px corners | A surface that holds content         | `Card`                                                                                      |
+| 4px corners  | A small item inside something larger | `SideNav` links, `Checkbox`'s box, `MarkdownEditor`'s toolbar buttons, inline code          |
 
 Edges are 1px lines in `--color-border`. On hover they move toward `--color-border-hover` or the
 accent, so an edge that changes colour says "this responds".
@@ -473,7 +473,7 @@ variant colour and icon do not reach a screen reader, so its message has to say 
 Besides the `Icon` set, very little. `Card`'s link arrow is an SVG drawn to the rules above. The
 other marks are text characters, which take the colour and size of their text: the `×` of
 `Tag`'s remove button and of a toast's close button, the toast variants' `✓`, `✕`, `⚠` and `ℹ`,
-and the letters on `MarkdownEditor`'s toolbar (`B`, `I`, `H1`). The editor's link and image
+the `✓` in a ticked `Checkbox`, and the letters on `MarkdownEditor`'s toolbar (`B`, `I`, `H1`). The editor's link and image
 buttons are the exception: they use emoji (🔗 and 🖼), which keep their own colours whatever the
 mode.
 
@@ -481,15 +481,17 @@ mode.
 
 A state looks the same on every component that has it, so a visitor learns it once.
 
-| State                      | Looks like                                                          | On                                                      |
-| -------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------- |
-| Hover                      | The edge or the text moves toward the accent                        | Secondary button, clickable `Tag`, link `Card`          |
-| Hover, quiet               | A faint wash of the text colour behind it                           | Ghost button, `SideNav` link                            |
-| Focus on a field           | An accent border, and a 3px ring in `--color-accent-dim`            | `TextInput`, `TextArea`, `Select`, `MarkdownEditor`     |
-| Focus on a link card       | A 2px accent outline, plus the hover look                           | `Card` with `href`                                      |
-| Focus on a button or tag   | The browser's own focus ring                                        | `Button`, `Tag`, `TagFilter` chips                      |
-| Pressed, selected, current | An accent fill, or an accent-dim fill with accent text              | Primary button, pressed `Tag`, `SideNav`'s current link |
-| Error                      | A danger border, and a message in the danger colour under the field | `TextInput`                                             |
+| State                      | Looks like                                                          | On                                                                         |
+| -------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Hover                      | The edge or the text moves toward the accent                        | Secondary button, clickable `Tag`, link `Card`                             |
+| Hover, quiet               | A faint wash of the text colour behind it                           | Ghost button, `SideNav` link                                               |
+| Hover on an option         | A stronger edge, and the text at full strength                      | Unticked `Checkbox`                                                        |
+| Focus on a field           | An accent border, and a 3px ring in `--color-accent-dim`            | `TextInput`, `TextArea`, `Select`, `MarkdownEditor`                        |
+| Focus on a link card       | A 2px accent outline, plus the hover look                           | `Card` with `href`                                                         |
+| Focus on a checkbox        | A 2px accent outline around the tile                                | `Checkbox`                                                                 |
+| Focus on a button or tag   | The browser's own focus ring                                        | `Button`, `Tag`, `TagFilter` chips                                         |
+| Pressed, selected, current | An accent fill, or an accent-dim fill with accent text              | Primary button, pressed `Tag`, ticked `Checkbox`, `SideNav`'s current link |
+| Error                      | A danger border, and a message in the danger colour under the field | `TextInput`                                                                |
 
 ## How a component's API is shaped
 
@@ -500,8 +502,9 @@ The props follow the same habits from one component to the next:
 - **`variant` for a look, `size` for a scale.** `Button` has four variants and three sizes;
   `Section` has two variants. `Container`'s sizes are named after the breakpoints they cap at,
   and `Text`'s after the steps of the type scale.
-- **Native elements stay native.** `Button`, `TextInput`, `TextArea` and `Select` take every
-  attribute of the element they render and pass it through.
+- **Native elements stay native.** `Button`, `TextInput`, `TextArea`, `Select` and `Checkbox`
+  take every attribute of the element they render and pass it through. `Checkbox` fixes one,
+  `type`.
 - **`as` swaps what renders.** A router's link component in `Card` and `SideNav`, so they
   navigate without a page load; a semantic element in `Container`, `Text` and the canvases.
 - **`className` is added, never replacing.** It joins the component's own class, for the app's

@@ -39,6 +39,7 @@ How the system draws, sizes and places icons, `Icon`'s and an app's own, is unde
 | [TextInput](../src/components/TextInput/README.md) | A labelled input with an error message.             |
 | [TextArea](../src/components/TextArea/README.md)   | A labelled, vertically resizable text area.         |
 | [Select](../src/components/Select/README.md)       | A labelled native select with a placeholder option. |
+| [Checkbox](../src/components/Checkbox/README.md)   | A native checkbox drawn as a selectable tile.       |
 
 ## Tags
 

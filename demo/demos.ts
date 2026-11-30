@@ -3,6 +3,7 @@ import type { IconName } from 'rl-react-components';
 import type { DemoHeading } from './components/DemoSection';
 import ButtonDemo from './sections/ButtonDemo';
 import CardDemo from './sections/CardDemo';
+import CheckboxDemo from './sections/CheckboxDemo';
 import ContainerDemo from './sections/ContainerDemo';
 import IconDemo from './sections/IconDemo';
 import MarkdownDemo from './sections/MarkdownDemo';
@@ -120,6 +121,7 @@ export const DEMO_GROUPS: DemoGroup[] = [
     componentDemo('TextInput', 'A labelled input with an error message.', TextInputDemo),
     componentDemo('TextArea', 'A labelled, vertically resizable text area.', TextAreaDemo),
     componentDemo('Select', 'A labelled native select with a placeholder option.', SelectDemo),
+    componentDemo('Checkbox', 'A native checkbox drawn as a selectable tile.', CheckboxDemo),
   ]),
   group('Tags', 'Pill labels, toggles and a filter row that keeps no state.', 'tag', [
     componentDemo('Tag', 'A pill label: plain, a toggle button, or removable.', TagDemo),

@@ -30,6 +30,18 @@
   color: $color-text-muted;
 }
 
+// A group of controls, without the browser's border; its legend takes `.caption`
+.fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    padding: 0;
+  }
+}
+
 // A prop or value as it reads in the code, such as `md` or `noPadding`
 .propKey {
   padding: 1px 6px;

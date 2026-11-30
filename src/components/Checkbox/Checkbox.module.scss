@@ -1,0 +1,98 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+.checkbox {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  margin: 0;
+}
+
+// The native input stays in the page, unseen, over the whole tile: a click, a touch and a screen
+// reader's touch exploration all land on it, and the tile below draws its state
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.tile {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: $space-sm;
+  padding: $space-sm $space-md;
+  background: $color-bg-input;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  font-family: inherit;
+  font-size: $font-size-sm;
+  line-height: $line-height-snug;
+  color: $color-text-secondary;
+  transition:
+    background-color $transition-base,
+    border-color $transition-base,
+    color $transition-base;
+
+  @include respond-to(sm) {
+    padding: $space-md $space-lg;
+  }
+}
+
+.box {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  font-size: 10px;
+  line-height: 1;
+  transition:
+    background-color $transition-base,
+    border-color $transition-base;
+}
+
+.input:hover:not(:checked):not(:disabled) + .tile {
+  border-color: $color-border-hover;
+  color: $color-text;
+}
+
+.input:checked + .tile {
+  background: $color-accent-dim;
+  border-color: $color-accent;
+  color: $color-accent;
+
+  .box {
+    background: $color-accent;
+    border-color: $color-accent;
+    color: $color-bg;
+
+    // The mark exists only when ticked: a mark hidden by its colour would show in forced colours
+    &::after {
+      content: '✓';
+    }
+  }
+}
+
+// The input that has the focus is unseen, so the ring is drawn on the tile
+.input:focus-visible + .tile {
+  outline: 2px solid $color-accent;
+  outline-offset: 2px;
+}
+
+.input:disabled + .tile {
+  opacity: 0.5;
+}
