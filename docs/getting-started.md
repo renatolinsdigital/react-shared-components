@@ -176,7 +176,9 @@ Two components have something to say about it:
 
 From npm, `npm install rl-react-components@latest` moves to the newest release, and
 `npm outdated` shows what is newer. [CHANGELOG.md](../CHANGELOG.md) says what changed, and marks
-what breaks: a major version (`3.0.0`) may need changes in the app, a minor or a patch does not.
+what breaks: a major version may need changes in the app, and its entry says which, or that
+none are needed. A minor or a patch needs none. A range such as `^2.9.0` stops before the next
+major, so moving to it takes `npm install rl-react-components@3`.
 
 ### From a GitHub tag before 2.3.0
 
