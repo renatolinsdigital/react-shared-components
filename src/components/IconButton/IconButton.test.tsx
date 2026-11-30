@@ -15,6 +15,18 @@ describe('IconButton', () => {
     expect(container.querySelector('svg')?.parentElement).toHaveAttribute('aria-hidden', 'true');
   });
 
+  it('keeps its label as its name, even when handed another element to be named by', () => {
+    const stray = { 'aria-labelledby': 'elsewhere' };
+    render(
+      <>
+        <span id="elsewhere">Something else</span>
+        <IconButton label="Copy the link" icon={ICON} {...stray} />
+      </>,
+    );
+
+    expect(screen.getByRole('button')).toHaveAccessibleName('Copy the link');
+  });
+
   it('takes a tooltip of its own, such as why it is disabled, and keeps its name', () => {
     render(<IconButton label="Delete React" title="Still in use" disabled icon={ICON} />);
 
