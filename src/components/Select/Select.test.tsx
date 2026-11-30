@@ -18,6 +18,24 @@ describe('Select', () => {
     expect(screen.getByRole('option', { name: 'Admin' })).toBeInTheDocument();
   });
 
+  it('offers only its options without a placeholder, starting on the first', () => {
+    render(
+      <Select
+        label="Contract"
+        options={[
+          { value: 'full-time', label: 'Full-time' },
+          { value: 'freelance', label: 'Freelance' },
+        ]}
+      />,
+    );
+
+    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
+      'Full-time',
+      'Freelance',
+    ]);
+    expect(screen.getByLabelText('Contract')).toHaveValue('full-time');
+  });
+
   it("reads its hint with the field, after the caller's own description", () => {
     render(
       <>

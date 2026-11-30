@@ -1,6 +1,7 @@
 # Select
 
-A labelled native `<select>` with a custom arrow and an empty first option as its placeholder.
+A labelled native `<select>` with a custom arrow and, with a `placeholder`, an empty first
+option.
 
 ## Usage
 
@@ -17,14 +18,17 @@ import { Select } from 'rl-react-components';
   value={service}
   onChange={(event) => setService(event.target.value)}
 />
+
+// A field that always has a value takes no placeholder
+<Select label="Contract" options={contracts} value={contract} onChange={changeContract} />
 ```
 
 ## Props
 
 | Prop          | Type                                 | Default   | Description                                          |
 | ------------- | ------------------------------------ | --------- | ---------------------------------------------------- |
-| `placeholder` | `string`                             | required  | The text of the empty first option.                  |
 | `options`     | `{ value: string; label: string }[]` | required  | The choices, in order.                               |
+| `placeholder` | `string`                             | none      | The text of an empty first option.                   |
 | `label`       | `string`                             | none      | Shown above the select and tied to it.               |
 | `hint`        | `string`                             | none      | A line under the select that describes it.           |
 | `id`          | `string`                             | generated | Kept when given; otherwise one comes from `useId()`. |
@@ -44,6 +48,7 @@ straight through.
 
 ## Notes
 
+- Without a `placeholder` the select starts on its first option, and the visitor cannot clear it.
 - The placeholder option has the value `""`. Add `required` to stop a form submitting until the
   visitor picks something real.
 - Uncontrolled, pass `defaultValue=""` so the placeholder shows first.

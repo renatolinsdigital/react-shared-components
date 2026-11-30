@@ -7,8 +7,11 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
   label?: string;
   /** A line under the select that describes it. */
   hint?: string;
-  /** The text of the empty first option, such as "Select...". */
-  placeholder: string;
+  /**
+   * The text of an empty first option, such as "Select...". With none there is no empty option,
+   * for a field that always has a value.
+   */
+  placeholder?: string;
   options: { value: string; label: string }[];
 }
 
@@ -35,7 +38,7 @@ export default function Select({
         </label>
       )}
       <select id={selectId} className={styles.select} aria-describedby={describedBy} {...props}>
-        <option value="">{placeholder}</option>
+        {placeholder !== undefined && <option value="">{placeholder}</option>}
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>
             {opt.label}
