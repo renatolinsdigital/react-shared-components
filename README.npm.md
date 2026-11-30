@@ -89,17 +89,17 @@ override any of them in its own CSS.
 
 ## What is inside
 
-| Group          | Components and hooks                                    |
-| -------------- | ------------------------------------------------------- |
-| Foundations    | `Text`, `Icon`                                          |
-| Layout         | `Container`, `Section`, `PageHero`, `PageTransition`    |
-| Navigation     | `SideNav`                                               |
-| Forms          | `Button`, `TextInput`, `TextArea`, `Select`, `Checkbox` |
-| Tags           | `Tag`, `TagFilter`, `TagGroup`                          |
-| Content        | `Card`, `Markdown`, `MarkdownEditor`, `ShimmerImage`    |
-| Feedback       | `ToastProvider`, `useToast`                             |
-| Canvas effects | `MatrixContainer`, `OrbitalDots`                        |
-| Hooks          | `useDragReorder`, `useRotatingMessage`                  |
+| Group          | Components and hooks                                                  |
+| -------------- | --------------------------------------------------------------------- |
+| Foundations    | `Text`, `Icon`                                                        |
+| Layout         | `Container`, `Section`, `PageHero`, `PageTransition`                  |
+| Navigation     | `SideNav`                                                             |
+| Forms          | `Button`, `IconButton`, `TextInput`, `TextArea`, `Select`, `Checkbox` |
+| Tags           | `Tag`, `TagFilter`, `TagGroup`                                        |
+| Content        | `Card`, `Markdown`, `MarkdownEditor`, `ShimmerImage`                  |
+| Feedback       | `ToastProvider`, `useToast`                                           |
+| Canvas effects | `MatrixContainer`, `OrbitalDots`                                      |
+| Hooks          | `useDragReorder`, `useRotatingMessage`                                |
 
 ## Documentation
 

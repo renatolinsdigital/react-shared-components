@@ -33,6 +33,7 @@ screen reader hears.
 | `MarkdownEditor` text area        | `label`                                                     | Yes                                       |
 | `MarkdownEditor` toolbar buttons  | `labels.actions`, one name per button                       | Yes, every one                            |
 | `Tag` remove button (`×`)         | `removeLabel`                                               | Yes, whenever `onRemove` is set           |
+| `IconButton`                      | `label`, also its tooltip                                   | Yes                                       |
 | Toast close button (`×`)          | `ToastProvider`'s `dismissLabel`                            | Yes                                       |
 | `Button`                          | Its text, or `aria-label` when it holds only an icon        | No: see below                             |
 | `Card` with `href`                | Its `title`; the description becomes its description        | Yes                                       |
@@ -64,8 +65,8 @@ screen reader hears.
 
 Two places work differently from the rest:
 
-- **`Button` cannot enforce a name.** The library's own icon buttons draw their icons themselves,
-  so they can demand a name. `Button` renders whatever `children` it is given, and TypeScript
+- **`Button` cannot enforce a name.** `IconButton` and the library's own icon buttons hold an
+  icon alone, so they can demand a name. `Button` renders whatever `children` it is given, and TypeScript
   cannot tell text from an icon, so an icon-only `Button` without `aria-label` still compiles.
   Naming it is up to the caller.
 - **The fields' `label` is optional, the editor's is not.** `TextInput`, `TextArea` and `Select`

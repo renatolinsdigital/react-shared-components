@@ -13,6 +13,9 @@ export type { ContainerProps } from './components/Container';
 export { default as Icon, ICON_NAMES } from './components/Icon';
 export type { IconName, IconProps } from './components/Icon';
 
+export { default as IconButton } from './components/IconButton';
+export type { IconButtonProps } from './components/IconButton';
+
 export { default as Markdown } from './components/Markdown';
 export type { MarkdownProps } from './components/Markdown';
 

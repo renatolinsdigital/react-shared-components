@@ -17,6 +17,9 @@ a fix is a patch.
 - `fallback` on `ShimmerImage`: shown in place of the image when `src` is empty or its file
   cannot be loaded, including one that broke before the page's scripts ran. Without it nothing
   changes.
+- `IconButton`, a button that shows only an icon, such as edit, delete or close. Its `label` is
+  required: it names the button for screen readers and is the tooltip. A `danger` variant turns
+  red on hover, and it never submits a form unless given `type="submit"`.
 
 ## [2.7.0] - 2026-11-30
 

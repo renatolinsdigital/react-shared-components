@@ -5,6 +5,7 @@ import ButtonDemo from './sections/ButtonDemo';
 import CardDemo from './sections/CardDemo';
 import CheckboxDemo from './sections/CheckboxDemo';
 import ContainerDemo from './sections/ContainerDemo';
+import IconButtonDemo from './sections/IconButtonDemo';
 import IconDemo from './sections/IconDemo';
 import MarkdownDemo from './sections/MarkdownDemo';
 import MarkdownEditorDemo from './sections/MarkdownEditorDemo';
@@ -119,6 +120,7 @@ export const DEMO_GROUPS: DemoGroup[] = [
   ]),
   group('Forms', 'Fields tied to their labels, and buttons in four variants.', 'input', [
     componentDemo('Button', 'A pill button in four variants and three sizes.', ButtonDemo),
+    componentDemo('IconButton', 'A button that shows only an icon, with a name.', IconButtonDemo),
     componentDemo('TextInput', 'A labelled input with an error message.', TextInputDemo),
     componentDemo('TextArea', 'A labelled, vertically resizable text area.', TextAreaDemo),
     componentDemo('Select', 'A labelled native select with a placeholder option.', SelectDemo),

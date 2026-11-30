@@ -1,0 +1,44 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+// At least 24 by 24px, the smallest target WCAG 2.2 asks for
+.iconButton {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  margin: 0;
+  padding: $space-xs;
+  border: 0;
+  border-radius: $radius-sm;
+  background: transparent;
+  color: $color-text-muted;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color $transition-fast,
+    background-color $transition-fast;
+}
+
+.icon {
+  display: inline-flex;
+}
+
+.default:hover:not(:disabled) {
+  background: translucent($color-accent, 0.08);
+  color: $color-accent;
+}
+
+.danger:hover:not(:disabled) {
+  background: translucent($color-danger, 0.1);
+  color: $color-danger;
+}
+
+.iconButton:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
