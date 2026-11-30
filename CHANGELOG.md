@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-11-30
+
 ### Added
 
 - `href`, `target`, `rel` and `as` on `Button`. With `href` it is one link that looks like a
