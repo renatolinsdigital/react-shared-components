@@ -30,6 +30,7 @@ import { Select } from 'rl-react-components';
 | `options`     | `{ value: string; label: string }[]` | required  | The choices, in order.                               |
 | `placeholder` | `string`                             | none      | The text of an empty first option.                   |
 | `label`       | `string`                             | none      | Shown above the select and tied to it.               |
+| `compact`     | `boolean`                            | `false`   | Less padding, for a field in a row of controls.      |
 | `hint`        | `string`                             | none      | A line under the select that describes it.           |
 | `id`          | `string`                             | generated | Kept when given; otherwise one comes from `useId()`. |
 | `className`   | `string`                             | none      | Added to the wrapper, not the select.                |

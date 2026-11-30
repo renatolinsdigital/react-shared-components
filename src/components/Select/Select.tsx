@@ -13,6 +13,8 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
    */
   placeholder?: string;
   options: { value: string; label: string }[];
+  /** Less padding, for a field in a row of controls. The text keeps its size. */
+  compact?: boolean;
 }
 
 export default function Select({
@@ -20,6 +22,7 @@ export default function Select({
   hint,
   placeholder,
   options,
+  compact = false,
   className,
   id,
   'aria-describedby': ariaDescribedBy,
@@ -31,7 +34,9 @@ export default function Select({
   const describedBy = [ariaDescribedBy, hint && hintId].filter(Boolean).join(' ') || undefined;
 
   return (
-    <div className={`${styles.wrapper} ${className || ''}`}>
+    <div
+      className={[styles.wrapper, compact && styles.compact, className].filter(Boolean).join(' ')}
+    >
       {label && (
         <label className={styles.label} htmlFor={selectId}>
           {label}

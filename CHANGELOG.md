@@ -10,6 +10,8 @@ a fix is a patch.
 
 - `Select` no longer needs a `placeholder`. Without one it has no empty option, for a field that
   always has a value. With one it works as before.
+- `compact` on `TextInput` and `Select`: less padding, for a field in a row of controls. The
+  text keeps its size.
 
 ## [2.7.0] - 2026-11-30
 

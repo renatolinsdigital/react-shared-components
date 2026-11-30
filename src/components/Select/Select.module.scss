@@ -51,3 +51,9 @@
     color: $color-text;
   }
 }
+
+// Less padding only, with room kept for the arrow
+.compact .select {
+  padding: $space-sm $space-2xl $space-sm $space-md;
+  background-position: right 12px center;
+}

@@ -53,6 +53,11 @@
   color: $color-text-secondary;
 }
 
+// Less padding only: typed text stays at 16px, which also keeps iOS from zooming in on focus
+.compact .input {
+  padding: $space-sm $space-md;
+}
+
 .errorMessage {
   font-size: $font-size-xs;
   color: $color-danger;

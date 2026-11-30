@@ -20,16 +20,23 @@ import { TextInput } from 'rl-react-components';
 
 ## Props
 
-| Prop        | Type     | Default   | Description                                                                          |
-| ----------- | -------- | --------- | ------------------------------------------------------------------------------------ |
-| `label`     | `string` | none      | Shown above the input and tied to it. Without it, pass `aria-label`.                 |
-| `hint`      | `string` | none      | A line under the input that describes it.                                            |
-| `error`     | `string` | none      | Turns the border red, shows the message below the input and marks the input invalid. |
-| `id`        | `string` | generated | Kept when given; otherwise one comes from `useId()`.                                 |
-| `className` | `string` | none      | Added to the wrapper, not the input.                                                 |
+| Prop        | Type      | Default   | Description                                                                          |
+| ----------- | --------- | --------- | ------------------------------------------------------------------------------------ |
+| `label`     | `string`  | none      | Shown above the input and tied to it. Without it, pass `aria-label`.                 |
+| `hint`      | `string`  | none      | A line under the input that describes it.                                            |
+| `error`     | `string`  | none      | Turns the border red, shows the message below the input and marks the input invalid. |
+| `compact`   | `boolean` | `false`   | Less padding, for a field in a row of controls.                                      |
+| `id`        | `string`  | generated | Kept when given; otherwise one comes from `useId()`.                                 |
+| `className` | `string`  | none      | Added to the wrapper, not the input.                                                 |
 
 Every other `<input>` attribute (`type`, `value`, `onChange`, `required`, `autoComplete`) passes
 straight through to the input.
+
+## Compact
+
+`compact` takes padding away, for a field in a row of controls such as a name and an "Add"
+button. The typed text stays at 16px, so the field is still easy to read, and iOS does not zoom
+in when it takes the focus.
 
 ## Accessibility
 

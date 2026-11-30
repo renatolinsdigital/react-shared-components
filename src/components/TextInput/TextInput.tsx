@@ -9,12 +9,15 @@ export interface TextInputProps extends React.InputHTMLAttributes<HTMLInputEleme
   hint?: string;
   /** Shown under the input, which it describes; the input is then marked invalid. */
   error?: string;
+  /** Less padding, for a field in a row of controls. The text keeps its size. */
+  compact?: boolean;
 }
 
 export default function TextInput({
   label,
   hint,
   error,
+  compact = false,
   className,
   id,
   'aria-describedby': ariaDescribedBy,
@@ -31,7 +34,11 @@ export default function TextInput({
     [ariaDescribedBy, hint && hintId, error && errorId].filter(Boolean).join(' ') || undefined;
 
   return (
-    <div className={`${styles.wrapper} ${error ? styles.error : ''} ${className || ''}`}>
+    <div
+      className={[styles.wrapper, compact && styles.compact, error && styles.error, className]
+        .filter(Boolean)
+        .join(' ')}
+    >
       {label && (
         <label className={styles.label} htmlFor={inputId}>
           {label}

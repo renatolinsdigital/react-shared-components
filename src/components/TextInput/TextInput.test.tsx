@@ -69,6 +69,14 @@ describe('TextInput', () => {
     );
   });
 
+  it('keeps its label, hint and error when compact', () => {
+    render(<TextInput compact label="Tag" hint="One word" error="Already in use" />);
+
+    expect(screen.getByRole('textbox', { name: 'Tag' })).toHaveAccessibleDescription(
+      'One word Already in use',
+    );
+  });
+
   it('is valid and undescribed without an error', () => {
     render(<TextInput label="Cover" />);
 

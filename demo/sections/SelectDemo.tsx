@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Select } from 'rl-react-components';
+import { Button, Select, TextInput } from 'rl-react-components';
 import DemoSection from '../components/DemoSection';
 import type { DemoHeading } from '../components/DemoSection';
 import demo from './demo.module.scss';
@@ -22,6 +22,9 @@ const CODE = `<Select
   value={service}
   onChange={(event) => setService(event.target.value)}
 />
+
+// compact takes padding away, for a row of controls
+<TextInput compact aria-label="Skill name" />
 
 // A field that always has a value takes no placeholder, so it has no empty option
 <Select label="Contract" options={contracts} value={contract} onChange={changeContract} />`;
@@ -58,6 +61,21 @@ export default function SelectDemo(heading: DemoHeading) {
           value={contract}
           onChange={(event) => setContract(event.target.value)}
         />
+        <div>
+          <p className={demo.caption}>Compact, in a row with a small button</p>
+          <div className={demo.row}>
+            <TextInput compact aria-label="Skill name" placeholder="Skill name..." />
+            <Select
+              compact
+              aria-label="Category"
+              options={CONTRACT_OPTIONS}
+              defaultValue="freelance"
+            />
+            <Button type="button" size="small">
+              Add
+            </Button>
+          </div>
+        </div>
       </div>
     </DemoSection>
   );
