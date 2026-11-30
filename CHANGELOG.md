@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-11-30
+
 ### Added
 
 - `Accordion`, titles that open and close their content, on the browser's own `<details>`: it

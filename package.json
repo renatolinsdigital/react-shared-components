@@ -1,6 +1,6 @@
 {
   "name": "rl-react-components",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "React components and hooks with no app knowledge: form fields, layout, cards, Markdown, toasts and canvas effects.",
   "keywords": [
     "react",
