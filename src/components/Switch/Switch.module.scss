@@ -85,6 +85,8 @@ $thumb-travel: $track-width - 2px - $thumb-size - 2 * $thumb-inset;
     border-color: $color-bg;
     transform: translateX($thumb-travel);
   }
+
+  @include keep-fill-in-print;
 }
 
 // The input that has the focus is unseen, so the ring is drawn on the track

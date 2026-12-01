@@ -31,4 +31,11 @@ describe('Switch styles', () => {
 
     expect(resolveStyle(reduced, ['.track::after']).transition).toBe('none');
   });
+
+  it('keeps an on switch filled in print, where its thumb shows only against the track', () => {
+    const printed = resolveStyle(mediaRules(stylesheet, 'print'), ['.input:checked + .track']);
+
+    expect(printed['print-color-adjust']).toBe('exact');
+    expect(printed['-webkit-print-color-adjust']).toBe('exact');
+  });
 });

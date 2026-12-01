@@ -41,3 +41,8 @@ Every other `<input>` attribute (`checked`, `defaultChecked`, `onChange`, `name`
 - Keyboard focus shows as an accent outline around the track.
 - In forced colours the thumb still shows, and its side tells on from off.
 - Visitors who ask for reduced motion see the thumb move at once.
+
+## Print
+
+An on switch keeps its accent track in print, where its thumb shows only against it. An off
+one is a border and a thumb, which print as they are.
