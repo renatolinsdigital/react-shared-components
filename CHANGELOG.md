@@ -10,6 +10,8 @@ a fix is a patch.
 
 - In print, an on `Switch` keeps its track. Printing drops backgrounds, so its thumb vanished and
   the switch looked empty.
+- In print, the picked option of a `SegmentedControl` keeps its fill. Without it, its label
+  printed pale in the light palette.
 
 ## [3.0.1] - 2026-11-30
 

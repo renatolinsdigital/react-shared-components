@@ -510,8 +510,8 @@ library does not change the palette for paper: that is the app's choice, so each
 hold in the dark palette and in the light one.
 
 - A fill that a label is read against, or that shows a state, stays: the primary `Button`, a
-  pressed `Tag`, a `LevelChip`'s filled dots and an on `Switch` use the `keep-fill-in-print`
-  mixin.
+  pressed `Tag`, a `LevelChip`'s filled dots, an on `Switch` and the picked option of a
+  `SegmentedControl` use the `keep-fill-in-print` mixin.
 - Where two fills differ only in colour, shape tells them apart as well: an empty `LevelChip`
   dot prints as a ring.
 

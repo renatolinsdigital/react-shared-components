@@ -86,6 +86,8 @@
 .input:checked + .option {
   background: $color-accent;
   color: $color-bg;
+
+  @include keep-fill-in-print;
 }
 
 // The radio that has the focus is unseen, so the ring is drawn on its segment

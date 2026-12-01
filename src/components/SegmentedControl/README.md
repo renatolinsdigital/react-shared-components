@@ -53,3 +53,7 @@ import { SegmentedControl } from 'rl-react-components';
 - `lang` on an option has screen readers say it in its own language.
 - Keyboard focus shows as an accent outline around the option. In forced colours, the picked
   option takes the system's highlight colour.
+
+## Print
+
+The picked option keeps its accent fill in print, which its label is read against.
