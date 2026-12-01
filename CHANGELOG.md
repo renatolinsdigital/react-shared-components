@@ -12,6 +12,8 @@ a fix is a patch.
   the switch looked empty.
 - In print, the picked option of a `SegmentedControl` keeps its fill. Without it, its label
   printed pale in the light palette.
+- In print, a ticked `Checkbox` keeps its box's fill. Without it, the tick printed pale in the
+  light palette.
 
 ## [3.0.1] - 2026-11-30
 

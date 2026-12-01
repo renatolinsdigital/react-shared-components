@@ -52,3 +52,7 @@ its neighbours.
 - Keyboard focus shows as an accent outline around the tile.
 - The drawn box is hidden from screen readers, which read the input's own state.
 - A group of checkboxes needs a name of its own: a `fieldset` and `legend`, as above.
+
+## Print
+
+A ticked box keeps its accent fill in print, which its tick is read against.

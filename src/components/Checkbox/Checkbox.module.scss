@@ -84,6 +84,8 @@
     &::after {
       content: '✓';
     }
+
+    @include keep-fill-in-print;
   }
 }
 

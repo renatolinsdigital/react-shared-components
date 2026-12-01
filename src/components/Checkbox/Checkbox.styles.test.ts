@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { compileModule, resolveStyle } from '../../test/compiledStyles';
+import { compileModule, mediaRules, resolveStyle } from '../../test/compiledStyles';
 
 const stylesheet = compileModule(new URL('./Checkbox.module.scss', import.meta.url));
 
@@ -29,5 +29,12 @@ describe('Checkbox styles', () => {
     expect(tile.background).toBe('var(--color-accent-dim)');
     expect(box.background).toBe('var(--color-accent)');
     expect(box.color).toBe('var(--color-bg)');
+  });
+
+  it("keeps a ticked box's fill in print, which its tick is read against", () => {
+    const printed = resolveStyle(mediaRules(stylesheet, 'print'), ['.input:checked + .tile .box']);
+
+    expect(printed['print-color-adjust']).toBe('exact');
+    expect(printed['-webkit-print-color-adjust']).toBe('exact');
   });
 });
