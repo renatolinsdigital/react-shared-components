@@ -10,6 +10,8 @@ a fix is a patch.
 
 - In print, the primary `Button` keeps its fill. Printing drops backgrounds, which left its label
   pale in the light palette, and the button looking like plain text in the dark one.
+- In print, a pressed `Tag` keeps its fill, in `TagFilter` and `TagGroup` too. Without it the
+  picked tag's label printed pale in the light palette.
 
 ## [3.0.0] - 2026-11-30
 

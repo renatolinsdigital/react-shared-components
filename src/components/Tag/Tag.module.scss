@@ -42,6 +42,8 @@
     color: $color-bg;
     background: $color-accent-hover;
   }
+
+  @include keep-fill-in-print;
 }
 
 .removable {

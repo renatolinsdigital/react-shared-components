@@ -39,3 +39,8 @@ import { Tag } from 'rl-react-components';
   The button shows only `×`, so without a name a screen reader has nothing to call it.
 
 To filter a list with a row of tags, use [`TagFilter`](../TagFilter/README.md).
+
+## Print
+
+A pressed tag keeps its accent fill in print, which its label is read against, in `TagFilter` and
+`TagGroup` too.

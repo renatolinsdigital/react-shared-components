@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { compileModule, resolveStyle } from '../../test/compiledStyles';
+import { compileModule, mediaRules, resolveStyle } from '../../test/compiledStyles';
 
 const stylesheet = compileModule(new URL('./Tag.module.scss', import.meta.url));
 
@@ -23,5 +23,12 @@ describe('Tag styles', () => {
 
     expect(hovered.color).toBe('var(--color-accent)');
     expect(hovered.background).toBe('var(--color-accent-dim)');
+  });
+
+  it("keeps a pressed tag's fill in print, which its label is read against", () => {
+    const printed = resolveStyle(mediaRules(stylesheet, 'print'), ['.active']);
+
+    expect(printed['print-color-adjust']).toBe('exact');
+    expect(printed['-webkit-print-color-adjust']).toBe('exact');
   });
 });
