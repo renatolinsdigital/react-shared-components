@@ -93,3 +93,5 @@ the `tabIndex` it is given apply.
 - A disabled button, a disabled link included, is dimmed to half its opacity, shows a
   not-allowed cursor, and has no hover or press look. Dimmed text can fall under the contrast of
   AA, which WCAG allows for a control that is not available, so say why where it matters.
+- In print the primary button keeps its fill, which its label is read against, although
+  printing drops backgrounds. The other variants are text and borders, which print as they are.

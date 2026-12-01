@@ -75,6 +75,8 @@
       box-shadow: 0 0 30px translucent($color-accent, 0.3);
     }
   }
+
+  @include keep-fill-in-print;
 }
 
 .secondary {

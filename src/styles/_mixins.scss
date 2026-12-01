@@ -29,6 +29,15 @@
   }
 }
 
+// A fill that holds a label or shows a state is a background, which printing drops unless told
+// to keep it. What sits inside inherits the setting
+@mixin keep-fill-in-print {
+  @media print {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
 // Out of sight but still read: for a name a screen reader needs and the page does not show
 @mixin visually-hidden {
   position: absolute;

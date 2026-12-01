@@ -6,6 +6,11 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Fixed
+
+- In print, the primary `Button` keeps its fill. Printing drops backgrounds, which left its label
+  pale in the light palette, and the button looking like plain text in the dark one.
+
 ## [3.0.0] - 2026-11-30
 
 Code written for 2.x works as it is: nothing was removed or renamed, and no prop changed. The one

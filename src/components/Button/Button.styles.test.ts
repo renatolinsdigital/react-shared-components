@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { compileModule, resolveStyle } from '../../test/compiledStyles';
+import { compileModule, mediaRules, resolveStyle } from '../../test/compiledStyles';
 
 const stylesheet = compileModule(new URL('./Button.module.scss', import.meta.url));
 
@@ -41,5 +41,12 @@ describe('Button styles', () => {
     for (const selector of interactiveSelectors) {
       expect(selector).toContain(':where(:not(:disabled):not([aria-disabled=true]))');
     }
+  });
+
+  it("keeps the primary button's fill in print, which its label is read against", () => {
+    const printed = resolveStyle(mediaRules(stylesheet, 'print'), ['.primary']);
+
+    expect(printed['print-color-adjust']).toBe('exact');
+    expect(printed['-webkit-print-color-adjust']).toBe('exact');
   });
 });

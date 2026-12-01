@@ -16,6 +16,7 @@ override them, see [Theming](theming.md).
 - [Typography](#typography)
 - [Iconography](#iconography)
 - [Interaction states](#interaction-states)
+- [Print](#print)
 - [How a component's API is shaped](#how-a-components-api-is-shaped)
 - [How consistency is kept](#how-consistency-is-kept)
 - [What the system leaves to the app](#what-the-system-leaves-to-the-app)
@@ -501,6 +502,17 @@ A state looks the same on every component that has it, so a visitor learns it on
 | Pressed, selected, current              | An accent fill, or an accent-dim fill with accent text              | Primary button, pressed `Tag`, ticked `Checkbox`, `SideNav`'s current link |
 | Error                                   | A danger border, and a message in the danger colour under the field | `TextInput`                                                                |
 | Disabled                                | Dimmed (0.3 on `IconButton`, 0.5 elsewhere), with no hover look     | `Button`, `IconButton`, `Checkbox`, `Switch`, `SegmentedControl`, `Slider` |
+
+## Print
+
+A browser prints text and borders and drops backgrounds, unless the visitor asks for them. The
+library does not change the palette for paper: that is the app's choice, so each rule here has to
+hold in the dark palette and in the light one.
+
+- A fill that a label is read against, or that shows a state, stays: the primary `Button`, a
+  pressed `Tag` and a `LevelChip`'s filled dots use the `keep-fill-in-print` mixin.
+- Where two fills differ only in colour, shape tells them apart as well: an empty `LevelChip`
+  dot prints as a ring.
 
 ## How a component's API is shaped
 
