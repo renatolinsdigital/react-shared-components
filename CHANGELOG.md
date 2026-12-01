@@ -16,6 +16,7 @@ a fix is a patch.
   ring, so the level reads right in either palette.
 - `MatrixContainer` no longer prints its rain, which put stray characters behind the content. The
   content prints as before.
+- `OrbitalDots` no longer prints its dots, lines and symbols behind the content.
 
 ## [3.0.0] - 2026-11-30
 

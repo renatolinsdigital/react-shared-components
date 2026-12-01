@@ -351,3 +351,7 @@ return () => {
 | Shadow/glow                | ✗                     | ✓ (shadowBlur)                   |
 | Orbit ring                 | ✗                     | ✓ (optional)                     |
 | Code symbols               | ✗                     | ✓ (optional)                     |
+
+## Print
+
+The dots, lines, ring and symbols are not printed: only the content over them is.
