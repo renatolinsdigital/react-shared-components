@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-11-30
+
 ### Fixed
 
 - In print, an on `Switch` keeps its track. Printing drops backgrounds, so its thumb vanished and
