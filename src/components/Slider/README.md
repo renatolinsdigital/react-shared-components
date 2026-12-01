@@ -61,3 +61,8 @@ straight through to the input. `onChange` runs as the thumb moves, and the numbe
   accent outline around the thumb.
 - In forced colours the track and the thumb take system colours. Visitors who ask for reduced
   motion see the thumb grow under the pointer at once.
+
+## Print
+
+The thumb, the filled side of the track and the value print, although they are backgrounds. The
+rest of the track prints as an outline, so which side is filled reads in the dark palette too.

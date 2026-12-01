@@ -511,9 +511,10 @@ hold in the dark palette and in the light one.
 
 - A fill that a label is read against, or that shows a state, stays: the primary `Button`, a
   pressed `Tag`, a `LevelChip`'s filled dots, an on `Switch`, the picked option of a
-  `SegmentedControl` and a ticked `Checkbox`'s box use the `keep-fill-in-print` mixin.
+  `SegmentedControl`, a ticked `Checkbox`'s box, and a `Slider`'s thumb, filled side and value
+  all use the `keep-fill-in-print` mixin.
 - Where two fills differ only in colour, shape tells them apart as well: an empty `LevelChip`
-  dot prints as a ring.
+  dot prints as a ring, and the rest of a `Slider`'s track as an outline.
 
 ## How a component's API is shaped
 

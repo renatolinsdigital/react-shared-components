@@ -191,3 +191,30 @@ $input-height: 24px;
     transition: none;
   }
 }
+
+// In print the value, the thumb and the filled side keep their fills. The track and the thumb
+// inherit the setting from the input
+.input,
+.value {
+  @include keep-fill-in-print;
+}
+
+// The rest of the track is an outline: in the dark palette its own colour is the darker one on
+// white paper. Each browser's track is styled apart
+@media print {
+  .input::-webkit-slider-runnable-track {
+    box-sizing: border-box;
+    border: 1px solid $color-accent;
+    background: linear-gradient(
+      to right,
+      $color-accent calc(var(--slider-share, 0) * 100%),
+      transparent calc(var(--slider-share, 0) * 100%)
+    );
+  }
+
+  .input::-moz-range-track {
+    box-sizing: border-box;
+    border: 1px solid $color-accent;
+    background: transparent;
+  }
+}

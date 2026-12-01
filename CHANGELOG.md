@@ -14,6 +14,8 @@ a fix is a patch.
   printed pale in the light palette.
 - In print, a ticked `Checkbox` keeps its box's fill. Without it, the tick printed pale in the
   light palette.
+- `Slider` prints its track and thumb, which were missing, and its value on its fill. The filled
+  side is solid and the rest an outline, so it reads in either palette.
 
 ## [3.0.1] - 2026-11-30
 
