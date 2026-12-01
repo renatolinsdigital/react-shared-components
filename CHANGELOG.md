@@ -14,6 +14,8 @@ a fix is a patch.
   picked tag's label printed pale in the light palette.
 - `LevelChip` prints its dots, which were missing. A filled dot is solid and an empty one is a
   ring, so the level reads right in either palette.
+- `MatrixContainer` no longer prints its rain, which put stray characters behind the content. The
+  content prints as before.
 
 ## [3.0.0] - 2026-11-30
 

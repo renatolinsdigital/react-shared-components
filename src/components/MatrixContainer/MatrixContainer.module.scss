@@ -19,3 +19,11 @@
   position: relative;
   z-index: 1;
 }
+
+// Decoration that only makes sense in motion. Hidden, not removed: a canvas that lost its box
+// would be resized to nothing
+@media print {
+  .canvas {
+    visibility: hidden;
+  }
+}

@@ -179,3 +179,7 @@ in `config`, as `MATRIX_THEME_CONFIG` does.
 ## Browser support
 
 Recent Chrome, Edge, Firefox and Safari: it needs the Canvas 2D API and `ResizeObserver`.
+
+## Print
+
+The rain is not printed: only the content over it is.
