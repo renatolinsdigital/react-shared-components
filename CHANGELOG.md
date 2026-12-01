@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-11-30
+
 ### Fixed
 
 - In print, the primary `Button` keeps its fill. Printing drops backgrounds, which left its label
