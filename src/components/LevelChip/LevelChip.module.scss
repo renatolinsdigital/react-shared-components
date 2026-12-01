@@ -92,3 +92,17 @@ $dot-size: 5px;
     transform: none;
   }
 }
+
+// In print a filled dot keeps its fill and an empty one is a ring in the same colour, so the shape
+// says which is which. Their own two colours would not: in the dark palette the empty one is the
+// darker on white paper
+.filledDot {
+  @include keep-fill-in-print;
+}
+
+@media print {
+  .dot {
+    border: 1px solid $color-accent;
+    background: none;
+  }
+}

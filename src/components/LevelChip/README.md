@@ -43,4 +43,5 @@ as 0 or `max`, and a fraction is rounded down.
   level in words. Write it in the page's language, with both numbers: "Level 4 of 5".
 - It takes no focus: nothing happens when it is pressed. Under the pointer it lifts a little and
   takes an accent edge, which visitors who ask for reduced motion see without the lift.
-- In forced colours, an empty dot is a ring and a filled one is solid.
+- In forced colours, an empty dot is a ring and a filled one is solid. In print too, where the
+  dots keep their accent although printing drops backgrounds.

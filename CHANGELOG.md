@@ -12,6 +12,8 @@ a fix is a patch.
   pale in the light palette, and the button looking like plain text in the dark one.
 - In print, a pressed `Tag` keeps its fill, in `TagFilter` and `TagGroup` too. Without it the
   picked tag's label printed pale in the light palette.
+- `LevelChip` prints its dots, which were missing. A filled dot is solid and an empty one is a
+  ring, so the level reads right in either palette.
 
 ## [3.0.0] - 2026-11-30
 
