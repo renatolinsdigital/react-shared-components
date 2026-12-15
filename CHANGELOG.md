@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-15
+
 ### Added
 
 - Fifteen icons in `Icon`, for the actions and places most apps have: `plus`, `cross`, `pencil`,
