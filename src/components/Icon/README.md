@@ -40,7 +40,9 @@ ICON_NAMES.map((name) => <Icon key={name} name={name} size={24} />);
 ## The set
 
 `sun`, `moon`, `copy`, `check`, `arrowRight`, `arrowUpRight`, `code`, `book`, `layout`,
-`compass`, `input`, `tag`, `document`, `bell`, `sparkle`, `braces`, `type`.
+`compass`, `input`, `tag`, `document`, `bell`, `sparkle`, `braces`, `type`, `plus`, `cross`,
+`pencil`, `trash`, `download`, `upload`, `envelope`, `arrowUp`, `arrowDown`, `chevronDown`,
+`sliders`, `list`, `columns`, `barChart`, `archive`.
 
 Each is named for what it draws, not for what it stands for in one app: `braces` is a pair of
 curly brackets, `input` an empty text field with its cursor.

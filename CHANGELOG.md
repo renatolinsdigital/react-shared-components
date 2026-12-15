@@ -6,6 +6,12 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Added
+
+- Fifteen icons in `Icon`, for the actions and places most apps have: `plus`, `cross`, `pencil`,
+  `trash`, `download`, `upload`, `envelope`, `arrowUp`, `arrowDown`, `chevronDown`, `sliders`,
+  `list`, `columns`, `barChart` and `archive`.
+
 ## [3.0.2] - 2026-11-30
 
 ### Fixed
