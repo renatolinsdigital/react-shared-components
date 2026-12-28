@@ -19,34 +19,36 @@ Each component's README has the details under "Accessibility".
 
 No component holds a word of interface text. Anything a visitor reads arrives as a prop:
 `Select`'s `placeholder`, `TagFilter`'s `allLabel` and `groupLabel`, `Tag`'s `removeLabel`,
-`ToastProvider`'s `dismissLabel`, `MarkdownEditor`'s `label` and `labels`, `SideNav`'s `label`
-and every link and group title. Pass them in the page's language. That includes the names only a
+`ToastProvider`'s `dismissLabel`, the `label` and `labels` of `MarkdownEditor` and `Pagination`,
+`SideNav`'s `label` and every link and group title. Pass them in the page's language. That includes the names only a
 screen reader hears.
 
 ## How each control gets its name
 
-| Component                         | Named by                                                    | Required                                  |
-| --------------------------------- | ----------------------------------------------------------- | ----------------------------------------- |
-| `TextInput`, `TextArea`, `Select` | `label`, tied to the field with `htmlFor`                   | No: without a visible label, `aria-label` |
-| `Checkbox`                        | `label`, which wraps the input                              | Yes                                       |
-| `Switch`                          | `label`, which wraps the input; `hideLabel` hides it        | Yes                                       |
-| `SegmentedControl`                | `label`, the legend of its fieldset; `hideLabel` hides it   | Yes                                       |
-| `Slider`                          | `label`, tied to the input; `hideLabel` hides it            | Yes                                       |
-| `Tabs` row                        | `label`, which names the `tablist`; each tab by its `label` | Yes                                       |
-| `LevelChip` dots                  | `levelLabel`, the level in words                            | Yes                                       |
-| `TagGroup`                        | `label`, the legend of its fieldset                         | Yes                                       |
-| `MarkdownEditor` text area        | `label`                                                     | Yes                                       |
-| `MarkdownEditor` toolbar buttons  | `labels.actions`, one name per button                       | Yes, every one                            |
-| `Tag` remove button (`×`)         | `removeLabel`                                               | Yes, whenever `onRemove` is set           |
-| `IconButton`                      | `label`, also its tooltip                                   | Yes                                       |
-| Toast close button (`×`)          | `ToastProvider`'s `dismissLabel`                            | Yes                                       |
-| `Button`                          | Its text, or `aria-label` when it holds only an icon        | No: see below                             |
-| `Card` with `href`                | Its `title`; the description becomes its description        | Yes                                       |
-| `Accordion` item                  | Its `title`, the text of the `<summary>`                    | Yes                                       |
-| `ShimmerImage`                    | `alt`, or `""` for a decorative picture                     | Yes                                       |
-| `TagFilter` row                   | `groupLabel`, which makes the row a named group             | No                                        |
-| `SideNav`                         | `label`, which names its navigation landmark                | Yes                                       |
-| `Section`                         | `aria-labelledby` or `aria-label`, which make it a landmark | No                                        |
+| Component                              | Named by                                                                     | Required                                  |
+| -------------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------- |
+| `TextInput`, `TextArea`, `Select`      | `label`, tied to the field with `htmlFor`                                    | No: without a visible label, `aria-label` |
+| `Checkbox`                             | `label`, which wraps the input                                               | Yes                                       |
+| `Switch`                               | `label`, which wraps the input; `hideLabel` hides it                         | Yes                                       |
+| `SegmentedControl`                     | `label`, the legend of its fieldset; `hideLabel` hides it                    | Yes                                       |
+| `Slider`                               | `label`, tied to the input; `hideLabel` hides it                             | Yes                                       |
+| `Tabs` row                             | `label`, which names the `tablist`; each tab by its `label`                  | Yes                                       |
+| `LevelChip` dots                       | `levelLabel`, the level in words                                             | Yes                                       |
+| `TagGroup`                             | `label`, the legend of its fieldset                                          | Yes                                       |
+| `MarkdownEditor` text area             | `label`                                                                      | Yes                                       |
+| `MarkdownEditor` toolbar buttons       | `labels.actions`, one name per button                                        | Yes, every one                            |
+| `Tag` remove button (`×`)              | `removeLabel`                                                                | Yes, whenever `onRemove` is set           |
+| `IconButton`                           | `label`, also its tooltip                                                    | Yes                                       |
+| Toast close button (`×`)               | `ToastProvider`'s `dismissLabel`                                             | Yes                                       |
+| `Button`                               | Its text, or `aria-label` when it holds only an icon                         | No: see below                             |
+| `Card` with `href`                     | Its `title`; the description becomes its description                         | Yes                                       |
+| `Accordion` item                       | Its `title`, the text of the `<summary>`                                     | Yes                                       |
+| `ShimmerImage`                         | `alt`, or `""` for a decorative picture                                      | Yes                                       |
+| `TagFilter` row                        | `groupLabel`, which makes the row a named group                              | No                                        |
+| `SideNav`                              | `label`, which names its navigation landmark                                 | Yes                                       |
+| `Pagination`                           | `label`, which names its navigation landmark                                 | Yes                                       |
+| `Pagination`'s buttons and go-to field | `labels`, one name per control; a page number by itself, or by `labels.page` | Yes, except `labels.page`                 |
+| `Section`                              | `aria-labelledby` or `aria-label`, which make it a landmark                  | No                                        |
 
 ```tsx
 // A visible label names the field; without one, aria-label does
@@ -93,11 +95,15 @@ Two places work differently from the rest:
 - `Accordion` items are native `<details>`, so each title reports whether it is expanded.
 - `SideNav` marks its current link with `aria-current`: `page` by default, or `location` for links
   to sections of one page.
+- `Pagination` marks the current page with `aria-current`. At an end of the list, its step is
+  `aria-disabled` rather than `disabled`, so it keeps the focus of the visitor who pressed it.
 - A `hint` on `TextInput`, `TextArea` or `Select` describes the field (`aria-describedby`), so a
   screen reader reads it with the field.
 - `TextInput`'s `error` describes the input (`aria-describedby`) and sets `aria-invalid`, so a
   screen reader reads it with the field. It is not announced when it appears: on a failed submit,
   move focus to the first field with an error.
+- A number that `Pagination`'s go-to field refuses is announced when Enter is pressed
+  (`role="alert"`), describes the field and sets `aria-invalid`. The focus stays in the field.
 - Toasts are announced. The stack is a polite live region (`role="status"`), there before the
   first toast, so a screen reader reads each new message once it finishes what it is saying. The
   variant's colour and icon do not reach it, so write the message to say what happened ("Could
@@ -111,6 +117,7 @@ Two places work differently from the rest:
 - `Tabs` and `SegmentedControl` are one stop for Tab each. In `Tabs` the left and right arrows,
   Home and End move along the row; in `SegmentedControl` the arrows pick, as with any radios.
 - `Switch` turns with Space. `Slider` moves with the arrows, Home, End, Page Up and Page Down.
+- `Pagination`'s go-to field goes to the page with Enter, and submits no form around it.
 - In `MarkdownEditor`, Tab indents. Shift+Tab moves focus back, and Escape, then Tab, moves it
   on. `labels.tabHint` tells screen reader users how.
 - `useDragReorder`'s dragging needs a mouse. `moveItem` reorders from buttons, for the keyboard

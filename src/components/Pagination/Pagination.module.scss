@@ -1,0 +1,217 @@
+@use 'theme' as *;
+@use 'mixins' as *;
+
+// Every control in the row is this tall, so the row lines up along its top. That leaves the
+// go-to field room to grow downwards with its error, without moving anything beside it
+$control-height: 36px;
+
+// As wide as its content: the element around it decides where it sits
+.pagination {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: $space-sm;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+
+  // On a narrow screen: a step on either side of the numbers, and the go-to field on a row of its
+  // own under them. The steps' columns are fixed, or the go-to field, which spans all three,
+  // would widen them at the numbers' cost. Where the browser can, Tab follows what is seen
+  @media (width < #{$bp-sm}) {
+    display: grid;
+    grid-template-columns: $control-height minmax(0, auto) $control-height;
+    reading-flow: grid-rows;
+  }
+}
+
+.step {
+  min-height: $control-height;
+}
+
+// Below `sm` only the chevrons show, and the words still name the buttons. The two classes
+// outweigh the padding that Button sets
+@media (width < #{$bp-sm}) {
+  .pagination .step {
+    padding: 0 $space-xs;
+  }
+
+  .stepLabel {
+    @include visually-hidden;
+  }
+
+  // Both in the first row, so they take its columns in the order they are written
+  .step,
+  .numbers {
+    grid-row: 1;
+  }
+}
+
+.numbers {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  gap: $space-xs;
+  min-width: 0;
+  margin: 0;
+}
+
+.pages {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-xs;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page {
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.pageNumber {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: $control-height;
+  height: $control-height;
+  margin: 0;
+  padding: 0 $space-sm;
+  border: 0;
+  border-radius: $radius-full;
+  background: transparent;
+  font: inherit;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  // Digits of one width, so the row does not shift as the numbers change
+  font-variant-numeric: tabular-nums;
+  line-height: normal;
+  color: $color-text-secondary;
+  cursor: pointer;
+  transition:
+    color $transition-fast,
+    background-color $transition-fast;
+
+  &:hover {
+    background: translucent($color-text, 0.05);
+    color: $color-text;
+  }
+}
+
+.pageNumber[aria-current] {
+  background: $color-accent-dim;
+  font-weight: $font-weight-semibold;
+  color: $color-accent;
+  cursor: default;
+
+  @include keep-fill-in-print;
+}
+
+.gap {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: $space-lg;
+  height: $control-height;
+  color: $color-text-secondary;
+}
+
+// Its room is kept, so "next" stays under the pointer of a visitor pressing it again and again
+.emptyGap {
+  visibility: hidden;
+}
+
+.goTo {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  margin: 0;
+
+  @media (width < #{$bp-sm}) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}
+
+.field {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  height: $control-height;
+  padding: 0 $space-xs 0 $space-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg-input;
+  transition:
+    border-color $transition-base,
+    box-shadow $transition-base;
+
+  // The input has no edge of its own, so the field around it shows the focus
+  &:focus-within {
+    border-color: $color-accent;
+    box-shadow: 0 0 0 3px $color-accent-dim;
+  }
+}
+
+.fieldLabel {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  text-transform: uppercase;
+  letter-spacing: $tracking-label;
+  white-space: nowrap;
+}
+
+// Typed text is 16px, which also keeps iOS from zooming in on focus
+.input {
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: $font-size-base;
+  font-variant-numeric: tabular-nums;
+  color: $color-text;
+}
+
+.invalid,
+.invalid:focus-within {
+  border-color: $color-danger;
+}
+
+// Takes the width of the field and adds none, so a long message wraps under it
+.error {
+  width: 0;
+  min-width: 100%;
+  font-size: $font-size-xs;
+  line-height: $line-height-snug;
+  color: $color-danger;
+}
+
+// Forced colours drop the accent fill, so the current page takes the system's highlight
+@media (forced-colors: active) {
+  .pageNumber[aria-current] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

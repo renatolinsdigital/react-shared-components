@@ -93,7 +93,7 @@ override any of them in its own CSS.
 | -------------- | ------------------------------------------------------------------------------------------------------------- |
 | Foundations    | `Text`, `Icon`                                                                                                |
 | Layout         | `Container`, `Section`, `PageHero`, `PageTransition`                                                          |
-| Navigation     | `SideNav`, `Tabs`                                                                                             |
+| Navigation     | `SideNav`, `Tabs`, `Pagination`                                                                               |
 | Forms          | `Button`, `IconButton`, `TextInput`, `TextArea`, `Select`, `Checkbox`, `Switch`, `SegmentedControl`, `Slider` |
 | Tags           | `Tag`, `TagFilter`, `TagGroup`, `LevelChip`                                                                   |
 | Content        | `Card`, `Accordion`, `Markdown`, `MarkdownEditor`, `ShimmerImage`                                             |

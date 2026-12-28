@@ -27,10 +27,11 @@ How the system draws, sizes and places icons, `Icon`'s and an app's own, is unde
 
 ## Navigation
 
-| Component                                      | What it does                                                             |
-| ---------------------------------------------- | ------------------------------------------------------------------------ |
-| [SideNav](../src/components/SideNav/README.md) | A vertical menu of links in titled groups, with icons. Fills its column. |
-| [Tabs](../src/components/Tabs/README.md)       | A row of tabs with the selected one's panel under it.                    |
+| Component                                            | What it does                                                             |
+| ---------------------------------------------------- | ------------------------------------------------------------------------ |
+| [SideNav](../src/components/SideNav/README.md)       | A vertical menu of links in titled groups, with icons. Fills its column. |
+| [Tabs](../src/components/Tabs/README.md)             | A row of tabs with the selected one's panel under it.                    |
+| [Pagination](../src/components/Pagination/README.md) | Moves through the pages of a list, with a field to go to one by number.  |
 
 ## Forms
 

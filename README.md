@@ -104,7 +104,8 @@ export default function App() {
   [Section](src/components/Section/README.md), [PageHero](src/components/PageHero/README.md),
   [PageTransition](src/components/PageTransition/README.md)
 - **Navigation:** [SideNav](src/components/SideNav/README.md),
-  [Tabs](src/components/Tabs/README.md)
+  [Tabs](src/components/Tabs/README.md),
+  [Pagination](src/components/Pagination/README.md)
 - **Forms:** [Button](src/components/Button/README.md),
   [IconButton](src/components/IconButton/README.md),
   [TextInput](src/components/TextInput/README.md), [TextArea](src/components/TextArea/README.md),

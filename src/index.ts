@@ -53,6 +53,9 @@ export type { PageHeroProps } from './components/PageHero';
 export { default as PageTransition } from './components/PageTransition';
 export type { PageTransitionProps } from './components/PageTransition';
 
+export { default as Pagination } from './components/Pagination';
+export type { PaginationLabels, PaginationProps } from './components/Pagination';
+
 export { default as Section } from './components/Section';
 export type { SectionProps } from './components/Section';
 

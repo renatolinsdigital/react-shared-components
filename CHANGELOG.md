@@ -6,6 +6,12 @@ a fix is a patch.
 
 ## [Unreleased]
 
+### Added
+
+- `Pagination`: moves through the pages of a list, from the number of items and the page size. It
+  shows three page numbers at once by default (`maxPageNumbers`), and from ten pages up
+  (`goToMinPages`) a field that goes to a page by its number, with an error for one out of range.
+
 ## [3.1.0] - 2026-12-15
 
 ### Added

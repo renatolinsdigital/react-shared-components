@@ -15,6 +15,7 @@ import MatrixContainerDemo from './sections/MatrixContainerDemo';
 import OrbitalDotsDemo from './sections/OrbitalDotsDemo';
 import PageHeroDemo from './sections/PageHeroDemo';
 import PageTransitionDemo from './sections/PageTransitionDemo';
+import PaginationDemo from './sections/PaginationDemo';
 import SectionDemo from './sections/SectionDemo';
 import SegmentedControlDemo from './sections/SegmentedControlDemo';
 import SelectDemo from './sections/SelectDemo';
@@ -121,9 +122,14 @@ export const DEMO_GROUPS: DemoGroup[] = [
       PageTransitionDemo,
     ),
   ]),
-  group('Navigation', 'Menus of links that fit any column, and tabs within a screen.', 'compass', [
+  group('Navigation', 'Menus of links, tabs within a screen, and the pages of a list.', 'compass', [
     componentDemo('SideNav', 'A vertical menu of links in titled groups, with icons.', SideNavDemo),
     componentDemo('Tabs', "A row of tabs with the selected one's panel under it.", TabsDemo),
+    componentDemo(
+      'Pagination',
+      'Moves through the pages of a list, with a field to go to one by number.',
+      PaginationDemo,
+    ),
   ]),
   group('Forms', 'Fields tied to their labels, switches, sliders and buttons.', 'input', [
     componentDemo('Button', 'A pill button in four variants and three sizes.', ButtonDemo),

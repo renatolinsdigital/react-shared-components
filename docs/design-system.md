@@ -96,12 +96,12 @@ main one.
 
 The radius of a thing says what kind of thing it is:
 
-| Shape        | Means                                | Used by                                                                                                       |
-| ------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| Pill         | Something you press or pick          | `Button`, `Tag`, `SegmentedControl`'s options, `Switch`'s track                                               |
-| 8px corners  | A form field, or a message           | `TextInput`, `TextArea`, `Select`, `Checkbox`, `MarkdownEditor`, toasts, `Card`'s icon tile                   |
-| 12px corners | A surface that holds content         | `Card`, `Accordion` items                                                                                     |
-| 4px corners  | A small item inside something larger | `SideNav` links, `Checkbox`'s box, `IconButton`, `LevelChip`, `MarkdownEditor`'s toolbar buttons, inline code |
+| Shape        | Means                                | Used by                                                                                                                 |
+| ------------ | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Pill         | Something you press or pick          | `Button`, `Tag`, `SegmentedControl`'s options, `Switch`'s track, `Pagination`'s page numbers                            |
+| 8px corners  | A form field, or a message           | `TextInput`, `TextArea`, `Select`, `Checkbox`, `MarkdownEditor`, `Pagination`'s go-to field, toasts, `Card`'s icon tile |
+| 12px corners | A surface that holds content         | `Card`, `Accordion` items                                                                                               |
+| 4px corners  | A small item inside something larger | `SideNav` links, `Checkbox`'s box, `IconButton`, `LevelChip`, `MarkdownEditor`'s toolbar buttons, inline code           |
 
 Edges are 1px lines in `--color-border`. On hover they move toward `--color-border-hover` or the
 accent, so an edge that changes colour says "this responds".
@@ -474,9 +474,9 @@ variant colour and icon do not reach a screen reader, so its message has to say 
 
 ### What the library draws itself
 
-Besides the `Icon` set, very little. `Card`'s link arrow and `Accordion`'s chevron are SVGs
-drawn to the rules above. The
-other marks are text characters, which take the colour and size of their text: the `×` of
+Besides the `Icon` set, very little. `Card`'s link arrow, `Accordion`'s chevron, and
+`Pagination`'s chevrons and arrow are SVGs drawn to the rules above. `Pagination`'s three dots are
+an SVG too, with a heavier stroke to match the digits beside them. The other marks are text characters, which take the colour and size of their text: the `×` of
 `Tag`'s remove button and of a toast's close button, the toast variants' `✓`, `✕`, `⚠` and `ℹ`,
 the `✓` in a ticked `Checkbox`, and the letters on `MarkdownEditor`'s toolbar (`B`, `I`, `H1`). The editor's link and image
 buttons are the exception: they use emoji (🔗 and 🖼), which keep their own colours whatever the
@@ -486,22 +486,22 @@ mode.
 
 A state looks the same on every component that has it, so a visitor learns it once.
 
-| State                                   | Looks like                                                          | On                                                                         |
-| --------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Hover                                   | The edge or the text moves toward the accent                        | Secondary button, clickable `Tag`, link `Card`                             |
-| Hover, quiet                            | A faint wash of the text colour behind it                           | Ghost button, `SideNav` link                                               |
-| Hover on an icon button                 | The icon turns to the accent, or to danger, over a faint tint of it | `IconButton`                                                               |
-| Hover on an option                      | A stronger edge, and the text at full strength                      | Unticked `Checkbox`                                                        |
-| Focus on a field                        | An accent border, and a 3px ring in `--color-accent-dim`            | `TextInput`, `TextArea`, `Select`, `MarkdownEditor`                        |
-| Focus on a link card                    | A 2px accent outline, plus the hover look                           | `Card` with `href`                                                         |
-| Focus on a checkbox                     | A 2px accent outline around the tile                                | `Checkbox`                                                                 |
-| Focus on an accordion title             | A 2px accent outline inside the item                                | `Accordion`                                                                |
-| Focus on a tab                          | A 2px accent outline inside the tab                                 | `Tabs`                                                                     |
-| Focus on a switch, an option or a thumb | A 2px accent outline around the track, the option or the thumb      | `Switch`, `SegmentedControl`, `Slider`                                     |
-| Focus on a button or tag                | The browser's own focus ring                                        | `Button`, `IconButton`, `Tag`, `TagFilter` chips                           |
-| Pressed, selected, current              | An accent fill, or an accent-dim fill with accent text              | Primary button, pressed `Tag`, ticked `Checkbox`, `SideNav`'s current link |
-| Error                                   | A danger border, and a message in the danger colour under the field | `TextInput`                                                                |
-| Disabled                                | Dimmed (0.3 on `IconButton`, 0.5 elsewhere), with no hover look     | `Button`, `IconButton`, `Checkbox`, `Switch`, `SegmentedControl`, `Slider` |
+| State                                   | Looks like                                                          | On                                                                                                           |
+| --------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Hover                                   | The edge or the text moves toward the accent                        | Secondary button, clickable `Tag`, link `Card`                                                               |
+| Hover, quiet                            | A faint wash of the text colour behind it                           | Ghost button, `SideNav` link, `Pagination`                                                                   |
+| Hover on an icon button                 | The icon turns to the accent, or to danger, over a faint tint of it | `IconButton`                                                                                                 |
+| Hover on an option                      | A stronger edge, and the text at full strength                      | Unticked `Checkbox`                                                                                          |
+| Focus on a field                        | An accent border, and a 3px ring in `--color-accent-dim`            | `TextInput`, `TextArea`, `Select`, `MarkdownEditor`, `Pagination`'s go-to field                              |
+| Focus on a link card                    | A 2px accent outline, plus the hover look                           | `Card` with `href`                                                                                           |
+| Focus on a checkbox                     | A 2px accent outline around the tile                                | `Checkbox`                                                                                                   |
+| Focus on an accordion title             | A 2px accent outline inside the item                                | `Accordion`                                                                                                  |
+| Focus on a tab                          | A 2px accent outline inside the tab                                 | `Tabs`                                                                                                       |
+| Focus on a switch, an option or a thumb | A 2px accent outline around the track, the option or the thumb      | `Switch`, `SegmentedControl`, `Slider`                                                                       |
+| Focus on a button or tag                | The browser's own focus ring                                        | `Button`, `IconButton`, `Tag`, `TagFilter` chips, `Pagination`                                               |
+| Pressed, selected, current              | An accent fill, or an accent-dim fill with accent text              | Primary button, pressed `Tag`, ticked `Checkbox`, `SideNav`'s current link, `Pagination`'s current page      |
+| Error                                   | A danger border, and a message in the danger colour under the field | `TextInput`, `Pagination`'s go-to field                                                                      |
+| Disabled                                | Dimmed (0.3 on `IconButton`, 0.5 elsewhere), with no hover look     | `Button`, `IconButton`, `Checkbox`, `Switch`, `SegmentedControl`, `Slider`, `Pagination`'s steps at the ends |
 
 ## Print
 
@@ -511,8 +511,8 @@ hold in the dark palette and in the light one.
 
 - A fill that a label is read against, or that shows a state, stays: the primary `Button`, a
   pressed `Tag`, a `LevelChip`'s filled dots, an on `Switch`, the picked option of a
-  `SegmentedControl`, a ticked `Checkbox`'s box, and a `Slider`'s thumb, filled side and value
-  all use the `keep-fill-in-print` mixin.
+  `SegmentedControl`, a ticked `Checkbox`'s box, `Pagination`'s current page, and a `Slider`'s
+  thumb, filled side and value all use the `keep-fill-in-print` mixin.
 - Where two fills differ only in colour, shape tells them apart as well: an empty `LevelChip`
   dot prints as a ring, and the rest of a `Slider`'s track as an outline.
 
@@ -535,7 +535,7 @@ The props follow the same habits from one component to the next:
   adjustments.
 - **Names follow one pattern.** `label` is a control's visible name. A name for one part ends in
   `Label`: `removeLabel`, `dismissLabel`, `allLabel`, `groupLabel`. A component with many names
-  takes them as one `labels` object (`MarkdownEditor`).
+  takes them as one `labels` object (`MarkdownEditor`, `Pagination`).
 - **Colours a stylesheet cannot reach are props.** Canvases cannot read CSS custom properties, so
   `MatrixContainer` and `OrbitalDots` take their colour as `'r,g,b'` in their config.
 - **Every props type is exported**, named after its component: `ButtonProps`, `CardProps`.

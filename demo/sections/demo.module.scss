@@ -272,6 +272,21 @@ $screen-height: 72px;
   font-size: $font-size-sm;
 }
 
+.pagedPosts {
+  display: grid;
+  gap: $space-sm;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rangeText {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
 .reorderList {
   display: flex;
   flex-direction: column;
