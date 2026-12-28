@@ -6,6 +6,8 @@ a fix is a patch.
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-28
+
 ### Added
 
 - `Pagination`: moves through the pages of a list, from the number of items and the page size. It
